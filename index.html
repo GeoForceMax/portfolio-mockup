@@ -834,8 +834,10 @@
     .desktop-nav-cluster {
       display: inline-flex;
       align-items: center;
-      gap: 6px;
+      justify-content: center;
+      gap: 8px;
       min-width: 0;
+      margin: 0 auto;
     }
     .desktop-topbar-title {
       font-size: 13.5px;
@@ -1074,13 +1076,18 @@
       #copyProjLinkBtn { width: 36px; height: 36px; padding: 0; border: none; background: transparent; color: var(--text-secondary); }
       #copyProjLinkBtn span { display: none; }
 
-      #modalTopActions {
-        grid-area: actions;
+      #modalTopActions { display: none; }
+      .mobile-bottom-bar {
         display: grid;
         grid-template-columns: 1fr 1fr;
-        gap: 6px;
-        width: 100%;
+        gap: 8px;
+        padding: 10px 12px max(10px, env(safe-area-inset-bottom));
+        background: var(--surface);
+        border-top: 1px solid var(--border);
+        flex-shrink: 0;
       }
+      .mobile-bottom-bar .action-pair,
+      .mobile-bottom-bar .btn { width: 100%; height: 38px; justify-content: center; }
       #modalTopActions .btn { width: 100%; height: 34px; justify-content: center; padding: 0 8px; font-size: 12px; }
 
       .modal-split {
@@ -1215,7 +1222,7 @@
       .thumb-strip {
         display: grid;
         grid-auto-flow: column;
-        grid-auto-columns: calc((100% - 26px) / 2.18);
+        grid-auto-columns: calc((100% - 8px) / 2);
         overflow-x: auto;
         scroll-snap-type: x mandatory;
         scroll-behavior: smooth;
@@ -1431,7 +1438,7 @@
         <div class="modal-left-controls desktop-nav-cluster">
           <button type="button" class="btn btn-sm" id="prevProjBtn" aria-label="Projeto anterior">‹</button>
           <span class="desktop-topbar-title" id="desktopModalTitle">Projeto</span>
-          <span class="modal-counter" id="modalCounter">1 / 6</span>
+          <span class="modal-counter" id="modalCounter" hidden>1 / 6</span>
           <button type="button" class="btn btn-sm" id="nextProjBtn" aria-label="Próximo projeto">›</button>
         </div>
         <div class="mobile-nav-cluster">
@@ -1452,6 +1459,7 @@
       </div>
 
       <div class="modal-split" id="modalSplit"></div>
+      <div class="mobile-bottom-bar" id="mobileProjActions"></div>
     </div>
   </div>
 
@@ -2009,6 +2017,7 @@
     const nextProjBtn = document.getElementById("nextProjBtn");
     const mobTopPrevProj = document.getElementById("mobTopPrevProj");
     const mobTopNextProj = document.getElementById("mobTopNextProj");
+    const mobileProjActions = document.getElementById("mobileProjActions");
     const copyProjLinkBtn = document.getElementById("copyProjLinkBtn");
     const closeProjBtn = document.getElementById("closeProjBtn");
     const mobileBackProjBtn = document.getElementById("mobileBackProjBtn");
@@ -2175,6 +2184,10 @@
       if (topActions) {
         topActions.innerHTML = buildActionLinks(p);
         bindToastLinks(topActions);
+      }
+      if (mobileProjActions) {
+        mobileProjActions.innerHTML = buildActionLinks(p);
+        bindToastLinks(mobileProjActions);
       }
 
       const subtabsHtml = p.subtabs ? `<div class="subtabs" role="tablist">${p.subtabs.map((st, i) => `<button type="button" class="subtab ${i === activeSubtab ? "active" : ""}" data-sub="${i}" role="tab" aria-selected="${i === activeSubtab}">${st.label}</button>`).join("")}</div>` : "";
