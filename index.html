@@ -17,24 +17,24 @@
       --font-sans: "Inter", "Segoe UI Variable Text", "Segoe UI", system-ui, -apple-system, sans-serif;
       --font-mono: ui-monospace, "Cascadia Code", "JetBrains Mono", Consolas, monospace;
 
-      --bg: #f3f5f8;
-      --surface: #ffffff;
-      --surface-subtle: #f7f9fc;
-      --surface-footer: #eaeff5;
-      --surface-hover: #edf1f7;
-      --border: #dce2ec;
-      --border-strong: #b4bfd0;
-      --text: #111827;
-      --text-secondary: #374151;
-      --text-muted: #556070;
-      --accent: #1e3a5f;
-      --accent-hover: #152b47;
+      --bg: #eef2f6;
+      --surface: #fcfdfe;
+      --surface-subtle: #f4f7fa;
+      --surface-footer: #e6ecf3;
+      --surface-hover: #e8eef5;
+      --border: #d4dce6;
+      --border-strong: #9fb0c5;
+      --text: #0f172a;
+      --text-secondary: #334155;
+      --text-muted: #526074;
+      --accent: #1d4ed8;
+      --accent-hover: #1e40af;
       --on-accent: #ffffff;
-      --accent-soft: #e9f0f9;
-      --accent-border: #bdd0e8;
-      --ok: #047857;
-      --ok-soft: #ecfdf5;
-      --ok-border: #a7f3d0;
+      --accent-soft: #eff6ff;
+      --accent-border: #bfdbfe;
+      --ok: #0f766e;
+      --ok-soft: #f0fdfa;
+      --ok-border: #99f6e4;
       --backdrop: rgba(15, 23, 42, 0.64);
       --card-shadow: 0 1px 3px rgba(15, 23, 42, 0.06);
       --card-shadow-hover: 0 10px 26px rgba(15, 23, 42, 0.12);
@@ -45,24 +45,24 @@
     }
 
     [data-theme="dark"] {
-      --bg: #0f1115;
-      --surface: #171a21;
-      --surface-subtle: #1d212a;
-      --surface-footer: #13161d;
-      --surface-hover: #232834;
-      --border: #2a303d;
-      --border-strong: #495266;
-      --text: #f3f4f6;
-      --text-secondary: #c5cbd6;
-      --text-muted: #939cad;
+      --bg: #0b0e14;
+      --surface: #131720;
+      --surface-subtle: #191f2b;
+      --surface-footer: #0f131b;
+      --surface-hover: #1f2636;
+      --border: #262f40;
+      --border-strong: #3f4c66;
+      --text: #f1f5f9;
+      --text-secondary: #cbd5e1;
+      --text-muted: #94a3b8;
       --accent: #60a5fa;
       --accent-hover: #93c5fd;
-      --on-accent: #0b1220;
-      --accent-soft: rgba(96, 165, 250, 0.13);
+      --on-accent: #07111f;
+      --accent-soft: rgba(96, 165, 250, 0.14);
       --accent-border: rgba(96, 165, 250, 0.36);
-      --ok: #34d399;
-      --ok-soft: rgba(52, 211, 153, 0.12);
-      --ok-border: rgba(52, 211, 153, 0.34);
+      --ok: #2dd4bf;
+      --ok-soft: rgba(45, 212, 191, 0.12);
+      --ok-border: rgba(45, 212, 191, 0.32);
       --backdrop: rgba(4, 5, 8, 0.82);
       --card-shadow: 0 1px 3px rgba(0, 0, 0, 0.38);
       --card-shadow-hover: 0 14px 32px rgba(0, 0, 0, 0.55);
@@ -873,6 +873,7 @@
           <button type="button" class="btn btn-sm" id="nextProjBtn" aria-label="Próximo projeto">Próximo →</button>
         </div>
         <div class="modal-right-controls">
+          <div id="modalTopActions" style="display:inline-flex;align-items:center;gap:8px;flex-wrap:wrap;"></div>
           <button type="button" class="btn btn-sm" id="copyProjLinkBtn" title="Copiar link direto deste projeto">
             <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>
             <span>Copiar link</span>
@@ -1178,53 +1179,18 @@
         const card = document.createElement("article");
         card.className = "card";
         const repoExt = p.repoUrl && p.repoUrl.startsWith("http");
-        card.innerHTML = `
-          <button type="button" class="card-open-btn">
-            <div class="card-cover" aria-hidden="true">${p.cover}</div>
-            <div class="card-body">
-              <div class="card-top-row">
-                <span class="tag">${p.tag}</span>
-                <span class="metric-chip">${p.metricChip}</span>
-              </div>
-              <h2>${p.title}</h2>
-              <p class="card-desc">${p.shortDesc}</p>
-            </div>
-          </button>
-          <div class="card-footer">
-            <span class="card-stack">${p.stackShort}</span>
-            <div class="card-footer-actions">
-              <a class="card-repo-btn" href="${p.repoUrl}" ${repoExt ? 'target="_blank" rel="noopener"' : 'onclick="showToast(&quot;Repositório será vinculado após saneamento.&quot;); return false;"'} title="Repositório" aria-label="Repositório">
-                <svg class="ico-fill" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.57.11.78-.25.78-.55 0-.27-.01-1-.02-1.96-3.2.7-3.88-1.54-3.88-1.54-.52-1.33-1.28-1.69-1.28-1.69-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.68 0-1.26.45-2.28 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.18 1.18a11.1 11.1 0 0 1 5.8 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.83 1.19 3.09 0 4.41-2.69 5.39-5.25 5.67.41.36.78 1.06.78 2.13 0 1.54-.01 2.78-.01 3.16 0 .31.21.67.79.55A11.51 11.51 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5z"/></svg>
-              </a>
-              <button type="button" class="card-cta">Ver projeto →</button>
-            </div>
-          </div>
-        `;
-        const openTriggers = card.querySelectorAll(".card-open-btn, .card-cta");
-        openTriggers.forEach(btn => btn.addEventListener("click", () => {
-          lastFocused = card.querySelector(".card-open-btn");
-          openProject(idx, 0, 0);
-        }));
-        grid.appendChild(card);
-      });
-    }
-
-    function getCurrentSlides() {
-      const p = PROJECTS[activeProject];
-      const data = p.subtabs ? p.subtabs[activeSubtab] : p;
-      return { p, data, slides: data.slides || p.slides };
-    }
-
-    function openProject(idx, subIdx = 0, slideIdx = 0) {
-      activeProject = (idx + PROJECTS.length) % PROJECTS.length;
-      activeSubtab = subIdx;
-      const { p, data, slides } = getCurrentSlides();
-      activeSlide = (slideIdx + slides.length) % slides.length;
-      const slide = slides[activeSlide];
-      modalCounter.textContent = `${activeProject + 1} / ${PROJECTS.length}`;
-
-      const repoExt = p.repoUrl && p.repoUrl.startsWith("http");
       const demoExt = p.demoUrl && p.demoUrl.startsWith("http");
+      const topActions = document.getElementById("modalTopActions");
+      if (topActions) {
+        topActions.innerHTML = `
+          <a class="btn btn-sm btn-primary" href="${p.repoUrl}" ${repoExt ? 'target="_blank" rel="noopener"' : 'data-toast="Link do repositório será conectado após saneamento."'}><svg class="ico-fill" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.57.11.78-.25.78-.55 0-.27-.01-1-.02-1.96-3.2.7-3.88-1.54-3.88-1.54-.52-1.33-1.28-1.69-1.28-1.69-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.68 0-1.26.45-2.28 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.18 1.18a11.1 11.1 0 0 1 5.8 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.83 1.19 3.09 0 4.41-2.69 5.39-5.25 5.67.41.36.78 1.06.78 2.13 0 1.54-.01 2.78-.01 3.16 0 .31.21.67.79.55A11.51 11.51 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5z"/></svg><span>${p.repoLabel}</span></a>
+          <a class="btn btn-sm" href="${p.demoUrl}" ${demoExt ? 'target="_blank" rel="noopener"' : 'data-toast="Link da demonstração será conectado em seguida."'}>${p.demoLabel} ↗</a>
+        `;
+        topActions.querySelectorAll("a[data-toast]").forEach(a => a.addEventListener("click", e => {
+          e.preventDefault();
+          showToast(a.dataset.toast);
+        }));
+      }
       const subtabsHtml = p.subtabs ? `<div class="subtabs" role="tablist">${p.subtabs.map((st, i) => `<button type="button" class="subtab ${i === activeSubtab ? "active" : ""}" data-sub="${i}" role="tab" aria-selected="${i === activeSubtab}">${st.label}</button>`).join("")}</div>` : "";
 
       modalSplit.innerHTML = `
@@ -1243,16 +1209,12 @@
         </div>
         <div class="modal-info-pane">
           <div class="info-header"><span class="tag">${p.tag}</span><h2 id="caseTitle">${p.title}</h2><p>${p.shortDesc}</p></div>
-          <div class="project-actions">
-            <a class="btn btn-sm btn-primary" href="${p.repoUrl}" ${repoExt ? 'target="_blank" rel="noopener"' : 'onclick="showToast(&quot;Link será apontado ao repositório público.\&quot;); return false;"'}><svg class="ico-fill" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.57.11.78-.25.78-.55 0-.27-.01-1-.02-1.96-3.2.7-3.88-1.54-3.88-1.54-.52-1.33-1.28-1.69-1.28-1.69-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.68 0-1.26.45-2.28 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.18 1.18a11.1 11.1 0 0 1 5.8 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.83 1.19 3.09 0 4.41-2.69 5.39-5.25 5.67.41.36.78 1.06.78 2.13 0 1.54-.01 2.78-.01 3.16 0 .31.21.67.79.55A11.51 11.51 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5z"/></svg><span>${p.repoLabel}</span></a>
-            <a class="btn btn-sm" href="${p.demoUrl}" ${demoExt ? 'target="_blank" rel="noopener"' : 'onclick="showToast(&quot;Link será apontado à página ou captura.\&quot;); return false;"'}>${p.demoLabel} ↗</a>
-          </div>
           <div class="metrics-strip">${p.metrics.map(m => `<div class="metric-pill"><strong>${m.val}</strong><span>${m.lbl}</span></div>`).join("")}</div>
           <div class="info-block"><h3>Resultado</h3><p>${data.result}</p></div>
           <div class="info-block"><h3>Problema</h3><p>${data.problem}</p></div>
-          <div class="info-block"><h3>Ferramentas</h3><div class="pills">${p.tools.map(t => `<span class="pill">${t}</span>`).join("")}</div></div>
           <div class="info-block"><h3>Como foi estruturado</h3><ul class="step-list">${data.decisions.map(d => `<li>${d}</li>`).join("")}</ul></div>
           <div class="info-block"><h3>${data.exampleTitle}</h3><pre class="example-pre">${data.exampleCode}</pre></div>
+          <div class="info-block"><h3>Ferramentas</h3><div class="pills">${p.tools.map(t => `<span class="pill">${t}</span>`).join("")}</div></div>
         </div>
       `;
 
@@ -1277,6 +1239,20 @@
     copyEmailBtn.addEventListener("click", () => copyText("caionunes678@gmail.com", "E-mail"));
     copyPhoneBtn.addEventListener("click", () => copyText("(21) 98662-0788", "WhatsApp"));
     copyProjLinkBtn.addEventListener("click", () => copyText(window.location.href, "Link do projeto"));
+    const SITE_LINKS = {
+      cvPdfUrl: "Caio-Correia-Curriculo-v8.pdf",
+      cvPdfFilename: "Caio-Correia-Curriculo-v8.pdf",
+      projectBaseUrl: window.location.origin + window.location.pathname
+    };
+    [downloadCvBtn, modalDownloadCv].forEach(el => {
+      el.href = SITE_LINKS.cvPdfUrl;
+      el.setAttribute("download", SITE_LINKS.cvPdfFilename);
+      el.addEventListener("click", () => {
+        if (window.location.protocol === "file:") {
+          showToast("Coloque Caio-Correia-Curriculo-v8.pdf na mesma pasta ou use Imprimir / PDF.");
+        }
+      });
+    });
     openCvBtn.addEventListener("click", openCv); closeCvBtn.addEventListener("click", closeCv); closeProjBtn.addEventListener("click", closeProject); printCvBtn.addEventListener("click", () => window.print());
     [downloadCvBtn, modalDownloadCv].forEach(el => el.addEventListener("click", () => { if (window.location.protocol === "file:") showToast("Coloque Caio-Correia-Curriculo-v8.pdf na mesma pasta ou use Imprimir / PDF."); }));
     prevProjBtn.addEventListener("click", () => openProject(activeProject - 1, 0, 0)); nextProjBtn.addEventListener("click", () => openProject(activeProject + 1, 0, 0));
