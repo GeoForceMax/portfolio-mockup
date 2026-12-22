@@ -2010,7 +2010,8 @@
         metrics: [{ val: "3 navegadores", lbl: "Edge · Firefox · Chrome" }, { val: "HTTPS ativo", lbl: "documentação no ar" }, { val: "Isolado", lbl: "catálogo por conta" }],
         slides: [
           { label: "Site & Docs Reais", caption: "Captura real da documentação pública em HTTPS do Flow Voice Lab no GitHub Pages.", img: "assets/flow-voice-lab-site.png" },
-          { label: "Painel da Extensão", caption: "Fluxo integrado com busca de vozes e resolução automática de atalhos.", svg: VIEWS.voice_1 },
+          { label: "Demo Extensão (6s)", caption: "Gravação real da tela de configuração e sincronização local do Flow Voice Lab v1.0.7.", video: "assets/real-flow-voice-lab-options-demo.mp4", poster: "assets/real-flow-voice-lab-options.png" },
+          { label: "Opções Reais (v1.0.7)", caption: "Captura real das opções do Flow Voice Lab v1.0.7 no Edge (banco compartilhado local e permissões).", img: "assets/real-flow-voice-lab-options.png" },
           { label: "Arquitetura & Docs", caption: "Persistência local em JSON com backups e documentação pública em HTTPS.", svg: VIEWS.voice_2 },
           { label: "Multi-navegador", caption: "Empacotamento validado e versionado para Edge, Firefox e Chrome.", svg: VIEWS.voice_3 }
         ],
@@ -2026,13 +2027,16 @@
         id: "extensoes-lote", tag: "Automação em Lote", metricChip: "2 extensões",
         title: "Flow Studio & GPT Image Studio",
         shortDesc: "Extensões para enfileirar comandos em lote, gerenciar múltiplas áreas e salvar arquivos automaticamente em pastas.",
-        stackShort: "JavaScript · Filas · Pastas Automáticas", cover: `<img src="assets/extensoes-lote-fluxo.png" alt="Arquitetura das extensões de automação em lote" loading="lazy" />`,
+        stackShort: "JavaScript · Filas · Pastas Automáticas", cover: `<img src="assets/gpt-image-studio-real-bancada.png" alt="Captura real do GPT Image Studio no Microsoft Edge" loading="lazy" />`,
         metrics: [{ val: "Até 12 áreas", lbl: "na mesma aba" }, { val: "Pastas p/c/v", lbl: "salvamento automático" }, { val: "Fila segura", lbl: "sem duplicações" }],
         subtabs: [
           {
             label: "Flow Studio",
             slides: [
-              { label: "Arquitetura MV3", caption: "Visão técnica das duas extensões (559 testes automatizados em Chrome, Edge e Firefox).", img: "assets/extensoes-lote-fluxo.png" },
+              { label: "Demo Real (6s)", caption: "Sequência real de capturas do GPT Image Studio rodando no Microsoft Edge (bancada, controles e importação).", video: "assets/gpt-image-studio-demo.mp4", poster: "assets/gpt-image-studio-real-bancada.png" },
+              { label: "Bancada Real (Edge)", caption: "Captura real do GPT Image Studio no Microsoft Edge (1366×768) com áreas e fila de trabalho.", img: "assets/gpt-image-studio-real-bancada.png" },
+              { label: "Controles & Chips", caption: "Captura real da interface com filtros rápidos e seleção de lote no Edge.", img: "assets/gpt-image-studio-real-chips.png" },
+              { label: "Importação em Lote", caption: "Captura real do diálogo de importação e distribuição nas áreas de trabalho.", img: "assets/gpt-image-studio-real-import.png" },
               { label: "Bancada e Fila", caption: "Importação em lote, controle de fila e salvamento automático em subpastas.", svg: VIEWS.flow_1 },
               { label: "Configurações", caption: "Preferências, filtros rápidos por status e vínculo de pasta raiz.", svg: VIEWS.ext_2 },
               { label: "GPT Image Studio", caption: "Extensão complementar para múltiplas áreas simultâneas em uma única aba.", svg: VIEWS.gpt_1 }
@@ -2046,7 +2050,10 @@
           {
             label: "GPT Image Studio",
             slides: [
-              { label: "Bancada Multiárea", caption: "Até 12 áreas simultâneas na mesma aba com modo foco e grade configurável.", svg: VIEWS.gpt_1 },
+              { label: "Demo Real (6s)", caption: "Sequência real do GPT Image Studio rodando no Microsoft Edge (bancada, controles e importação).", video: "assets/gpt-image-studio-demo.mp4", poster: "assets/gpt-image-studio-real-bancada.png" },
+              { label: "Bancada Real (Edge)", caption: "Captura real do GPT Image Studio no Microsoft Edge (1366×768).", img: "assets/gpt-image-studio-real-bancada.png" },
+              { label: "Controles & Chips", caption: "Captura real dos chips e filtros de trabalho no Edge.", img: "assets/gpt-image-studio-real-chips.png" },
+              { label: "Importação em Lote", caption: "Captura real da importação em lote no Edge.", img: "assets/gpt-image-studio-real-import.png" },
               { label: "Configurações", caption: "Interface dark limpa com abas de layout, importação em lote e pasta raiz.", svg: VIEWS.ext_2 },
               { label: "Flow Studio", caption: "Extensão irmã voltada a filas e organização de projetos no Google Flow.", svg: VIEWS.flow_1 }
             ],
