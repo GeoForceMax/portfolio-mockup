@@ -817,22 +817,71 @@
     .modal-actions-group { display: inline-flex; align-items: center; gap: 8px; }
     .modal-top-actions { display: inline-flex; align-items: center; gap: 8px; }
     .mobile-back-btn,
+    .mobile-nav-cluster,
+    .mobile-chevron-btn,
     .mobile-topbar-title,
-    .mobile-bottom-bar,
     .stage-mobile-bar,
-    .mobile-proj-nav,
     .lightbox-mobile-controls { display: none; }
+
+    #themeToggle,
+    .split-pill .split-main { line-height: 1; }
+    #themeToggle .ico,
+    .split-pill.primary .split-main .ico { width: 16px; height: 16px; }
+
+    .action-pair {
+      display: inline-flex;
+      align-items: stretch;
+      height: 32px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-strong);
+      background: var(--surface);
+      overflow: hidden;
+    }
+    .action-pair-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 0 11px;
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--text);
+      background: transparent;
+      white-space: nowrap;
+      transition: background 0.14s, color 0.14s;
+    }
+    .action-pair-btn:hover { background: var(--surface-hover); color: var(--accent); }
+    .action-pair-arrow {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 26px;
+      border-left: 1px solid var(--border);
+      color: var(--text-muted);
+      font-size: 13px;
+      transition: background 0.14s, color 0.14s;
+    }
+    .action-pair-arrow:hover { background: var(--surface-hover); color: var(--accent); }
+    .action-pair.primary {
+      background: var(--accent-soft);
+      border-color: var(--accent-border);
+    }
+    .action-pair.primary .action-pair-btn { color: var(--accent); }
+    .action-pair.primary .action-pair-arrow {
+      border-left-color: var(--accent-border);
+      color: var(--accent);
+    }
 
     .lightbox-title { font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
     .lightbox-top-actions { display: inline-flex; align-items: center; gap: 8px; flex-shrink: 0; }
-    .lightbox-pill-btn {
-      height: 34px; padding: 0 12px; border-radius: 8px;
+    .lightbox-icon-btn {
+      width: 34px; height: 34px; border-radius: 8px;
       border: 1px solid rgba(255, 255, 255, 0.25); background: rgba(31, 36, 48, 0.85);
-      color: #f1f5f9; font-size: 12.5px; font-weight: 600; white-space: nowrap;
+      color: #f1f5f9; display: inline-flex; align-items: center; justify-content: center;
     }
-    .lightbox-pill-btn:hover, .lightbox-pill-btn.active {
-      background: #2563eb; border-color: #60a5fa; color: #ffffff;
+    .lightbox-icon-btn:hover, .lightbox-icon-btn.active {
+      background: var(--accent); border-color: var(--accent-hover); color: var(--on-accent);
     }
+    .lightbox-icon-btn .ico { width: 16px; height: 16px; }
     .lightbox-viewport {
       width: 100%; height: 100%; overflow: hidden; display: flex; align-items: center; justify-content: center;
     }
@@ -859,7 +908,6 @@
 
     /* Mobile-native experience (<= 720px) */
     @media (max-width: 720px) {
-      .subbar .hint { font-size: 12px; }
       .card-desc {
         display: block;
         -webkit-line-clamp: unset;
@@ -867,6 +915,17 @@
         font-size: 13.5px;
         line-height: 1.45;
       }
+
+      .toolbar {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        width: 100%;
+        gap: 8px;
+      }
+      .toolbar > .split-pill:nth-child(1),
+      .toolbar > .split-pill:nth-child(2) { grid-column: 1 / -1; width: 100%; }
+      .split-pill.primary,
+      #themeToggle { height: 38px; width: 100%; }
 
       .modal {
         width: 100vw;
@@ -876,28 +935,26 @@
         overflow: hidden;
       }
 
-      /* Sleek single-row 52px mobile app bar */
       .modal-topbar {
         display: flex;
         align-items: center;
         justify-content: space-between;
-        gap: 8px;
-        height: 52px;
-        padding: 0 10px;
+        gap: 4px;
+        height: 50px;
+        padding: 0 8px;
         background: var(--surface);
         border-bottom: 1px solid var(--border);
       }
 
       .mobile-back-btn {
         display: inline-flex;
-        width: 38px;
-        height: 38px;
+        width: 36px;
+        height: 36px;
         border: none;
         background: transparent;
         color: var(--text);
         flex-shrink: 0;
       }
-      .mobile-back-btn:hover { background: var(--surface-hover); border: none; }
       .mobile-back-btn .ico { width: 20px; height: 20px; }
 
       .modal-left-controls,
@@ -905,11 +962,33 @@
       #closeCvBtn,
       #modalTopActions { display: none; }
 
+      .mobile-nav-cluster {
+        display: flex;
+        align-items: center;
+        flex: 1 1 auto;
+        min-width: 0;
+        gap: 2px;
+      }
+      .mobile-chevron-btn {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        width: 30px;
+        height: 36px;
+        border: none;
+        background: transparent;
+        color: var(--text-secondary);
+        font-size: 22px;
+        line-height: 1;
+        flex-shrink: 0;
+        border-radius: 6px;
+      }
+      .mobile-chevron-btn:hover { background: var(--surface-hover); color: var(--accent); }
       .mobile-topbar-title {
         display: block;
         flex: 1 1 auto;
         min-width: 0;
-        font-size: 15px;
+        font-size: 14px;
         font-weight: 700;
         color: var(--text);
         white-space: nowrap;
@@ -931,32 +1010,26 @@
         overflow: hidden;
         text-overflow: ellipsis;
       }
-      .cv-topbar .modal-right-controls {
-        width: 38px;
-        flex-shrink: 0;
-      }
+      .cv-topbar .modal-right-controls { width: 36px; flex-shrink: 0; }
       .cv-actions-group { display: none; }
 
       .modal-right-controls {
         display: flex;
         align-items: center;
-        gap: 4px;
+        gap: 2px;
         flex-shrink: 0;
       }
       .modal-actions-group { display: flex; }
-
       #copyProjLinkBtn {
-        width: 38px;
-        height: 38px;
+        width: 36px;
+        height: 36px;
         padding: 0;
         border: none;
         background: transparent;
         color: var(--text-secondary);
       }
       #copyProjLinkBtn span { display: none; }
-      #copyProjLinkBtn .ico { width: 18px; height: 18px; }
 
-      /* Scrollable body between top app bar and sticky bottom thumb bar */
       .modal-split {
         display: flex;
         flex-direction: column;
@@ -968,7 +1041,6 @@
         background: var(--bg);
       }
 
-      /* Edge-to-edge full-bleed gallery pane with zero overlays on top of images */
       .modal-visual-pane {
         padding: 0 0 12px;
         gap: 10px;
@@ -984,21 +1056,17 @@
       .subtabs {
         display: grid;
         grid-template-columns: 1fr 1fr;
-        width: calc(100% - 28px);
-        margin: 10px 14px 0;
+        width: calc(100% - 24px);
+        margin: 10px 12px 0;
         align-self: stretch;
       }
-      .subtab {
-        padding: 8px 10px;
-        font-size: 13px;
-        text-align: center;
-      }
+      .subtab { padding: 8px 10px; font-size: 13px; text-align: center; }
 
       .stage-wrap {
         width: 100%;
-        min-height: 0;
+        min-height: 238px;
         max-height: none;
-        aspect-ratio: 16 / 9;
+        aspect-ratio: 16 / 10;
         border-radius: 0;
         border-left: none;
         border-right: none;
@@ -1007,14 +1075,22 @@
         flex: none;
         background: #0d111a;
       }
-
-      /* Hide ALL overlays on mobile so images are 100% unobstructed */
       .stage-wrap .stage-badge-left,
       .stage-wrap .stage-badge-count,
-      .stage-wrap .gal-arrow,
-      .stage-wrap .stage-zoom-btn { display: none; }
+      .stage-wrap .gal-arrow { display: none; }
 
-      /* Clean slim control bar directly beneath the image */
+      .stage-wrap .stage-zoom-btn {
+        display: inline-flex;
+        width: 38px;
+        height: 38px;
+        right: 10px;
+        bottom: 10px;
+        border-radius: 10px;
+        background: rgba(15, 23, 42, 0.84);
+        border: 1px solid rgba(255, 255, 255, 0.28);
+      }
+      .stage-wrap .stage-zoom-btn .ico { width: 17px; height: 17px; }
+
       .stage-mobile-bar {
         display: flex;
         align-items: center;
@@ -1028,26 +1104,17 @@
         color: var(--text-muted);
         background: var(--surface-subtle);
         border: 1px solid var(--border);
-        padding: 3px 8px;
+        padding: 4px 8px;
         border-radius: 6px;
         white-space: nowrap;
-        overflow: hidden;
-        text-overflow: ellipsis;
-        min-width: 0;
       }
-      .stage-mob-nav {
-        display: inline-flex;
-        align-items: center;
-        gap: 6px;
-        flex-shrink: 0;
-      }
+      .stage-mob-nav { display: inline-flex; align-items: center; gap: 6px; }
       .stage-mob-btn {
         display: inline-flex;
         align-items: center;
         justify-content: center;
-        min-width: 34px;
-        height: 34px;
-        padding: 0 8px;
+        width: 34px;
+        height: 32px;
         border-radius: 8px;
         border: 1px solid var(--border-strong);
         background: var(--surface-subtle);
@@ -1055,13 +1122,6 @@
         font-size: 18px;
         line-height: 1;
       }
-      .stage-mob-btn.zoom {
-        gap: 4px;
-        font-size: 12px;
-        font-weight: 600;
-        padding: 0 9px;
-      }
-      .stage-mob-btn.zoom .ico { width: 14px; height: 14px; }
       .stage-mob-count {
         font-family: var(--font-mono);
         font-size: 12px;
@@ -1079,7 +1139,6 @@
         color: var(--text-secondary);
       }
 
-      /* Horizontal scrollable thumbnail strip — bigger previews, ZERO truncated labels */
       .thumb-strip {
         display: flex;
         overflow-x: auto;
@@ -1090,21 +1149,11 @@
         scrollbar-width: none;
       }
       .thumb-strip::-webkit-scrollbar { display: none; }
-      .thumb-btn {
-        flex: 0 0 142px;
-        scroll-snap-align: start;
-        border-width: 2px;
-      }
-      .thumb-label {
-        font-size: 11.5px;
-        padding: 6px 7px;
-        white-space: normal;
-        line-height: 1.25;
-      }
+      .thumb-btn { flex: 0 0 156px; scroll-snap-align: start; border-width: 2px; }
+      .thumb-label { font-size: 11.5px; padding: 6px 7px; white-space: normal; line-height: 1.25; }
 
-      /* Cleaner editorial info layout — less box-inside-box clutter */
       .modal-info-pane {
-        padding: 16px 14px 20px;
+        padding: 16px 14px 24px;
         gap: 14px;
         overflow: visible;
         flex: none;
@@ -1116,7 +1165,14 @@
       .info-header h2 { font-size: 20px; margin-top: 8px; }
       .info-header p { font-size: 14px; line-height: 1.48; }
 
-      /* Single unified spec card instead of 3 fat separate blue boxes */
+      .mobile-action-pairs {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 8px;
+      }
+      .mobile-action-pairs .action-pair { width: 100%; height: 38px; }
+      .mobile-action-pairs .action-pair-btn { flex: 1 1 auto; justify-content: center; padding: 0 8px; font-size: 12.5px; }
+
       .metrics-strip {
         display: flex;
         flex-direction: column;
@@ -1139,140 +1195,37 @@
         border-radius: 0;
       }
       .metric-pill:first-child { border-top: none; }
-      .metric-pill strong {
-        font-size: 13.5px;
-        white-space: nowrap;
-        flex-shrink: 0;
-      }
-      .metric-pill span {
-        font-size: 12.5px;
-        text-align: right;
-        white-space: normal;
-        color: var(--text-secondary);
-      }
+      .metric-pill strong { font-size: 13.5px; white-space: nowrap; flex-shrink: 0; }
+      .metric-pill span { font-size: 12.5px; text-align: right; white-space: normal; color: var(--text-secondary); }
 
-      .info-block {
-        background: var(--surface);
-        border: 1px solid var(--border);
-        border-radius: 10px;
-        padding: 13px 14px;
-      }
+      .info-block { background: var(--surface); border: 1px solid var(--border); border-radius: 10px; padding: 13px 14px; }
       .info-block h3 { font-size: 11px; margin-bottom: 6px; }
       .info-block p { font-size: 14px; line-height: 1.52; }
       .step-list { gap: 8px; }
       .step-list li { font-size: 13.8px; line-height: 1.48; }
-      .example-pre {
-        max-width: 100%;
-        overflow-x: auto;
-        font-size: 12px;
-        line-height: 1.5;
-        padding: 10px 12px;
-      }
+      .example-pre { max-width: 100%; overflow-x: auto; font-size: 12px; line-height: 1.5; padding: 10px 12px; }
       .pill { font-size: 12.5px; padding: 4px 10px; }
 
-      /* End-of-case Previous / Next project switcher */
-      .mobile-proj-nav {
-        display: grid;
-        grid-template-columns: 1fr 1fr;
-        gap: 8px;
-        padding-top: 4px;
-      }
-      .mobile-proj-nav .btn {
-        height: 44px;
-        font-size: 13px;
-        font-weight: 600;
-        width: 100%;
-      }
-
-      /* Sticky thumb-zone action bar */
-      .mobile-bottom-bar {
-        display: grid;
-        grid-template-columns: 1.15fr 1fr;
-        gap: 8px;
-        flex-shrink: 0;
-        background: var(--surface);
-        border-top: 1px solid var(--border);
-        padding: 10px 14px max(10px, env(safe-area-inset-bottom));
-      }
-      .mobile-bottom-bar .btn {
-        height: 44px;
-        font-size: 13.5px;
-        font-weight: 600;
-        width: 100%;
-      }
-      .cv-mobile-bar { grid-template-columns: 1fr 1fr; }
-
-      /* CV Sheet padding on mobile */
       .cv-scroll { padding: 10px 8px 18px; }
       .cv-sheet { padding: 20px 16px; font-size: 13.2px; }
 
-      /* True full-bleed mobile Lightbox with 2x zoom + pan & non-overlapping controls */
       .lightbox {
         padding: 0;
-        grid-template-rows: 52px 1fr auto;
+        grid-template-rows: 50px 1fr auto;
         gap: 0;
         background: #05070b;
       }
-      .lightbox-top {
-        width: 100%;
-        height: 52px;
-        padding: 0 12px;
-        border-bottom: 1px solid rgba(255, 255, 255, 0.12);
-      }
-      .lightbox-stage-wrap {
-        width: 100vw;
-        height: 100%;
-        max-height: none;
-        aspect-ratio: auto;
-        border-radius: 0;
-        border: none;
-        background: #05070b;
-      }
+      .lightbox-top { width: 100%; height: 50px; padding: 0 10px; border-bottom: 1px solid rgba(255, 255, 255, 0.12); }
+      .lightbox-stage-wrap { width: 100vw; height: 100%; max-height: none; aspect-ratio: auto; border-radius: 0; border: none; background: #05070b; }
       .lightbox-stage-wrap .gal-arrow { display: none; }
-      .lightbox-viewport {
-        width: 100%;
-        height: 100%;
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        overflow: hidden;
-      }
-      .lightbox-canvas {
-        width: 100%;
-        height: auto;
-      }
-      .lightbox-canvas svg {
-        width: 100%;
-        height: auto;
-        aspect-ratio: 16 / 9;
-      }
-      .lightbox-stage-wrap.zoomed .lightbox-viewport {
-        display: flex;
-        align-items: center;
-        justify-content: flex-start;
-        overflow: auto;
-        -webkit-overflow-scrolling: touch;
-      }
-      .lightbox-stage-wrap.zoomed .lightbox-canvas {
-        width: 215vw;
-        min-width: 760px;
-        flex-shrink: 0;
-      }
-      .lightbox-bottom-bar {
-        width: 100%;
-        padding: 10px 12px max(12px, env(safe-area-inset-bottom));
-        border-top: 1px solid rgba(255, 255, 255, 0.12);
-        background: #0b0e14;
-        gap: 10px;
-      }
+      .lightbox-viewport { width: 100%; height: 100%; display: flex; align-items: center; justify-content: center; overflow: hidden; }
+      .lightbox-canvas { width: 100%; height: auto; }
+      .lightbox-canvas svg { width: 100%; height: auto; aspect-ratio: 16 / 9; }
+      .lightbox-stage-wrap.zoomed .lightbox-viewport { display: flex; align-items: center; justify-content: flex-start; overflow: auto; -webkit-overflow-scrolling: touch; }
+      .lightbox-stage-wrap.zoomed .lightbox-canvas { width: 220vw; min-width: 780px; flex-shrink: 0; }
+      .lightbox-bottom-bar { width: 100%; padding: 10px 12px max(12px, env(safe-area-inset-bottom)); border-top: 1px solid rgba(255, 255, 255, 0.12); background: #0b0e14; gap: 10px; }
       .lightbox-bottom { font-size: 12.5px; line-height: 1.4; }
-      .lightbox-mobile-controls {
-        display: flex;
-        align-items: center;
-        justify-content: space-between;
-        width: 100%;
-        gap: 10px;
-      }
+      .lightbox-mobile-controls { display: flex; align-items: center; justify-content: space-between; width: 100%; gap: 10px; }
     }
 
     /* Landscape phones: maximize the lightbox image */
@@ -1370,7 +1323,11 @@
           <span class="modal-counter" id="modalCounter">1 / 6</span>
           <button type="button" class="btn btn-sm" id="nextProjBtn" aria-label="Próximo projeto">Próximo →</button>
         </div>
-        <div class="mobile-topbar-title" id="mobileModalTitle">Projeto</div>
+        <div class="mobile-nav-cluster">
+          <button type="button" class="mobile-chevron-btn" id="mobTopPrevProj" aria-label="Projeto anterior">‹</button>
+          <div class="mobile-topbar-title" id="mobileModalTitle">Projeto</div>
+          <button type="button" class="mobile-chevron-btn" id="mobTopNextProj" aria-label="Próximo projeto">›</button>
+        </div>
         <div class="modal-right-controls">
           <div class="modal-actions-group">
             <div id="modalTopActions" class="modal-top-actions"></div>
@@ -1384,8 +1341,6 @@
       </div>
 
       <div class="modal-split" id="modalSplit"></div>
-
-      <div class="mobile-bottom-bar" id="mobileProjActions"></div>
     </div>
   </div>
 
@@ -1454,10 +1409,6 @@
           </div>
         </article>
       </div>
-      <div class="mobile-bottom-bar cv-mobile-bar">
-        <button type="button" class="btn" id="mobilePrintCvBtn">Imprimir / PDF</button>
-        <a class="btn btn-primary" href="Caio-Correia-Curriculo-v8.pdf" download="Caio-Correia-Curriculo-v8.pdf" id="mobileDownloadCv">Baixar PDF ↓</a>
-      </div>
     </div>
   </div>
 
@@ -1465,7 +1416,9 @@
     <div class="lightbox-top">
       <span id="lightboxTitle" class="lightbox-title"></span>
       <div class="lightbox-top-actions">
-        <button type="button" class="lightbox-pill-btn" id="lbZoomToggleBtn" aria-label="Alternar zoom">2× Zoom</button>
+        <button type="button" class="lightbox-icon-btn" id="lbZoomToggleBtn" title="Ampliar / Ajustar" aria-label="Alternar zoom">
+          <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.35-4.35"/><path d="M11 8v6"/><path d="M8 11h6"/></svg>
+        </button>
         <button type="button" class="lightbox-close" id="closeLightboxBtn" aria-label="Fechar">×</button>
       </div>
     </div>
@@ -1941,9 +1894,10 @@
     const modalSplit = document.getElementById("modalSplit");
     const modalCounter = document.getElementById("modalCounter");
     const mobileModalTitle = document.getElementById("mobileModalTitle");
-    const mobileProjActions = document.getElementById("mobileProjActions");
     const prevProjBtn = document.getElementById("prevProjBtn");
     const nextProjBtn = document.getElementById("nextProjBtn");
+    const mobTopPrevProj = document.getElementById("mobTopPrevProj");
+    const mobTopNextProj = document.getElementById("mobTopNextProj");
     const copyProjLinkBtn = document.getElementById("copyProjLinkBtn");
     const closeProjBtn = document.getElementById("closeProjBtn");
     const mobileBackProjBtn = document.getElementById("mobileBackProjBtn");
@@ -1953,10 +1907,8 @@
     const closeCvBtn = document.getElementById("closeCvBtn");
     const mobileBackCvBtn = document.getElementById("mobileBackCvBtn");
     const printCvBtn = document.getElementById("printCvBtn");
-    const mobilePrintCvBtn = document.getElementById("mobilePrintCvBtn");
     const downloadCvBtn = document.getElementById("downloadCvBtn");
     const modalDownloadCv = document.getElementById("modalDownloadCv");
-    const mobileDownloadCv = document.getElementById("mobileDownloadCv");
 
     const lightbox = document.getElementById("lightbox");
     const lightboxStageWrap = document.getElementById("lightboxStageWrap");
@@ -2001,14 +1953,20 @@
         : `<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg><span>Escuro</span>`;
     }
 
-    function buildActionLinks(p, sizeClass) {
+    function buildActionLinks(p) {
       const repoExt = p.repoUrl && p.repoUrl.startsWith("http");
       const demoExt = p.demoUrl && p.demoUrl.startsWith("http");
       const repoAttr = repoExt ? 'target="_blank" rel="noopener"' : 'data-toast="Link do repositório será conectado após saneamento."';
       const demoAttr = demoExt ? 'target="_blank" rel="noopener"' : 'data-toast="Link da demonstração será conectado em seguida."';
       return `
-        <a class="btn ${sizeClass} btn-primary" href="${p.repoUrl}" ${repoAttr}>${GH_ICON}<span>${p.repoLabel}</span></a>
-        <a class="btn ${sizeClass}" href="${p.demoUrl}" ${demoAttr}>${p.demoLabel} ↗</a>
+        <div class="action-pair primary">
+          <a class="action-pair-btn" href="${p.repoUrl}" ${repoAttr}>${GH_ICON}<span>${p.repoLabel}</span></a>
+          <a class="action-pair-arrow" href="${p.repoUrl}" ${repoAttr} aria-label="Abrir ${p.repoLabel}">↗</a>
+        </div>
+        <div class="action-pair">
+          <a class="action-pair-btn" href="${p.demoUrl}" ${demoAttr}><span>${p.demoLabel}</span></a>
+          <a class="action-pair-arrow" href="${p.demoUrl}" ${demoAttr} aria-label="Abrir ${p.demoLabel}">↗</a>
+        </div>
       `;
     }
 
@@ -2101,12 +2059,8 @@
 
       const topActions = document.getElementById("modalTopActions");
       if (topActions) {
-        topActions.innerHTML = buildActionLinks(p, "btn-sm");
+        topActions.innerHTML = buildActionLinks(p);
         bindToastLinks(topActions);
-      }
-      if (mobileProjActions) {
-        mobileProjActions.innerHTML = buildActionLinks(p, "");
-        bindToastLinks(mobileProjActions);
       }
 
       const subtabsHtml = p.subtabs ? `<div class="subtabs" role="tablist">${p.subtabs.map((st, i) => `<button type="button" class="subtab ${i === activeSubtab ? "active" : ""}" data-sub="${i}" role="tab" aria-selected="${i === activeSubtab}">${st.label}</button>`).join("")}</div>` : "";
@@ -2129,7 +2083,6 @@
               <button type="button" class="stage-mob-btn" id="galMobPrev" aria-label="Imagem anterior">‹</button>
               <span class="stage-mob-count">${activeSlide + 1} / ${slides.length}</span>
               <button type="button" class="stage-mob-btn" id="galMobNext" aria-label="Próxima imagem">›</button>
-              <button type="button" class="stage-mob-btn zoom" id="stageMobZoom" aria-label="Ampliar imagem">${ZOOM_ICON}<span>Zoom</span></button>
             </div>
           </div>
           <p class="stage-caption">${slide.caption}</p>
@@ -2142,14 +2095,12 @@
           <div class="info-block"><h3>Problema</h3><p>${data.problem}</p></div>
           <div class="info-block"><h3>Como foi estruturado</h3><ul class="step-list">${data.decisions.map(d => `<li>${d}</li>`).join("")}</ul></div>
           <div class="info-block"><h3>${data.exampleTitle}</h3><pre class="example-pre">${data.exampleCode}</pre></div>
+          <div class="mobile-action-pairs">${buildActionLinks(p)}</div>
           <div class="info-block"><h3>Ferramentas</h3><div class="pills">${p.tools.map(t => `<span class="pill">${t}</span>`).join("")}</div></div>
-          <div class="mobile-proj-nav">
-            <button type="button" class="btn" id="mobPrevProjBtn">← Projeto anterior</button>
-            <button type="button" class="btn" id="mobNextProjBtn">Próximo projeto →</button>
-          </div>
         </div>
       `;
 
+      bindToastLinks(modalSplit.querySelector(".mobile-action-pairs"));
       document.getElementById("galPrev").addEventListener("click", () => openProject(activeProject, activeSubtab, activeSlide - 1));
       document.getElementById("galNext").addEventListener("click", () => openProject(activeProject, activeSubtab, activeSlide + 1));
       document.getElementById("galMobPrev").addEventListener("click", () => openProject(activeProject, activeSubtab, activeSlide - 1));
@@ -2157,13 +2108,10 @@
       const stageMedia = document.getElementById("stageMedia");
       stageMedia.addEventListener("click", () => openLightbox());
       document.getElementById("stageZoom").addEventListener("click", () => openLightbox());
-      document.getElementById("stageMobZoom").addEventListener("click", () => openLightbox());
       bindHorizontalSwipe(stageMedia,
         () => openProject(activeProject, activeSubtab, activeSlide + 1),
         () => openProject(activeProject, activeSubtab, activeSlide - 1)
       );
-      document.getElementById("mobPrevProjBtn").addEventListener("click", () => openProject(activeProject - 1, 0, 0));
-      document.getElementById("mobNextProjBtn").addEventListener("click", () => openProject(activeProject + 1, 0, 0));
 
       modalSplit.querySelectorAll(".subtab").forEach(b => b.addEventListener("click", () => openProject(activeProject, Number(b.dataset.sub), 0)));
       modalSplit.querySelectorAll(".thumb-btn").forEach(b => b.addEventListener("click", () => openProject(activeProject, activeSubtab, Number(b.dataset.slide))));
@@ -2212,7 +2160,7 @@
       lbZoomed = zoomed;
       lightboxStageWrap.classList.toggle("zoomed", zoomed);
       lbZoomToggleBtn.classList.toggle("active", zoomed);
-      lbZoomToggleBtn.textContent = zoomed ? "1× Ajustar" : "2× Zoom";
+      lbZoomToggleBtn.setAttribute("title", zoomed ? "Ajustar à tela" : "Ampliar 2×");
       if (!zoomed) {
         lightboxViewport.scrollLeft = 0;
         lightboxViewport.scrollTop = 0;
@@ -2334,7 +2282,7 @@
       cvPdfFilename: "Caio-Correia-Curriculo-v8.pdf",
       projectBaseUrl: window.location.origin + window.location.pathname
     };
-    [downloadCvBtn, modalDownloadCv, mobileDownloadCv].forEach(el => {
+    [downloadCvBtn, modalDownloadCv].forEach(el => {
       if (!el) return;
       el.href = SITE_LINKS.cvPdfUrl;
       el.setAttribute("download", SITE_LINKS.cvPdfFilename);
@@ -2357,11 +2305,12 @@
     closeCvBtn.addEventListener("click", requestCloseCv);
     mobileBackCvBtn.addEventListener("click", requestCloseCv);
     printCvBtn.addEventListener("click", () => window.print());
-    mobilePrintCvBtn.addEventListener("click", () => window.print());
-
+    
     closeProjBtn.addEventListener("click", requestCloseProject);
     mobileBackProjBtn.addEventListener("click", requestCloseProject);
     prevProjBtn.addEventListener("click", () => openProject(activeProject - 1, 0, 0));
+    mobTopPrevProj.addEventListener("click", () => openProject(activeProject - 1, 0, 0));
+    mobTopNextProj.addEventListener("click", () => openProject(activeProject + 1, 0, 0));
     nextProjBtn.addEventListener("click", () => openProject(activeProject + 1, 0, 0));
 
     lbPrevBtn.addEventListener("click", () => stepLightbox(-1));
