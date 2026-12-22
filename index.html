@@ -147,11 +147,24 @@
       flex-wrap: wrap;
     }
 
+    .toolbar-actions-row { display: contents; }
+
     @media (max-width: 640px) {
       .topbar { gap: 10px; }
       .toolbar { display: grid; grid-template-columns: 1fr 1fr; width: 100%; gap: 8px; }
       .toolbar > .split-pill:nth-child(1),
       .toolbar > .split-pill:nth-child(2) { grid-column: 1 / -1; width: 100%; }
+      .toolbar-actions-row {
+        grid-column: 1 / -1;
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 8px;
+        width: 96%;
+        margin: 0 auto;
+      }
+      .toolbar-actions-row .split-main { justify-content: center; padding: 0 6px; gap: 4px; font-size: 12.5px; }
+      .toolbar-actions-row .split-side { width: 28px; flex-shrink: 0; }
+      .toolbar-actions-row #themeToggle { font-size: 12.5px; padding: 0 6px; gap: 5px; }
       .split-pill { min-width: 0; }
       .split-main { flex: 1 1 auto; min-width: 0; justify-content: flex-start; padding: 0 10px; }
       .split-main span { overflow: hidden; text-overflow: ellipsis; }
@@ -213,6 +226,20 @@
     .split-pill.primary .split-side {
       border-left-color: rgba(255, 255, 255, 0.25);
       color: var(--on-accent);
+    }
+
+    [data-theme="dark"] .split-pill.primary {
+      background: var(--accent-soft);
+      border-color: var(--accent-border);
+      color: var(--accent);
+    }
+    [data-theme="dark"] .split-pill.primary .split-main:hover,
+    [data-theme="dark"] .split-pill.primary .split-side:hover {
+      background: var(--surface-hover);
+    }
+    [data-theme="dark"] .split-pill.primary .split-side {
+      border-left-color: var(--accent-border);
+      color: var(--accent);
     }
 
     [data-theme="dark"] .split-pill.primary .split-side {
@@ -324,16 +351,12 @@
 
     .card-cover {
       width: 100%;
-      flex: 1 1 auto;
-      min-height: 128px;
+      aspect-ratio: 16 / 9;
+      flex: none;
       background: #111520;
       border-bottom: 1px solid var(--border);
       position: relative;
       overflow: hidden;
-    }
-
-    @media (max-width: 1119px) {
-      .card-cover { aspect-ratio: 16 / 9; flex: none; }
     }
 
     .card-cover svg { width: 100%; height: 100%; display: block; }
@@ -352,7 +375,8 @@
       align-items: center;
       justify-content: space-between;
       gap: 8px;
-      min-height: 22px;
+      width: 100%;
+      min-height: 24px;
     }
 
     .tag {
@@ -567,6 +591,7 @@
     }
 
     .subtab.active { background: var(--accent); color: var(--on-accent); font-weight: 600; }
+    [data-theme="dark"] .subtab.active { background: var(--accent-soft); border-color: var(--accent-border); color: var(--accent); }
 
     .stage-wrap {
       width: 100%;
@@ -726,8 +751,17 @@
     .info-block p { font-size: 13px; line-height: 1.48; color: var(--text); }
 
     .step-list { list-style: none; display: flex; flex-direction: column; gap: 5px; }
-    .step-list li { font-size: 12.8px; line-height: 1.42; padding-left: 15px; position: relative; color: var(--text); }
-    .step-list li::before { content: "→"; position: absolute; left: 0; color: var(--accent); font-weight: 700; }
+    .step-list li { font-size: 12.8px; line-height: 1.45; padding-left: 14px; position: relative; color: var(--text); }
+    .step-list li::before {
+      content: "";
+      position: absolute;
+      left: 2px;
+      top: 0.52em;
+      width: 5px;
+      height: 5px;
+      border-radius: 50%;
+      background: var(--accent);
+    }
 
     .example-pre {
       font-family: var(--font-mono);
@@ -855,10 +889,7 @@
       vertical-align: middle;
     }
 
-    .lightbox-stage-wrap.zoomed .lightbox-canvas {
-      transform: scale(1.18);
-      transform-origin: center center;
-    }
+    /* zoom transform handled strictly via JS */
 
 
     /* Desktop helpers & new mobile-only elements hidden on desktop */
@@ -917,9 +948,9 @@
       flex-shrink: 0;
     }
     .action-btn.primary {
-      background: var(--accent);
-      border-color: var(--accent);
-      color: var(--on-accent);
+      background: var(--accent-soft);
+      border-color: var(--accent-border);
+      color: var(--accent);
     }
     .action-btn.primary:hover {
       background: var(--accent-hover);
@@ -981,6 +1012,17 @@
       }
       .toolbar > .split-pill:nth-child(1),
       .toolbar > .split-pill:nth-child(2) { grid-column: 1 / -1; width: 100%; }
+      .toolbar-actions-row {
+        grid-column: 1 / -1;
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 8px;
+        width: 96%;
+        margin: 0 auto;
+      }
+      .toolbar-actions-row .split-main { justify-content: center; padding: 0 6px; gap: 4px; font-size: 12.5px; }
+      .toolbar-actions-row .split-side { width: 28px; flex-shrink: 0; }
+      .toolbar-actions-row #themeToggle { font-size: 12.5px; padding: 0 6px; gap: 5px; }
       .split-pill.primary,
       #themeToggle { height: 36px; width: 100%; }
 
@@ -1027,19 +1069,17 @@
       }
       .mobile-chevron-btn:hover { background: var(--surface-hover); color: var(--accent); }
       .mobile-topbar-title {
-        display: -webkit-box;
-        -webkit-box-orient: vertical;
-        -webkit-line-clamp: 2;
-        overflow: hidden;
+        display: block;
         flex: 1 1 auto;
         min-width: 0;
-        padding: 0 2px;
+        padding: 0 4px;
         font-size: 13px;
-        line-height: 1.18;
+        line-height: 1.22;
         font-weight: 700;
         color: var(--text);
         white-space: normal;
         text-align: center;
+        text-wrap: balance;
       }
 
       .cv-topbar .modal-left-controls {
@@ -1130,12 +1170,12 @@
 
       .stage-wrap .stage-zoom-btn {
         display: inline-flex;
-        width: 32px;
-        height: 32px;
-        right: 8px;
-        bottom: 8px;
-        border-radius: 8px;
-        background: rgba(15, 23, 42, 0.82);
+        width: 24px;
+        height: 24px;
+        right: 6px;
+        bottom: 6px;
+        border-radius: 6px;
+        background: rgba(15, 23, 42, 0.72);
         border: 1px solid rgba(255, 255, 255, 0.26);
       }
       .stage-wrap .stage-zoom-btn .ico { width: 15px; height: 15px; }
@@ -1193,18 +1233,24 @@
         color: var(--text-secondary);
       }
 
-      /* Exactly 2 visible thumbnails on mobile with horizontal snap */
+      /* Zero-peek wrapper: exactly 2 visible thumbnails on mobile */
+      .thumb-strip-wrap {
+        padding: 0 14px;
+        overflow: hidden;
+        width: 100%;
+      }
       .thumb-strip {
         display: grid;
+        grid-template-columns: none;
         grid-auto-flow: column;
         grid-auto-columns: calc((100% - 8px) / 2);
         overflow-x: auto;
         scroll-snap-type: x mandatory;
-        scroll-padding-inline: 14px;
+        scroll-padding-inline: 0;
         scroll-behavior: smooth;
         -webkit-overflow-scrolling: touch;
         gap: 8px;
-        padding: 2px 14px 6px;
+        padding: 2px 0 4px;
         scrollbar-width: none;
       }
       .thumb-strip::-webkit-scrollbar { display: none; }
@@ -1273,12 +1319,14 @@
       .example-pre {
         width: 100%;
         max-width: 100%;
-        overflow-x: auto;
+        overflow-x: visible;
+        font-family: var(--font-sans);
         font-size: 12px;
         line-height: 1.5;
         padding: 10px 12px;
         white-space: pre-wrap;
-        word-break: break-word;
+        word-break: normal;
+        overflow-wrap: break-word;
       }
       .pills {
         display: grid;
@@ -1420,17 +1468,19 @@
           </a>
         </div>
 
-        <div class="split-pill primary">
-          <button type="button" class="split-main" id="openCvBtn" title="Visualizar currículo na tela">
-            <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/><path d="M16 13H8"/><path d="M16 17H8"/><path d="M10 9H8"/></svg>
-            <span>Currículo</span>
-          </button>
-          <a class="split-side" id="downloadCvBtn" href="Caio-Correia-Curriculo-v8.pdf" download="Caio-Correia-Curriculo-v8.pdf" title="Baixar currículo em PDF" aria-label="Baixar currículo em PDF">
-            <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
-          </a>
-        </div>
+        <div class="toolbar-actions-row">
+          <div class="split-pill primary">
+            <button type="button" class="split-main" id="openCvBtn" title="Visualizar currículo na tela">
+              <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/><path d="M16 13H8"/><path d="M16 17H8"/><path d="M10 9H8"/></svg>
+              <span>Currículo</span>
+            </button>
+            <a class="split-side" id="downloadCvBtn" href="Caio-Correia-Curriculo-v8.pdf" download="Caio-Correia-Curriculo-v8.pdf" title="Baixar currículo em PDF" aria-label="Baixar currículo em PDF">
+              <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+            </a>
+          </div>
 
-        <button type="button" class="btn" id="themeToggle" aria-label="Alternar tema visual"></button>
+          <button type="button" class="btn" id="themeToggle" aria-label="Alternar tema visual"></button>
+        </div>
       </div>
     </header>
 
@@ -2223,11 +2273,11 @@
             </div>
           </div>
           <p class="stage-caption">${slide.caption}</p>
-          <div class="thumb-strip" role="listbox">${slides.map((s, i) => `<button type="button" class="thumb-btn ${i === activeSlide ? "active" : ""}" data-slide="${i}" aria-selected="${i === activeSlide}" title="${s.label}"><div class="thumb-preview" aria-hidden="true">${s.svg}</div><span class="thumb-label">${s.label}</span></button>`).join("")}</div>
+          <div class="thumb-strip-wrap"><div class="thumb-strip" role="listbox">${slides.map((s, i) => `<button type="button" class="thumb-btn ${i === activeSlide ? "active" : ""}" data-slide="${i}" aria-selected="${i === activeSlide}" title="${s.label}"><div class="thumb-preview" aria-hidden="true">${s.svg}</div><span class="thumb-label">${s.label}</span></button>`).join("")}</div></div>
         </div>
         <div class="modal-info-pane">
           <div class="info-header"><span class="tag">${p.tag}</span><h2 id="caseTitle">${p.title}</h2><p>${p.shortDesc}</p></div>
-          <div class="metrics-strip">${p.metrics.map(m => `<div class="metric-pill"><strong>${m.val}</strong><span>${m.lbl}</span></div>`).join("")}</div>
+          <div class="metrics-strip">${p.metrics.map(m => `<div class="metric-pill"><strong>${m.val}</strong></div>`).join("")}</div>
           <div class="info-block"><h3>Resultado</h3><p>${data.result}</p></div>
           <div class="info-block"><h3>Problema</h3><p>${data.problem}</p></div>
           <div class="info-block"><h3>Como foi estruturado</h3><ul class="step-list">${data.decisions.map(d => `<li>${d}</li>`).join("")}</ul></div>
