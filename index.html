@@ -1961,7 +1961,7 @@
         exampleTitle: "Exemplo da lógica aplicada",
         exampleCode: "Excel (fOcorrencias) → Power Query (padroniza data/hora/canal)\n→ Relação 1:N com dCalendario e dCanais\n→ SLA% = DIVIDE([Minutos Regulares], [Total Monitorado], 0)",
         tools: ["Excel", "Power Query", "Tabelas Dinâmicas", "Power BI", "Modelagem", "DAX"],
-        repoUrl: "#", demoUrl: "#", repoLabel: "Repositório", demoLabel: "Relatório"
+        repoUrl: "https://github.com/GeoForceMax/indicadores-operacionais-bi", demoUrl: "https://github.com/GeoForceMax/indicadores-operacionais-bi#pr%C3%A9via-do-painel-consolidado", repoLabel: "Repositório", demoLabel: "Arquivos"
       },
       {
         id: "processos-ia", tag: "Processos & IA", metricChip: "Rastreável",
@@ -2000,7 +2000,7 @@
         exampleTitle: "Saída gerada em 1 execução",
         exampleCode: "Entrada: arquivo_bruto.mp4\n↓  Estúdio 1-Clique (Python)\n├── audio_extraido.wav\n├── voz_isolada.wav\n├── transcricao_whisper.txt\n└── quadros_selecionados/",
         tools: ["Python", "Whisper", "Automação Desktop", "JSON", "Processamento em Lote"],
-        repoUrl: "#", demoUrl: "#", repoLabel: "Repositório", demoLabel: "Telas"
+        repoUrl: "https://github.com/GeoForceMax/estudio-1-clique-public", demoUrl: "https://github.com/GeoForceMax/estudio-1-clique-public#captura-da-interface", repoLabel: "Repositório", demoLabel: "Documentação"
       },
       {
         id: "flow-voice-lab", tag: "Extensão de Navegador", metricChip: "Docs no ar",
@@ -2079,7 +2079,7 @@
         exampleTitle: "Estrutura de dados local",
         exampleCode: "App Local (Node + Interface Web)\n├── Projetos ordenados por última modificação\n├── SQLite: projects, assets, jobs + migrações SQL\n└── Backup: exporta/importa pacote completo ZIP",
         tools: ["JavaScript", "Node.js", "SQLite", "SQL / Migrações", "HTML / CSS", "Gestão de Projetos"],
-        repoUrl: "#", demoUrl: "#", repoLabel: "Repositório", demoLabel: "Capturas"
+        repoUrl: "https://github.com/GeoForceMax/estudio-local-public", demoUrl: "https://github.com/GeoForceMax/estudio-local-public#capturas-da-interface", repoLabel: "Repositório", demoLabel: "Documentação"
       }
     ];
 
@@ -2196,7 +2196,7 @@
         const card = document.createElement("article");
         card.className = "card";
         const repoExt = p.repoUrl && p.repoUrl.startsWith("http");
-        const repoAttr = repoExt ? 'target="_blank" rel="noopener"' : 'data-toast="Repositório será vinculado após saneamento."';
+        const repoAttr = repoExt ? 'target="_blank" rel="noopener"' : 'data-toast="Repositório mantido em ambiente privado; detalhes e fluxo exibidos neste estudo de caso."';
         card.innerHTML = `
           <button type="button" class="card-open-btn">
             <div class="card-cover" aria-hidden="true">${p.cover}</div>
