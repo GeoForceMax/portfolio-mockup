@@ -811,6 +811,133 @@
       #cvSheet { position: fixed; left: 0; top: 0; width: 100%; max-width: none; border: none; box-shadow: none; padding: 0; }
     }
     @media (prefers-reduced-motion: reduce) { *, *::before, *::after { transition-duration: 0.01ms !important; } }
+  
+    /* Mobile Modal Fixes (<= 720px) */
+    @media (max-width: 720px) {
+      .modal {
+        width: 100vw;
+        max-width: 100vw;
+        height: 100dvh;
+        max-height: 100dvh;
+        overflow-x: hidden;
+      }
+
+      .modal-topbar {
+        flex-wrap: wrap;
+        gap: 8px;
+        padding: 10px 12px;
+      }
+
+      .modal-left-controls {
+        width: 100%;
+        justify-content: space-between;
+      }
+
+      .modal-counter {
+        white-space: nowrap;
+        flex-shrink: 0;
+      }
+
+      .modal-right-controls {
+        width: 100%;
+        justify-content: flex-start;
+        flex-wrap: wrap;
+        gap: 6px;
+      }
+
+      #modalTopActions {
+        flex: 1 1 auto;
+        min-width: 0;
+        flex-wrap: wrap;
+        gap: 6px;
+      }
+
+      .modal-split {
+        display: flex;
+        flex-direction: column;
+        overflow-y: auto;
+        overflow-x: hidden;
+        flex: 1 1 auto;
+        min-height: 0;
+      }
+
+      .modal-visual-pane {
+        padding: 12px;
+        overflow: visible;
+        flex: none;
+        width: 100%;
+        max-width: 100%;
+        border-right: none;
+        border-bottom: 1px solid var(--border);
+      }
+
+      .stage-wrap {
+        width: 100%;
+        min-height: 190px;
+        max-height: none;
+        aspect-ratio: 16 / 9;
+        flex: none;
+      }
+
+      .stage-badge-left {
+        font-size: 10px;
+        padding: 3px 6px;
+        max-width: 70%;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+      }
+
+      .stage-caption {
+        width: 100%;
+        text-align: left;
+        word-wrap: break-word;
+      }
+
+      .thumb-strip {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 6px;
+        width: 100%;
+      }
+
+      .thumb-label {
+        font-size: 10.5px;
+        padding: 4px 5px;
+      }
+
+      .modal-info-pane {
+        padding: 14px 12px 24px;
+        overflow: visible;
+        flex: none;
+        width: 100%;
+        max-width: 100%;
+      }
+
+      .metrics-strip {
+        grid-template-columns: 1fr;
+        gap: 6px;
+      }
+
+      .metric-pill {
+        flex-direction: row;
+        justify-content: space-between;
+        align-items: center;
+        gap: 8px;
+      }
+
+      .metric-pill strong,
+      .metric-pill span {
+        white-space: normal;
+      }
+
+      .example-pre {
+        max-width: 100%;
+        overflow-x: auto;
+        font-size: 11px;
+      }
+    }
+
   </style>
 </head>
 <body>
