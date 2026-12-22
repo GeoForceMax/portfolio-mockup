@@ -1995,8 +1995,14 @@
       const repoAttr = repoExt ? 'target="_blank" rel="noopener"' : 'data-toast="Link do repositório será conectado após saneamento."';
       const demoAttr = demoExt ? 'target="_blank" rel="noopener"' : 'data-toast="Link da demonstração será conectado em seguida."';
       return `
-        <a class="btn btn-sm btn-primary" href="${p.repoUrl}" ${repoAttr}>${GH_ICON}<span>${p.repoLabel}</span></a>
-        <a class="btn btn-sm" href="${p.demoUrl}" ${demoAttr}><span>${p.demoLabel}</span> ↗</a>
+        <div class="action-pair primary">
+          <a class="action-pair-btn" href="${p.repoUrl}" ${repoAttr}>${GH_ICON}<span>${p.repoLabel}</span></a>
+          <a class="action-pair-arrow" href="${p.repoUrl}" ${repoAttr} aria-label="Abrir ${p.repoLabel}">↗</a>
+        </div>
+        <div class="action-pair">
+          <a class="action-pair-btn" href="${p.demoUrl}" ${demoAttr}><span>${p.demoLabel}</span></a>
+          <a class="action-pair-arrow" href="${p.demoUrl}" ${demoAttr} aria-label="Abrir ${p.demoLabel}">↗</a>
+        </div>
       `;
     }
 
@@ -2125,7 +2131,6 @@
           <div class="info-block"><h3>Problema</h3><p>${data.problem}</p></div>
           <div class="info-block"><h3>Como foi estruturado</h3><ul class="step-list">${data.decisions.map(d => `<li>${d}</li>`).join("")}</ul></div>
           <div class="info-block"><h3>${data.exampleTitle}</h3><pre class="example-pre">${data.exampleCode}</pre></div>
-          <div class="mobile-action-pairs">${buildActionLinks(p)}</div>
           <div class="info-block"><h3>Ferramentas</h3><div class="pills">${p.tools.map(t => `<span class="pill">${t}</span>`).join("")}</div></div>
         </div>
       `;
