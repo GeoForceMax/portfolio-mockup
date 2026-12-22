@@ -3,6 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%231d4ed8'/%3E%3Ctext x='16' y='21' text-anchor='middle' font-family='Arial,sans-serif' font-size='14' font-weight='700' fill='%23ffffff'%3ECC%3C/text%3E%3C/svg%3E" />
   <title>Caio Correia — Portfólio de Projetos</title>
   <script>
     (function () {
@@ -812,7 +813,11 @@
     }
     @media (prefers-reduced-motion: reduce) { *, *::before, *::after { transition-duration: 0.01ms !important; } }
   
-    /* Mobile Modal Fixes (<= 720px) */
+    /* Desktop helpers for modal action groups */
+    .modal-actions-group { display: inline-flex; align-items: center; gap: 8px; }
+    .modal-top-actions { display: inline-flex; align-items: center; gap: 8px; }
+
+    /* Mobile fixes (<= 720px) */
     @media (max-width: 720px) {
       .modal {
         width: 100vw;
@@ -823,33 +828,89 @@
       }
 
       .modal-topbar {
-        flex-wrap: wrap;
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) auto;
+        grid-template-areas:
+          "nav close"
+          "actions actions";
+        align-items: center;
         gap: 8px;
         padding: 10px 12px;
       }
 
       .modal-left-controls {
-        width: 100%;
+        grid-area: nav;
+        display: flex;
+        align-items: center;
         justify-content: space-between;
+        width: 100%;
+        min-width: 0;
+        gap: 6px;
+      }
+
+      #cvModal .modal-left-controls {
+        justify-content: flex-start;
+        flex-wrap: wrap;
+        gap: 2px 8px;
       }
 
       .modal-counter {
         white-space: nowrap;
         flex-shrink: 0;
+        font-size: 12px;
       }
 
       .modal-right-controls {
+        display: contents;
+      }
+
+      #closeProjBtn, #closeCvBtn {
+        grid-area: close;
+        justify-self: end;
+      }
+
+      .modal-actions-group {
+        grid-area: actions;
+        display: flex;
+        align-items: center;
+        gap: 6px;
         width: 100%;
-        justify-content: flex-start;
-        flex-wrap: wrap;
+        min-width: 0;
+      }
+
+      .cv-actions-group {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+      }
+
+      .modal-top-actions {
+        display: flex;
+        flex: 1 1 auto;
+        min-width: 0;
         gap: 6px;
       }
 
-      #modalTopActions {
-        flex: 1 1 auto;
+      .modal-top-actions .btn {
+        flex: 1 1 0;
         min-width: 0;
-        flex-wrap: wrap;
-        gap: 6px;
+        padding: 0 8px;
+        font-size: 12px;
+      }
+
+      .modal-top-actions .btn span {
+        overflow: hidden;
+        text-overflow: ellipsis;
+      }
+
+      #projectModal .modal-left-controls .btn {
+        padding: 0 8px;
+        font-size: 12px;
+      }
+
+      #copyProjLinkBtn {
+        flex: 0 0 auto;
+        padding: 0 9px;
+        font-size: 12px;
       }
 
       .modal-split {
@@ -859,6 +920,7 @@
         overflow-x: hidden;
         flex: 1 1 auto;
         min-height: 0;
+        -webkit-overflow-scrolling: touch;
       }
 
       .modal-visual-pane {
@@ -873,19 +935,32 @@
 
       .stage-wrap {
         width: 100%;
-        min-height: 190px;
+        min-height: 170px;
         max-height: none;
         aspect-ratio: 16 / 9;
         flex: none;
       }
 
+      .gal-arrow {
+        width: 34px;
+        height: 34px;
+        font-size: 19px;
+      }
+      .gal-arrow.prev { left: 8px; }
+      .gal-arrow.next { right: 8px; }
+
       .stage-badge-left {
         font-size: 10px;
         padding: 3px 6px;
-        max-width: 70%;
+        max-width: 72%;
         white-space: nowrap;
         overflow: hidden;
         text-overflow: ellipsis;
+      }
+
+      .stage-badge-count {
+        font-size: 10.5px;
+        padding: 3px 6px;
       }
 
       .stage-caption {
@@ -914,6 +989,10 @@
         max-width: 100%;
       }
 
+      .info-header h2 {
+        font-size: 18.5px;
+      }
+
       .metrics-strip {
         grid-template-columns: 1fr;
         gap: 6px;
@@ -936,8 +1015,52 @@
         overflow-x: auto;
         font-size: 11px;
       }
+
+      .lightbox {
+        padding: 12px 10px;
+        grid-template-rows: 40px 1fr auto;
+      }
+      .lightbox-top, .lightbox-bottom { width: 100%; }
+      .lightbox-stage-wrap {
+        width: 100%;
+        height: auto;
+        max-height: calc(100dvh - 140px);
+      }
+      .lightbox-bottom {
+        font-size: 12px;
+        padding-bottom: 4px;
+      }
     }
 
+    /* Compact phones (<= 480px): keep copy link as icon & avoid stack truncation in card footers */
+    @media (max-width: 480px) {
+      #copyProjLinkBtn span { display: none; }
+      #copyProjLinkBtn { width: 34px; padding: 0; }
+      .card-footer {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 8px;
+      }
+      .card-stack {
+        white-space: normal;
+        font-size: 12.5px;
+      }
+      .card-footer-actions {
+        width: 100%;
+        display: flex;
+        align-items: center;
+        gap: 8px;
+      }
+      .card-repo-btn {
+        width: 38px;
+        height: 36px;
+      }
+      .card-cta {
+        flex: 1 1 auto;
+        height: 36px;
+        justify-content: center;
+      }
+    }
   </style>
 </head>
 <body>
@@ -1000,11 +1123,13 @@
           <button type="button" class="btn btn-sm" id="nextProjBtn" aria-label="Próximo projeto">Próximo →</button>
         </div>
         <div class="modal-right-controls">
-          <div id="modalTopActions" style="display:inline-flex;align-items:center;gap:8px;flex-wrap:wrap;"></div>
-          <button type="button" class="btn btn-sm" id="copyProjLinkBtn" title="Copiar link direto deste projeto">
-            <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>
-            <span>Copiar link</span>
-          </button>
+          <div class="modal-actions-group">
+            <div id="modalTopActions" class="modal-top-actions"></div>
+            <button type="button" class="btn btn-sm" id="copyProjLinkBtn" title="Copiar link direto deste projeto" aria-label="Copiar link direto deste projeto">
+              <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>
+              <span>Copiar link</span>
+            </button>
+          </div>
           <button type="button" class="icon-btn" id="closeProjBtn" aria-label="Fechar janela">×</button>
         </div>
       </div>
@@ -1021,8 +1146,10 @@
           <span class="modal-counter">v8 · 1 página</span>
         </div>
         <div class="modal-right-controls">
-          <button type="button" class="btn btn-sm" id="printCvBtn">Imprimir / PDF</button>
-          <a class="btn btn-sm btn-primary" href="Caio-Correia-Curriculo-v8.pdf" download="Caio-Correia-Curriculo-v8.pdf" id="modalDownloadCv">Baixar PDF ↓</a>
+          <div class="modal-actions-group cv-actions-group">
+            <button type="button" class="btn btn-sm" id="printCvBtn">Imprimir / PDF</button>
+            <a class="btn btn-sm btn-primary" href="Caio-Correia-Curriculo-v8.pdf" download="Caio-Correia-Curriculo-v8.pdf" id="modalDownloadCv">Baixar PDF ↓</a>
+          </div>
           <button type="button" class="icon-btn" id="closeCvBtn" aria-label="Fechar currículo">×</button>
         </div>
       </div>
