@@ -2276,7 +2276,7 @@
         slides: [
           { label: "Painel Interativo", caption: "Simulador web conectado à base unificada de 48 registros (4 canais × 12 semanas). Teste filtros, busca, ordenação e exportação CSV.", interactive: "indicadores-bi" },
           { label: "BI Real (Data Studio)", caption: "Relatório real no Looker Studio / Data Studio conectado diretamente ao Google Sheets oficial (base Base_Monitoramento, acesso não listado).", embed: "https://datastudio.google.com/embed/reporting/cfb49c11-75b8-4283-b35c-63aa28465d82/page/TlJ0C", poster: "assets/cover-indicadores.png" },
-          { label: "Prévia Consolidada", caption: "Visão estática demonstrativa do layout executivo (Excel + Power Query).", img: "assets/indicadores-bi-dashboard.png" }
+          { label: "Prévia Consolidada", caption: "Visão estática demonstrativa do layout executivo (Excel + Power Query).", img: "assets/cover-indicadores.png" }
         ],
         result: "Reproduz em painel interativo a lógica da integração que economizou cerca de 3 horas semanais na rotina real de monitoramento.",
         problem: "Consolidar manualmente horários, alterações e falhas de 4 canais públicos de TV em 8 relatórios semanais consumia horas repetitivas e abria margem para erro.",
@@ -2291,7 +2291,7 @@
         title: "Documentação de Processos e Versões",
         shortDesc: "Organiza decisões e pendências no Notion, versões de código no GitHub e backups no Google Drive, com instruções reutilizáveis para agentes de IA.",
         stackShort: "Notion · GitHub · Drive · IA", cover: `<img src="assets/cover-processos.png" alt="Documentação de Processos, Versões e IA" loading="lazy" />`,
-        metrics: [{ val: "3 camadas", lbl: "Notion · GitHub · Drive" }, { val: "0 perda", lbl: "retomada rastreável" }, { val: "Prompts", lbl: "critérios fixos" }],
+        metrics: [{ val: "3 camadas", lbl: "Notion · GitHub · Drive" }, { val: "Rastreável", lbl: "retomada com histórico" }, { val: "Prompts", lbl: "critérios fixos" }],
         slides: [
           { label: "Arquitetura 3 Camadas + IA", caption: "Papel único de cada ferramenta na vitrine isolada: Notion (Checkpoint e Decisões), GitHub (POP-01 e CHANGELOG), Google Drive (Entradas, Versões e Evidências) e Agentes de IA via conectores.", img: "assets/cover-processos.png" },
           { label: "Fluxo & Governança", caption: "Ciclo operacional completo de retomada rastreável sem sobrescrever arquivos originais.", img: "assets/processos-versoes-fluxo.png" }
@@ -2847,7 +2847,7 @@
       }
       if (slide.interactive === "indicadores-bi") {
         if (mode === "thumb") {
-          return `<img src="assets/indicadores-bi-dashboard.png" alt="Painel Interativo" loading="lazy" /><span class="thumb-vid-badge">Interativo</span>`;
+          return `<img src="assets/cover-indicadores.png" alt="Painel Interativo" loading="lazy" /><span class="thumb-vid-badge">Interativo</span>`;
         }
         return `<div id="kpiInteractiveMount"></div>`;
       }
@@ -2904,11 +2904,11 @@
       modalSplit.innerHTML = `
         <div class="modal-visual-pane">
           ${subtabsHtml}
-          <div class="stage-wrap ${slide.interactive ? "is-interactive" : ""}">
+          <div class="stage-wrap ${slide.interactive ? "is-interactive" : ""}${slide.embed ? " is-embed" : ""}">
             
             <span class="stage-badge-count">${activeSlide + 1} / ${slides.length}</span>
             <button type="button" class="gal-arrow prev" id="galPrev" aria-label="Imagem anterior">‹</button>
-            <div class="stage-media" id="stageMedia" ${slide.interactive ? "" : 'title="Clique para ampliar"'}>${renderSlideMedia(slide, "stage")}</div>
+            <div class="stage-media" id="stageMedia" ${(slide.interactive || slide.embed) ? "" : 'title="Clique para ampliar"'}>${renderSlideMedia(slide, "stage")}</div>
             <button type="button" class="gal-arrow next" id="galNext" aria-label="Próxima imagem">›</button>
             <button type="button" class="stage-zoom-btn" id="stageZoom" title="Ampliar imagem" aria-label="Ampliar imagem">${ZOOM_ICON}</button>
           </div>
@@ -2925,7 +2925,7 @@
         </div>
         <div class="modal-info-pane">
           <div class="info-header"><span class="tag">${p.tag}</span><h2 id="caseTitle">${p.title}</h2><p>${p.shortDesc}</p></div>
-          <div class="metrics-strip">${p.metrics.map(m => `<div class="metric-pill"><strong>${m.val}</strong></div>`).join("")}</div>
+          <div class="metrics-strip">${p.metrics.map(m => `<div class="metric-pill"><strong>${m.val}</strong><span>${m.lbl}</span></div>`).join("")}</div>
           <div class="info-block"><h3>Resultado</h3><p>${data.result}</p></div>
           <div class="info-block"><h3>Problema</h3><p>${data.problem}</p></div>
           <div class="info-block"><h3>Como foi estruturado</h3><ul class="step-list">${data.decisions.map(d => `<li>${d}</li>`).join("")}</ul></div>
@@ -2950,6 +2950,8 @@
       const stageMedia = document.getElementById("stageMedia");
       if (slide.interactive === "indicadores-bi") {
         renderKpiDashboard(document.getElementById("kpiInteractiveMount"));
+      } else if (slide.embed) {
+        // Embed interativo (Looker Studio / Data Studio): sem lightbox nem swipe.
       } else {
         stageMedia.addEventListener("click", () => openLightbox());
         document.getElementById("stageZoom").addEventListener("click", () => openLightbox());
