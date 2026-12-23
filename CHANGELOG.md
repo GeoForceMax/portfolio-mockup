@@ -2,6 +2,12 @@
 
 Formato baseado em [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/).
 
+## [v43] - 2026-12-23
+
+### Alterado
+- 1-Clique com captura nova, vídeo de uma transcrição real sobre vídeo fictício e o texto gerado.
+- Captura do Power BI com o relatório inteiro.
+
 ## [v42] - 2026-12-23
 
 ### Adicionado

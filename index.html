@@ -128,6 +128,7 @@ pre { font: 12.5px/1.6 ui-monospace, "Cascadia Code", Consolas, monospace; white
 .shot { display: block; width: 100%; padding: 0; border: 1px solid var(--line); border-radius: var(--r2); background: var(--surface-2); overflow: hidden; cursor: zoom-in; }
 .shot img { width: 100%; height: auto; }
 .shot-wrap { position: relative; max-width: 1040px; }
+.demo { display: block; width: 100%; border: 1px solid var(--border); border-radius: 12px; }
 .pin { position: absolute; width: 30px; height: 30px; display: grid; place-items: center; border-radius: 50%; background: var(--accent); color: var(--on-accent); font-weight: 700; border: 2px solid var(--surface); transform: translate(-50%, -50%); pointer-events: none; }
 .annotated { display: grid; grid-template-columns: minmax(0, 2.2fr) minmax(0, 1fr); gap: var(--s5); align-items: start; }
 .legend { padding-left: 22px; display: flex; flex-direction: column; gap: var(--s3); color: var(--text-2); }
@@ -417,7 +418,7 @@ const PROJECTS = [
   {
     id: "estudio-1-clique", area: "Automação em Python", title: "Estúdio 1-Clique",
     desc: "Programa para Windows que recebe um vídeo e entrega áudio, voz limpa, legenda e transcrição numa tela só.",
-    tools: ["Python", "Whisper", "Demucs"], cover: "cover-v41-1-clique.png", alt: "Tela principal do Estúdio 1-Clique",
+    tools: ["Python", "Whisper", "Demucs"], cover: "cover-v42-1-clique.png", alt: "Tela principal do Estúdio 1-Clique",
     repo: REPO("1-clique-public"),
     problem: "Preparar um vídeo exigia quatro etapas em programas diferentes: extrair o áudio, isolar a voz, transcrever e organizar os arquivos.",
     done: ["Python com janela própria, porque o trabalho é local e usa arquivos grandes.", "Whisper no próprio computador, sem custo por minuto transcrito.", "Cada ação tem atalho de teclado e várias podem rodar em sequência."],
@@ -557,9 +558,9 @@ function renderProcessPage(ev, extra) {
 }
 
 function renderDesktopPage(ev, extra) {
-  const pins = [[13, 25.5], [61, 25.5], [13, 55.5], [61, 55.5]];
+  const pins = [[26, 40.5], [77.5, 40.5], [28.5, 65.5], [80, 65.5]];
   ev.innerHTML = section("A tela principal", `<div class="annotated">
-    <div class="shot-wrap">${shot("estudio-1-clique-tela.png", "Janela do Estúdio 1-Clique")}${pins.map(([x, y], i) => `<span class="pin" style="left:${x}%;top:${y}%" aria-hidden="true">${i + 1}</span>`).join("")}</div>
+    <div class="shot-wrap">${shot("estudio-1-clique-resultado.png", "Janela do Estúdio 1-Clique depois de transcrever o vídeo fictício")}${pins.map(([x, y], i) => `<span class="pin" style="left:${x}%;top:${y}%" aria-hidden="true">${i + 1}</span>`).join("")}</div>
     <ol class="legend">
       <li><strong>Extrair o áudio</strong> do vídeo, sem perda, em WAV, MP3 ou M4A.</li>
       <li><strong>Deixar somente a voz</strong>, separada da música e do ruído.</li>
@@ -567,9 +568,9 @@ function renderDesktopPage(ev, extra) {
       <li><strong>Capturar um quadro</strong> em PNG e copiar para colar.</li>
     </ol>
   </div>`);
-  extra.innerHTML = section("O que entra e o que sai", `<div class="two">
-    ${fileBox("Entrada", "video.mp4")}
-    ${fileBox("Saída", "video_audio_48k.wav\nvideo_VOZ_LIMPA.wav\nvideo_legenda_frases.srt\nvideo_transcricao.txt\nvideo_ULTIMO_FRAME.png")}
+  extra.innerHTML = section("Um uso de verdade", `<div class="shot-wrap"><video class="demo" controls muted playsinline preload="metadata" poster="assets/estudio-1-clique-resultado.png" src="assets/estudio-1-clique-uso.mp4" aria-label="O programa transcrevendo um vídeo fictício"></video></div>`, "A transcrição de um vídeo fictício de 30 segundos, sem som na gravação.") + section("O texto que saiu", `<div class="two">
+    ${fileBox("video_transcricao.txt", "Bom dia, equipe.\nA operação de hoje começa às 7 da manhã.\nTemos quatro rotas no centro e duas na zona norte.\nOs relatórios de entrega fecham às 18 horas.\nQualquer atraso deve ser registrado no painel.")}
+    ${fileBox("Arquivos que o programa gera", "video_audio_48k.wav\nvideo_VOZ_LIMPA.wav\nvideo_legenda_frases.srt\nvideo_transcricao.txt\nvideo_ULTIMO_FRAME.png")}
   </div>`);
 }
 
