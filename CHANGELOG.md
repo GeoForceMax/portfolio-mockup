@@ -2,6 +2,14 @@
 
 Formato baseado em [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/).
 
+## [v42] - 2026-12-23
+
+### Adicionado
+- Seção do painel no Power BI, com medidas DAX sobre a mesma base fictícia.
+
+### Removido
+- Parágrafo de apresentação no topo da página.
+
 ## [v41] - 2026-12-23
 
 ### Alterado

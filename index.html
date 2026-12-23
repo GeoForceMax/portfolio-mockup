@@ -76,9 +76,8 @@ h1, h2, h3 { line-height: 1.25; text-wrap: balance; }
 .pair { display: inline-flex; }
 .pair .btn:first-child { border-radius: var(--r1) 0 0 var(--r1); }
 .pair .btn:last-child { border-radius: 0 var(--r1) var(--r1) 0; margin-left: -1px; }
-.intro { max-width: 75ch; color: var(--text-2); padding-block: var(--s3) var(--s4); }
 
-.grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--s4); padding-bottom: var(--s6); list-style: none; }
+.grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--s4); padding-block: var(--s4) var(--s6); list-style: none; }
 .card { position: relative; display: flex; flex-direction: column; background: var(--surface); border: 1px solid var(--line); border-radius: var(--r2); overflow: hidden; transition: border-color .18s, box-shadow .18s; }
 .card:hover, .card:focus-within { border-color: var(--control); box-shadow: var(--shadow); }
 .card-cover { aspect-ratio: 2 / 1; width: 100%; height: auto; object-fit: cover; object-position: center top; background: var(--surface-2); border-bottom: 1px solid var(--line); }
@@ -247,7 +246,6 @@ dialog::backdrop { background: rgba(8, 10, 12, .8); }
       </div>
     </header>
     <main class="wrap">
-      <p class="intro">Graduado em Administração Pública, com experiência em monitoramento de operações, planilhas e indicadores. Criei estes projetos para reduzir trabalho manual; as demonstrações usam dados fictícios.</p>
       <ul class="grid" id="projectGrid" aria-label="Projetos do portfólio"></ul>
     </main>
   </div>
@@ -399,10 +397,10 @@ const PROJECTS = [
   {
     id: "indicadores-bi", area: "Dados e BI", title: "Painel de Indicadores Operacionais",
     desc: "Horários, alterações e falhas de 4 canais de TV num painel só. No estágio, automatizar essa consolidação tinha economia estimada de 3 horas por semana.",
-    tools: ["Excel", "Power Query", "SQL"], cover: "cover-v41-indicadores.png", alt: "SLA semanal e falhas do painel",
+    tools: ["Excel", "Power Query", "Power BI", "SQL"], cover: "cover-v41-indicadores.png", alt: "SLA semanal e falhas do painel",
     repo: REPO("indicadores-operacionais-bi"),
     problem: "Consolidar à mão horários, alterações e falhas de 4 canais públicos de TV em 8 relatórios semanais tomava horas e abria margem para erro.",
-    done: ["Uma base única com 10 colunas, preenchida no Excel.", "Power Query para definir os tipos e calcular os minutos regulares sem redigitar.", "Consultas SQL sobre um modelo de canal, semana e monitoramento."],
+    done: ["Uma base única com 10 colunas, preenchida no Excel.", "Power Query para definir os tipos e calcular os minutos regulares sem redigitar.", "Consultas SQL sobre um modelo de canal, semana e monitoramento.", "Modelo com medidas DAX e relatório no Power BI, conferidos contra os mesmos totais."],
     result: "A mesma lógica da integração que automatizei no estágio, aqui com dados fictícios que você pode filtrar e exportar.",
     render: renderDashboardPage
   },
@@ -662,7 +660,7 @@ function renderDashboardPage(ev, extra) {
   bind("#fCanal", "canal", "change"); bind("#fPeriodo", "periodo", "change"); bind("#fStatus", "status", "change"); bind("#fQuery", "query", "input");
   $("#fReset", ev).onclick = () => { Object.assign(state, { canal: "all", periodo: "all", status: "all", query: "", key: "sem", dir: -1, page: 0 }); renderDashboardPage(ev, extra); $("#fReset", ev).focus(); };
 
-  extra.innerHTML = section("Como cada número é calculado", `<div class="panel"><dl class="defs">
+  extra.innerHTML = section("O mesmo painel no Power BI", `<div class="shot-wrap">${shot("power-bi-painel.png", "Relatório no Power BI com os quatro totais, gráficos por semana e por canal e a tabela de registros")}</div>`, "Medidas em DAX sobre a mesma base fictícia.") + section("Como cada número é calculado", `<div class="panel"><dl class="defs">
       <dt>SLA médio</dt><dd>Média simples do SLA dos registros filtrados. Meta: 98,0%.</dd>
       <dt>Alterações de grade</dt><dd>Soma das mudanças de horário registradas.</dd>
       <dt>Falhas técnicas</dt><dd>Soma das falhas de áudio, link ou sinal.</dd>
