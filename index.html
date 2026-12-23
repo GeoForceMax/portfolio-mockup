@@ -10,7 +10,11 @@
   <meta property="og:title" content="Caio Correia — Portfólio de Projetos" />
   <meta property="og:description" content="Projetos práticos de Administração, Operações e Dados com IA: painel interativo de indicadores, automação em Python, extensões de navegador e gestão local." />
   <meta property="og:url" content="https://geoforcemax.github.io/portfolio-mockup/" />
-  <meta name="twitter:card" content="summary" />
+  <meta property="og:image" content="https://geoforcemax.github.io/portfolio-mockup/assets/cover-indicadores.png" />
+  <meta property="og:image:width" content="1280" />
+  <meta property="og:image:height" content="640" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:image" content="https://geoforcemax.github.io/portfolio-mockup/assets/cover-indicadores.png" />
   <meta name="twitter:title" content="Caio Correia — Portfólio de Projetos" />
   <meta name="twitter:description" content="Painel interativo de indicadores, automação em Python, extensões de navegador e gestão local." />
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%231d4ed8'/%3E%3Ctext x='16' y='21' text-anchor='middle' font-family='Arial,sans-serif' font-size='14' font-weight='700' fill='%23ffffff'%3ECC%3C/text%3E%3C/svg%3E" />
@@ -2239,7 +2243,7 @@
         id: "indicadores-bi", tag: "Dados & BI", metricChip: "-3h / semana",
         title: "Painel de Indicadores Operacionais",
         shortDesc: "Consolida horários, alterações e falhas de 4 canais em um painel de indicadores (Excel, Power Query e Power BI), com versão interativa para testar aqui.",
-        stackShort: "Excel · Power BI · Power Query", cover: `<img src="assets/indicadores-bi-dashboard.png" alt="Painel de Indicadores Operacionais" loading="lazy" />`,
+        stackShort: "Excel · Power BI · Power Query", cover: `<img src="assets/cover-indicadores.png" alt="Painel de Indicadores Operacionais" loading="lazy" />`,
         metrics: [{ val: "-3h / sem", lbl: "economia estimada" }, { val: "4 canais", lbl: "8 relatórios/sem" }, { val: "1 clique", lbl: "atualização ETL" }],
         slides: [
           { label: "Painel Interativo", caption: "Prévia web interativa (em alinhamento com a base oficial do repositório e painel nativo em planejamento). Teste filtros, busca, ordenação e exportação CSV.", interactive: "indicadores-bi" },
@@ -2257,10 +2261,11 @@
         id: "processos-ia", tag: "Processos & IA", metricChip: "Rastreável",
         title: "Documentação de Processos e Versões",
         shortDesc: "Organiza decisões e pendências no Notion, versões de código no GitHub e backups no Google Drive, com instruções reutilizáveis para agentes de IA.",
-        stackShort: "Notion · GitHub · Drive · IA", cover: `<img src="assets/processos-versoes-fluxo.png" alt="Documentação de Processos e Versões" loading="lazy" />`,
+        stackShort: "Notion · GitHub · Drive · IA", cover: `<img src="assets/cover-processos.png" alt="Documentação de Processos, Versões e IA" loading="lazy" />`,
         metrics: [{ val: "3 camadas", lbl: "Notion · GitHub · Drive" }, { val: "0 perda", lbl: "retomada rastreável" }, { val: "Prompts", lbl: "critérios fixos" }],
         slides: [
-          { label: "Fluxo & Governança", caption: "Visão geral da integração entre Notion, GitHub, Google Drive e agentes de IA (vitrine demonstrativa separada em preparação).", img: "assets/processos-versoes-fluxo.png" }
+          { label: "Arquitetura 3 Camadas + IA", caption: "Papel único de cada ferramenta na vitrine isolada: Notion (Checkpoint e Decisões), GitHub (POP-01 e CHANGELOG), Google Drive (Entradas, Versões e Evidências) e Agentes de IA via conectores.", img: "assets/cover-processos.png" },
+          { label: "Fluxo & Governança", caption: "Ciclo operacional completo de retomada rastreável sem sobrescrever arquivos originais.", img: "assets/processos-versoes-fluxo.png" }
         ],
         result: "Padronizou a operação de frentes simultâneas com rastreabilidade completa, tanto no uso direto quanto integrado a agentes de IA.",
         problem: "Projetos recorrentes espalhados entre arquivos locais, versões soltas e chats isolados de IA perdem histórico e geram retrabalho na retomada.",
@@ -2274,7 +2279,7 @@
         id: "estudio-1-clique", tag: "Automação Python", metricChip: "Fluxo em 1 clique",
         title: "Estúdio 1-Clique",
         shortDesc: "Programa desktop em Python que recebe um vídeo, extrai o áudio, transcreve o texto com Whisper e separa os arquivos em pastas com um clique.",
-        stackShort: "Python · Whisper · Desktop", cover: `<img src="assets/estudio-1-clique-main.png" alt="Interface real do Estúdio 1-Clique" loading="lazy" />`,
+        stackShort: "Python · Whisper · Desktop", cover: `<img src="assets/cover-estudio-1-clique.png" alt="Estúdio 1-Clique — Automação Desktop em Python" loading="lazy" />`,
         metrics: [{ val: "4 → 1 etapa", lbl: "pipeline unificado" }, { val: "100% local", lbl: "sem custo por uso" }, { val: "Pastas", lbl: "saída padronizada" }],
         slides: [
           { label: "Demo (5s)", caption: "Demonstração rápida da interface desktop real do Estúdio 1-Clique rodando no Windows.", video: "assets/estudio-1-clique-demo.mp4", poster: "assets/estudio-1-clique-main.png" },
@@ -2292,7 +2297,7 @@
         id: "flow-voice-lab", tag: "Extensão de Navegador", metricChip: "Docs no ar",
         title: "Flow Voice Lab",
         shortDesc: "Extensão de navegador que guarda vozes do Google Flow por conta e aplica a voz certa automaticamente ao colar comandos com @atalho.",
-        stackShort: "JavaScript · HTML/CSS · Banco Local", cover: `<img src="assets/flow-voice-lab-site.png" alt="Documentação pública do Flow Voice Lab" loading="lazy" />`,
+        stackShort: "JavaScript · HTML/CSS · Banco Local", cover: `<img src="assets/cover-flow-voice.png" alt="Flow Voice Lab — Extensão de Navegador" loading="lazy" />`,
         metrics: [{ val: "3 navegadores", lbl: "Edge · Firefox · Chrome" }, { val: "HTTPS ativo", lbl: "documentação no ar" }, { val: "Isolado", lbl: "catálogo por conta" }],
         slides: [
           { label: "Site & Docs Reais", caption: "Captura real da documentação do Flow Voice Lab.", img: "assets/flow-voice-lab-site.png" },
@@ -2311,7 +2316,7 @@
         id: "extensoes-lote", tag: "Automação em Lote", metricChip: "2 extensões",
         title: "Flow Studio & GPT Image Studio",
         shortDesc: "Duas extensões (Flow Studio e GPT Image Studio) para mandar comandos em fila, trabalhar em várias áreas na mesma aba e salvar arquivos direto nas pastas do projeto.",
-        stackShort: "JavaScript · Filas · Pastas Automáticas", cover: `<img src="assets/gpt-image-studio-real-bancada.png" alt="Captura real do GPT Image Studio no Microsoft Edge" loading="lazy" />`,
+        stackShort: "JavaScript · Filas · Pastas Automáticas", cover: `<img src="assets/cover-extensoes-lote.png" alt="GPT Image Studio e Flow Studio — Automação em Lote" loading="lazy" />`,
         metrics: [{ val: "Até 12 áreas", lbl: "na mesma aba" }, { val: "Pastas p/c/v", lbl: "salvamento automático" }, { val: "Fila segura", lbl: "sem duplicações" }],
         subtabs: [
           {
@@ -2347,7 +2352,7 @@
         id: "estudio-local", tag: "Aplicação Local", metricChip: "SQLite Local",
         title: "Estúdio Local (Gestão de Projetos)",
         shortDesc: "Aplicação web local com banco SQLite para reunir projetos, arquivos de referência, histórico de execuções e exportar backups completos em ZIP.",
-        stackShort: "JavaScript · Node · SQLite", cover: `<img src="assets/estudio-local-home.png" alt="Tela inicial do Estúdio Local" loading="lazy" />`,
+        stackShort: "JavaScript · Node · SQLite", cover: `<img src="assets/cover-estudio-local.png" alt="Estúdio Local — Gestão Local de Projetos com SQLite" loading="lazy" />`,
         metrics: [{ val: "1 ambiente", lbl: "projetos e biblioteca" }, { val: "SQLite", lbl: "migrações versionadas" }, { val: "Backup ZIP", lbl: "exportação portátil" }],
         slides: [
           { label: "Demo (6s)", caption: "Demonstração real do Estúdio Local alternando entre a lista de projetos fictícios e o espaço de trabalho.", video: "assets/estudio-local-demo.mp4", poster: "assets/estudio-local-home.png" },
