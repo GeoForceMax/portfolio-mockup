@@ -377,7 +377,7 @@
 
     .card-cover {
       width: 100%;
-      aspect-ratio: 16 / 9;
+      aspect-ratio: 2 / 1;
       flex: none;
       background: #111520;
       border-bottom: 1px solid var(--border);
@@ -385,7 +385,7 @@
       overflow: hidden;
     }
 
-    .card-cover svg, .card-cover img { width: 100%; height: 100%; display: block; object-fit: cover; object-position: top center; }
+    .card-cover svg, .card-cover img { width: 100%; height: 100%; display: block; object-fit: cover; object-position: center; }
     .stage-media img, .stage-media video { width: 100%; height: 100%; display: block; object-fit: contain; background: #0b101b; }
     .thumb-preview img { width: 100%; height: 100%; display: block; object-fit: cover; object-position: top center; }
     .thumb-preview { position: relative; }
@@ -712,7 +712,8 @@
       flex-shrink: 0;
     }
 
-    .thumb-strip { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; flex-shrink: 0; }
+    .mobile-bottom-bar { display: none; }
+    .thumb-strip { display: grid; grid-template-columns: repeat(auto-fit, minmax(110px, 1fr)); gap: 10px; flex-shrink: 0; }
 
     .thumb-btn {
       border-radius: var(--radius-sm);
@@ -2271,7 +2272,7 @@
         id: "indicadores-bi", tag: "Dados & BI", metricChip: "-3h / semana",
         title: "Painel de Indicadores Operacionais",
         shortDesc: "Consolida horários, alterações e falhas de 4 canais em um painel de indicadores (Excel, Power Query e Power BI), com versão interativa para testar aqui.",
-        stackShort: "Excel · Power Query · Google Sheets · Data Studio", cover: `<img src="assets/cover-indicadores.png" alt="Painel de Indicadores Operacionais" loading="lazy" />`,
+        stackShort: "Excel · Power Query · Data Studio", cover: `<img src="assets/cover-indicadores.png" alt="Painel de Indicadores Operacionais" loading="lazy" />`,
         metrics: [{ val: "-3h / sem", lbl: "economia estimada" }, { val: "4 canais", lbl: "8 relatórios/sem" }, { val: "1 clique", lbl: "atualização ETL" }],
         slides: [
           { label: "Painel Interativo", caption: "Simulador web conectado à base unificada de 48 registros (4 canais × 12 semanas). Teste filtros, busca, ordenação e exportação CSV.", interactive: "indicadores-bi" },
