@@ -2,6 +2,23 @@
 
 Formato baseado em [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/).
 
+## [v40] - 2026-12-23
+
+### Corrigido
+- Painéis do projeto sobrepostos entre 721 e 1040 px de largura.
+- Foco do teclado: entra no projeto aberto, fica nele e volta ao card ao fechar.
+- Textos que afirmavam mais do que as demonstrações mostram.
+
+### Alterado
+- Projeto aberto começa pelo problema; resultado vem depois da evidência.
+- Cabeçalho com apresentação e link do GitHub.
+- Selo "Código privado" no lugar de botões sem destino.
+- Capas novas; grade com destaques disponível em `?grade=destaques`.
+
+### Removido
+- Capturas e vídeos com tela de erro, tela de teste ou material fora do projeto.
+- Relatório incorporado do Looker Studio e desenhos SVG sem uso.
+
 ## [v39] - 2026-12-23
 
 ### Alterado
@@ -25,7 +42,7 @@ Formato baseado em [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/).
 ## [v35] - 2026-12-23
 
 ### Adicionado
-- Relatório real do Looker Studio conectado ao Google Sheets (`ursopersaoficial@gmail.com`) incorporado no portfólio.
+- Relatório real do Looker Studio conectado ao Google Sheets incorporado no portfólio.
 
 ## [v34] - 2026-12-23
 
