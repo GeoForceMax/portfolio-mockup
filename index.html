@@ -1469,6 +1469,34 @@
       .card-cta { flex: 1 1 auto; height: 40px; justify-content: center; font-size: 13px; }
     }
 
+    /* === Embed Real (Looker Studio / Data Studio) === */
+    .stage-wrap.is-embed {
+      aspect-ratio: 16 / 10;
+      min-height: 420px;
+      background: #fff;
+      padding: 0;
+      overflow: hidden;
+    }
+    .stage-wrap.is-embed .stage-zoom-btn,
+    .stage-wrap.is-embed .gal-arrow,
+    .stage-wrap.is-embed .stage-badge-count {
+      display: none;
+    }
+    .stage-wrap.is-embed .stage-media {
+      cursor: default;
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+    .bi-embed-frame {
+      width: 100%;
+      height: 100%;
+      min-height: 420px;
+      border: 0;
+      display: block;
+      background: #fff;
+    }
+
     /* === Painel Interativo de Indicadores (Modo Operate) === */
     .stage-wrap.is-interactive {
       aspect-ratio: auto;
@@ -2243,18 +2271,19 @@
         id: "indicadores-bi", tag: "Dados & BI", metricChip: "-3h / semana",
         title: "Painel de Indicadores Operacionais",
         shortDesc: "Consolida horários, alterações e falhas de 4 canais em um painel de indicadores (Excel, Power Query e Power BI), com versão interativa para testar aqui.",
-        stackShort: "Excel · Power BI · Power Query", cover: `<img src="assets/cover-indicadores.png" alt="Painel de Indicadores Operacionais" loading="lazy" />`,
+        stackShort: "Excel · Power Query · Google Sheets · Data Studio", cover: `<img src="assets/cover-indicadores.png" alt="Painel de Indicadores Operacionais" loading="lazy" />`,
         metrics: [{ val: "-3h / sem", lbl: "economia estimada" }, { val: "4 canais", lbl: "8 relatórios/sem" }, { val: "1 clique", lbl: "atualização ETL" }],
         slides: [
-          { label: "Painel Interativo", caption: "Prévia web interativa (em alinhamento com a base oficial do repositório e painel nativo em planejamento). Teste filtros, busca, ordenação e exportação CSV.", interactive: "indicadores-bi" },
-          { label: "Painel Consolidado", caption: "Visão consolidada gerada a partir da base demonstrativa de 4 canais (Excel + Power Query).", img: "assets/indicadores-bi-dashboard.png" }
+          { label: "Painel Interativo", caption: "Simulador web conectado à base unificada de 48 registros (4 canais × 12 semanas). Teste filtros, busca, ordenação e exportação CSV.", interactive: "indicadores-bi" },
+          { label: "BI Real (Data Studio)", caption: "Relatório real no Looker Studio / Data Studio conectado diretamente ao Google Sheets oficial (base Base_Monitoramento, acesso não listado).", embed: "https://datastudio.google.com/embed/reporting/cfb49c11-75b8-4283-b35c-63aa28465d82/page/TlJ0C", poster: "assets/cover-indicadores.png" },
+          { label: "Prévia Consolidada", caption: "Visão estática demonstrativa do layout executivo (Excel + Power Query).", img: "assets/indicadores-bi-dashboard.png" }
         ],
         result: "Reproduz em painel interativo a lógica da integração que economizou cerca de 3 horas semanais na rotina real de monitoramento.",
         problem: "Consolidar manualmente horários, alterações e falhas de 4 canais públicos de TV em 8 relatórios semanais consumia horas repetitivas e abria margem para erro.",
         decisions: ["Planilha base padronizada em Excel com validação de entradas.", "Tratamento e tipagem automática no Power Query sem retrabalho manual.", "Modelo estrela no Power BI com medidas DAX de SLA e histórico semanal."],
         exampleTitle: "Exemplo da lógica aplicada",
         exampleCode: "Excel (fOcorrencias) → Power Query (padroniza data/hora/canal)\n→ Relação 1:N com dCalendario e dCanais\n→ SLA% = DIVIDE([Minutos Regulares], [Total Monitorado], 0)",
-        tools: ["Excel", "Power Query", "Tabelas Dinâmicas", "Power BI", "Modelagem", "DAX"],
+        tools: ["Excel", "Power Query", "Google Sheets", "Looker Studio", "Power BI", "DAX"],
         repoUrl: "#", demoUrl: "#painel-interativo", repoLabel: "Repositório", demoLabel: "Testar painel"
       },
       {
@@ -2810,6 +2839,12 @@
     }
 
     function renderSlideMedia(slide, mode = "stage") {
+      if (slide.embed) {
+        if (mode === "thumb") {
+          return `<img src="${slide.poster || "assets/cover-indicadores.png"}" alt="${slide.label || ""}" loading="lazy" /><span class="thumb-vid-badge">Ao vivo</span>`;
+        }
+        return `<iframe class="bi-embed-frame" src="${slide.embed}" title="${slide.label || "Painel ao vivo"}" allowfullscreen loading="lazy" sandbox="allow-storage-access-by-user-activation allow-scripts allow-same-origin allow-popups allow-popups-to-escape-sandbox"></iframe>`;
+      }
       if (slide.interactive === "indicadores-bi") {
         if (mode === "thumb") {
           return `<img src="assets/indicadores-bi-dashboard.png" alt="Painel Interativo" loading="lazy" /><span class="thumb-vid-badge">Interativo</span>`;
