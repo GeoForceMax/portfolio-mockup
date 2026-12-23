@@ -2,6 +2,22 @@
 
 Formato baseado em [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/).
 
+## [v41] - 2026-12-23
+
+### Alterado
+- Cada projeto abre em página própria, com endereço `?projeto=`, no lugar da janela sobreposta.
+- Grade com 3 destaques, texto em todos os cards e capas no mesmo estilo.
+- Painel de indicadores em largura total, com gráficos semanais, SLA por canal e tabela paginada.
+- Processos em texto, com trechos do repositório; 1-Clique com captura numerada.
+- Cores, espaçamento e botões padronizados nos temas claro e escuro.
+
+### Adicionado
+- Botão do repositório em todos os cards e páginas.
+
+### Corrigido
+- Títulos cortados, rolagem dentro de rolagem e caminho local visível na captura do 1-Clique.
+- Fundo escuro na impressão do currículo.
+
 ## [v40] - 2026-12-23
 
 ### Corrigido

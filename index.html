@@ -3,6 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="darkreader-lock" />
   <meta name="robots" content="noindex, nofollow" />
   <meta name="description" content="Portfólio de Caio Correia: painel interativo de indicadores operacionais (Excel e Power Query), documentação de processos, automação em Python, extensões de navegador e gestão local." />
   <meta property="og:type" content="website" />
@@ -10,14 +11,14 @@
   <meta property="og:title" content="Caio Correia — Portfólio de Projetos" />
   <meta property="og:description" content="Projetos práticos de Administração, Operações e Dados com IA: painel interativo de indicadores, automação em Python, extensões de navegador e gestão local." />
   <meta property="og:url" content="https://geoforcemax.github.io/portfolio-mockup/" />
-  <meta property="og:image" content="https://geoforcemax.github.io/portfolio-mockup/assets/cover-indicadores.png" />
+  <meta property="og:image" content="https://geoforcemax.github.io/portfolio-mockup/assets/cover-v41-indicadores.png" />
   <meta property="og:image:width" content="1280" />
   <meta property="og:image:height" content="640" />
   <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:image" content="https://geoforcemax.github.io/portfolio-mockup/assets/cover-indicadores.png" />
+  <meta name="twitter:image" content="https://geoforcemax.github.io/portfolio-mockup/assets/cover-v41-indicadores.png" />
   <meta name="twitter:title" content="Caio Correia — Portfólio de Projetos" />
   <meta name="twitter:description" content="Painel interativo de indicadores, automação em Python, extensões de navegador e gestão local." />
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%231d4ed8'/%3E%3Ctext x='16' y='21' text-anchor='middle' font-family='Arial,sans-serif' font-size='14' font-weight='700' fill='%23ffffff'%3ECC%3C/text%3E%3C/svg%3E" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230e7c7b'/%3E%3Ctext x='16' y='21' text-anchor='middle' font-family='Arial,sans-serif' font-size='14' font-weight='700' fill='%23ffffff'%3ECC%3C/text%3E%3C/svg%3E" />
   <title>Caio Correia — Portfólio de Projetos</title>
   <script>
     (function () {
@@ -28,1921 +29,242 @@
     })();
   </script>
   <style>
-    :root {
-      --font-sans: "Inter", "Segoe UI Variable Text", "Segoe UI", system-ui, -apple-system, sans-serif;
-      --font-mono: ui-monospace, "Cascadia Code", "JetBrains Mono", Consolas, monospace;
-
-      --bg: #eef2f6;
-      --surface: #fcfdfe;
-      --surface-subtle: #f4f7fa;
-      --surface-footer: #e6ecf3;
-      --surface-hover: #e8eef5;
-      --border: #d4dce6;
-      --border-strong: #9fb0c5;
-      --text: #0f172a;
-      --text-secondary: #334155;
-      --text-muted: #526074;
-      --accent: #1d4ed8;
-      --accent-hover: #1e40af;
-      --on-accent: #ffffff;
-      --accent-soft: #eff6ff;
-      --accent-border: #bfdbfe;
-      --ok: #0f766e;
-      --ok-soft: #f0fdfa;
-      --ok-border: #99f6e4;
-      --warn: #b45309;
-      --warn-soft: #fffbeb;
-      --warn-border: #fde68a;
-      --err: #b91c1c;
-      --err-soft: #fef2f2;
-      --err-border: #fecaca;
-      --backdrop: rgba(15, 23, 42, 0.64);
-      --card-shadow: 0 1px 3px rgba(15, 23, 42, 0.06);
-      --card-shadow-hover: 0 10px 26px rgba(15, 23, 42, 0.12);
-      --modal-shadow: 0 28px 72px rgba(15, 23, 42, 0.30);
-      --radius-sm: 8px;
-      --radius-md: 12px;
-      --radius-lg: 16px;
-    }
-
-    [data-theme="dark"] {
-      --bg: #0b0e14;
-      --surface: #131720;
-      --surface-subtle: #191f2b;
-      --surface-footer: #0f131b;
-      --surface-hover: #1f2636;
-      --border: #262f40;
-      --border-strong: #3f4c66;
-      --text: #f1f5f9;
-      --text-secondary: #cbd5e1;
-      --text-muted: #94a3b8;
-      --accent: #60a5fa;
-      --accent-hover: #93c5fd;
-      --on-accent: #07111f;
-      --accent-soft: rgba(96, 165, 250, 0.14);
-      --accent-border: rgba(96, 165, 250, 0.36);
-      --ok: #2dd4bf;
-      --ok-soft: rgba(45, 212, 191, 0.12);
-      --ok-border: rgba(45, 212, 191, 0.32);
-      --warn: #fbbf24;
-      --warn-soft: rgba(251, 191, 36, 0.12);
-      --warn-border: rgba(251, 191, 36, 0.34);
-      --err: #f87171;
-      --err-soft: rgba(248, 113, 113, 0.14);
-      --err-border: rgba(248, 113, 113, 0.34);
-      --backdrop: rgba(4, 5, 8, 0.82);
-      --card-shadow: 0 1px 3px rgba(0, 0, 0, 0.38);
-      --card-shadow-hover: 0 14px 32px rgba(0, 0, 0, 0.55);
-      --modal-shadow: 0 32px 80px rgba(0, 0, 0, 0.78);
-    }
-
-    * { box-sizing: border-box; margin: 0; padding: 0; }
-
-    html, body {
-      min-height: 100%;
-      background: var(--bg);
-      color: var(--text);
-      font-family: var(--font-sans);
-      font-size: 14px;
-      line-height: 1.45;
-      -webkit-font-smoothing: antialiased;
-    }
-
-    a { color: inherit; text-decoration: none; }
-    button { font-family: inherit; color: inherit; cursor: pointer; }
-    button:focus-visible, a:focus-visible, .card:focus-visible {
-      outline: 2px solid var(--accent);
-      outline-offset: 2px;
-    }
-
-    .page {
-      width: 100%;
-      max-width: 1680px;
-      margin: 0 auto;
-      padding: 14px 28px 18px;
-      display: flex;
-      flex-direction: column;
-      gap: 12px;
-    }
-
-    @media (min-width: 1120px) and (min-height: 680px) {
-      html, body {
-        height: 100vh;
-        overflow: hidden;
-      }
-      .page { height: 100vh; }
-      .grid {
-        flex: 1;
-        min-height: 0;
-        grid-template-rows: repeat(2, minmax(0, 1fr));
-      }
-    }
-
-    @media (max-width: 768px) {
-      .page { padding: 14px 16px 24px; }
-    }
-
-    .topbar {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 16px;
-      padding-bottom: 12px;
-      border-bottom: 1px solid var(--border);
-      flex-wrap: wrap;
-      flex-shrink: 0;
-    }
-
-    .identity h1 {
-      font-size: 21px;
-      font-weight: 750;
-      letter-spacing: -0.02em;
-      line-height: 1.15;
-    }
-
-    .identity p {
-      font-size: 13px;
-      color: var(--text-secondary);
-      margin-top: 2px;
-    }
-
-    .toolbar {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      flex-wrap: wrap;
-    }
-
-    .toolbar-actions-row { display: contents; }
-
-    @media (max-width: 640px) {
-      .topbar { gap: 10px; }
-      .toolbar { display: grid; grid-template-columns: 1fr 1fr; width: 100%; gap: 8px; }
-      .toolbar > .split-pill:nth-child(1),
-      .toolbar > .split-pill:nth-child(2) { grid-column: 1 / -1; width: 100%; }
-      .toolbar-actions-row {
-        grid-column: 1 / -1;
-        display: grid;
-        grid-template-columns: repeat(3, minmax(0, 1fr));
-        gap: 8px;
-        width: 96%;
-        margin: 0 auto;
-      }
-      .toolbar-actions-row .split-main { justify-content: center; padding: 0 6px; gap: 4px; font-size: 12.5px; }
-      .toolbar-actions-row .split-side { width: 28px; flex-shrink: 0; }
-      .toolbar-actions-row #themeToggle { font-size: 12.5px; padding: 0 6px; gap: 5px; }
-      .split-pill { min-width: 0; }
-      .split-main { flex: 1 1 auto; min-width: 0; justify-content: flex-start; padding: 0 10px; }
-      .split-main span { overflow: hidden; text-overflow: ellipsis; }
-      #themeToggle { width: 100%; }
-    }
-
-    .split-pill {
-      display: inline-flex;
-      align-items: stretch;
-      border-radius: var(--radius-sm);
-      border: 1px solid var(--border-strong);
-      background: var(--surface);
-      overflow: hidden;
-      height: 36px;
-    }
-
-    .split-pill.primary {
-      border-color: var(--accent);
-      background: var(--accent);
-      color: var(--on-accent);
-    }
-
-    .split-main {
-      display: inline-flex;
-      align-items: center;
-      gap: 7px;
-      padding: 0 12px;
-      border: none;
-      background: transparent;
-      font-size: 13px;
-      font-weight: 500;
-      color: inherit;
-      white-space: nowrap;
-      transition: background 0.14s;
-    }
-
-    .split-pill.primary .split-main { font-weight: 600; }
-    .split-main:hover { background: var(--surface-hover); }
-    .split-pill.primary .split-main:hover,
-    .split-pill.primary .split-side:hover { background: var(--accent-hover); }
-
-    .split-side {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      width: 34px;
-      border: none;
-      border-left: 1px solid var(--border);
-      background: transparent;
-      color: var(--text-muted);
-      transition: background 0.14s, color 0.14s;
-    }
-
-    .split-side:hover {
-      background: var(--surface-hover);
-      color: var(--accent);
-    }
-
-    .split-pill.primary .split-side {
-      border-left-color: rgba(255, 255, 255, 0.25);
-      color: var(--on-accent);
-    }
-
-    [data-theme="dark"] .split-pill.primary {
-      background: var(--accent-soft);
-      border-color: var(--accent-border);
-      color: var(--accent);
-    }
-    [data-theme="dark"] .split-pill.primary .split-main:hover,
-    [data-theme="dark"] .split-pill.primary .split-side:hover {
-      background: var(--surface-hover);
-    }
-    [data-theme="dark"] .split-pill.primary .split-side {
-      border-left-color: var(--accent-border);
-      color: var(--accent);
-    }
-
-    [data-theme="dark"] .split-pill.primary .split-side {
-      border-left-color: rgba(11, 18, 32, 0.22);
-    }
-
-    .btn {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 6px;
-      height: 36px;
-      padding: 0 12px;
-      font-size: 13px;
-      font-weight: 500;
-      border-radius: var(--radius-sm);
-      border: 1px solid var(--border-strong);
-      background: var(--surface);
-      color: var(--text);
-      white-space: nowrap;
-      transition: background 0.14s, border-color 0.14s;
-    }
-
-    .btn:hover { background: var(--surface-hover); border-color: var(--accent); }
-
-    .btn-primary {
-      background: var(--accent);
-      border-color: var(--accent);
-      color: var(--on-accent);
-      font-weight: 600;
-    }
-
-    .btn-primary:hover { background: var(--accent-hover); border-color: var(--accent-hover); }
-
-    .btn-sm { height: 32px; padding: 0 10px; font-size: 12.5px; }
-
-    .ico {
-      width: 15px;
-      height: 15px;
-      flex-shrink: 0;
-      stroke: currentColor;
-      fill: none;
-      stroke-width: 1.9;
-      stroke-linecap: round;
-      stroke-linejoin: round;
-    }
-
-    .ico-fill {
-      width: 15px;
-      height: 15px;
-      flex-shrink: 0;
-      fill: currentColor;
-      stroke: none;
-    }
-
-    .subbar {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      flex-wrap: wrap;
-      flex-shrink: 0;
-    }
-
-    .subbar p { font-size: 13px; color: var(--text-secondary); }
-    .subbar .hint { font-size: 12px; color: var(--text-muted); }
-
-    .grid {
-      display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 16px;
-      align-items: stretch;
-    }
-
-    @media (max-width: 1119px) { .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
-    @media (max-width: 680px) { .grid { grid-template-columns: 1fr; } }
-
-    .card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius-md);
-      overflow: hidden;
-      display: flex;
-      flex-direction: column;
-      height: 100%;
-      min-height: 0;
-      text-align: left;
-      box-shadow: var(--card-shadow);
-      transition: transform 0.14s ease, border-color 0.14s ease, box-shadow 0.14s ease;
-    }
-
-    .card:hover {
-      transform: translateY(-2px);
-      border-color: var(--accent);
-      box-shadow: var(--card-shadow-hover);
-    }
-
-    .card-open-btn {
-      display: flex;
-      flex-direction: column;
-      flex: 1 1 auto;
-      min-height: 0;
-      width: 100%;
-      border: none;
-      background: transparent;
-      text-align: left;
-      padding: 0;
-    }
-
-    .card-cover {
-      width: 100%;
-      aspect-ratio: 2 / 1;
-      flex: none;
-      background: #111520;
-      border-bottom: 1px solid var(--border);
-      position: relative;
-      overflow: hidden;
-    }
-
-    .card-cover svg, .card-cover img { width: 100%; height: 100%; display: block; object-fit: cover; object-position: center; }
-    .stage-media img, .stage-media video { width: 100%; height: 100%; display: block; object-fit: contain; background: #0b101b; }
-    .thumb-preview img { width: 100%; height: 100%; display: block; object-fit: cover; object-position: top center; }
-    .thumb-preview { position: relative; }
-    .thumb-vid-badge { position: absolute; right: 5px; bottom: 5px; background: rgba(15, 23, 42, 0.88); color: #38bdf8; font-size: 10px; font-weight: 700; padding: 2px 6px; border-radius: 4px; border: 1px solid rgba(56, 189, 248, 0.4); letter-spacing: 0.2px; }
-    .lightbox-stage img, .lightbox-stage video { width: 100%; height: 100%; display: block; object-fit: contain; background: #0b101b; }
-
-    .card-body {
-      padding: 14px 16px 14px;
-      display: flex;
-      flex-direction: column;
-      gap: 7px;
-      flex: 1 1 auto;
-      justify-content: flex-start;
-    }
-
-    .card-top-row {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-      width: 100%;
-      min-height: 24px;
-    }
-
-    .tag {
-      font-size: 11px;
-      font-weight: 600;
-      padding: 2px 8px;
-      border-radius: 999px;
-      background: var(--accent-soft);
-      color: var(--accent);
-      border: 1px solid var(--accent-border);
-      white-space: nowrap;
-    }
-
-    .metric-chip {
-      font-size: 11px;
-      font-weight: 600;
-      padding: 2px 8px;
-      border-radius: 6px;
-      background: var(--ok-soft);
-      color: var(--ok);
-      border: 1px solid var(--ok-border);
-      white-space: nowrap;
-    }
-
-    .card h2 { font-size: 15.5px; font-weight: 700; line-height: 1.22; color: var(--text); }
-
-    .card-desc {
-      font-size: 12.5px;
-      line-height: 1.38;
-      color: var(--text-secondary);
-      display: -webkit-box;
-      -webkit-line-clamp: 2;
-      -webkit-box-orient: vertical;
-      overflow: hidden;
-    }
-
-    .card-footer {
-      padding: 10px 15px;
-      background: var(--surface-footer);
-      border-top: 1px solid var(--border);
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      flex-shrink: 0;
-    }
-
-    .card-footer-actions {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      flex-shrink: 0;
-    }
-
-    .card-repo-btn {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      width: 30px;
-      height: 28px;
-      border-radius: 6px;
-      background: var(--surface);
-      border: 1px solid var(--border-strong);
-      color: var(--text-secondary);
-      transition: background 0.14s, color 0.14s, border-color 0.14s;
-    }
-
-    .card-repo-btn:hover {
-      background: var(--surface-hover);
-      border-color: var(--accent);
-      color: var(--accent);
-    }
-
-    .card-stack {
-      font-size: 13px;
-      font-weight: 600;
-      color: var(--text);
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-    }
-
-    .card-cta {
-      display: inline-flex;
-      align-items: center;
-      gap: 4px;
-      font-size: 12.5px;
-      font-weight: 650;
-      padding: 4px 11px;
-      border-radius: 6px;
-      background: var(--surface);
-      border: 1px solid var(--border-strong);
-      color: var(--accent);
-      white-space: nowrap;
-      flex-shrink: 0;
-      transition: background 0.14s, color 0.14s, border-color 0.14s;
-    }
-
-    .card:hover .card-cta, .card-open-btn:hover .card-cta {
-      background: var(--accent);
-      border-color: var(--accent);
-      color: var(--on-accent);
-    }
-
-    .modal-backdrop {
-      position: fixed;
-      inset: 0;
-      background: var(--backdrop);
-      z-index: 200;
-      display: none;
-      align-items: center;
-      justify-content: center;
-      padding: 16px;
-    }
-
-    .modal-backdrop.open { display: flex; }
-
-    .modal {
-      width: min(1580px, 96vw);
-      height: min(92vh, 920px);
-      background: var(--surface);
-      border: 1px solid var(--border-strong);
-      border-radius: var(--radius-lg);
-      box-shadow: var(--modal-shadow);
-      display: flex;
-      flex-direction: column;
-      overflow: hidden;
-    }
-
-    @media (max-width: 720px) {
-      .modal-backdrop { padding: 0; }
-      .modal { width: 100%; height: 100vh; max-height: 100vh; border-radius: 0; border: none; }
-    }
-
-    .modal-topbar {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      padding: 10px 18px;
-      border-bottom: 1px solid var(--border);
-      background: var(--surface-subtle);
-      flex-shrink: 0;
-    }
-
-    .modal-left-controls, .modal-right-controls { display: flex; align-items: center; gap: 8px; }
-    .modal-counter { font-size: 12.5px; font-family: var(--font-mono); color: var(--text-muted); padding: 0 4px; }
-
-    .icon-btn {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      width: 32px;
-      height: 32px;
-      padding: 0;
-      border-radius: var(--radius-sm);
-      border: 1px solid var(--border-strong);
-      background: var(--surface);
-      color: var(--text);
-      font-size: 19px;
-      line-height: 1;
-      transition: background 0.14s, border-color 0.14s;
-    }
-
-    .icon-btn:hover { background: var(--surface-hover); border-color: var(--accent); }
-
-    .modal-split {
-      display: grid;
-      grid-template-columns: 1.42fr 1fr;
-      flex: 1;
-      min-height: 0;
-      overflow: hidden;
-    }
-
-    /* Uma coluna: empilha em flex para nenhum painel encolher e sobrepor o outro. */
-    @media (max-width: 1040px) {
-      .modal-split { display: flex; flex-direction: column; overflow-y: auto; overflow-x: hidden; }
-      .modal-split > * { flex: none; width: 100%; }
-    }
-
-    .modal-visual-pane {
-      padding: 16px 20px;
-      background: var(--surface-footer);
-      border-right: 1px solid var(--border);
-      display: flex;
-      flex-direction: column;
-      justify-content: center;
-      gap: 10px;
-      min-height: 0;
-      overflow: hidden;
-    }
-
-    @media (max-width: 1040px) {
-      .modal-visual-pane { border-right: none; border-bottom: 1px solid var(--border); overflow: visible; }
-    }
-
-    .subtabs {
-      display: inline-flex;
-      gap: 4px;
-      padding: 3px;
-      border-radius: 9px;
-      background: var(--surface);
-      border: 1px solid var(--border);
-      align-self: flex-start;
-      flex-shrink: 0;
-    }
-
-    .subtab {
-      font-size: 12.5px;
-      font-weight: 500;
-      padding: 5px 12px;
-      border-radius: 6px;
-      border: 1px solid transparent;
-      background: transparent;
-      color: var(--text-secondary);
-    }
-
-    .subtab.active { background: var(--accent); color: var(--on-accent); font-weight: 600; }
-    [data-theme="dark"] .subtab.active { background: var(--accent-soft); border-color: var(--accent-border); color: var(--accent); }
-
-    .stage-wrap {
-      width: 100%;
-      flex: 1 1 auto;
-      min-height: 220px;
-      max-height: 540px;
-      border-radius: var(--radius-md);
-      background: #0f131d;
-      border: 1px solid var(--border-strong);
-      position: relative;
-      overflow: hidden;
-    }
-
-    @media (max-width: 1040px) { .stage-wrap { aspect-ratio: 16 / 9; flex: none; } }
-
-    .stage-media { width: 100%; height: 100%; cursor: zoom-in; }
-    .stage-media svg { width: 100%; height: 100%; display: block; }
-
-    .gal-arrow {
-      position: absolute;
-      top: 50%;
-      transform: translateY(-50%);
-      width: 40px;
-      height: 40px;
-      border-radius: 999px;
-      border: 1px solid rgba(255, 255, 255, 0.28);
-      background: rgba(15, 17, 23, 0.78);
-      color: #ffffff;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 22px;
-      line-height: 1;
-      transition: background 0.14s, transform 0.14s;
-      z-index: 4;
-    }
-
-    .gal-arrow:hover {
-      background: rgba(15, 17, 23, 0.96);
-      border-color: rgba(255, 255, 255, 0.65);
-      transform: translateY(-50%) scale(1.05);
-    }
-
-    .gal-arrow.prev { left: 12px; }
-    .gal-arrow.next { right: 12px; }
-
-    .stage-badge-left, .stage-badge-count {
-      position: absolute;
-      top: 12px;
-      font-size: 11px;
-      font-weight: 500;
-      padding: 4px 9px;
-      border-radius: 6px;
-      background: rgba(15, 17, 23, 0.82);
-      color: #d1d5db;
-      border: 1px solid rgba(255, 255, 255, 0.16);
-      pointer-events: none;
-    }
-
-    .stage-badge-left { left: 12px; }
-    .stage-badge-count { right: 12px; font-family: var(--font-mono); font-weight: 600; color: #f3f4f6; }
-
-    .stage-zoom-btn {
-      position: absolute;
-      right: 12px;
-      bottom: 12px;
-      width: 34px;
-      height: 34px;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      border-radius: 7px;
-      background: rgba(15, 17, 23, 0.86);
-      color: #ffffff;
-      border: 1px solid rgba(255, 255, 255, 0.28);
-      z-index: 4;
-      transition: background 0.14s, border-color 0.14s;
-    }
-
-    .stage-zoom-btn:hover { background: #000000; border-color: #ffffff; }
-
-    .stage-caption {
-      font-size: 12.6px;
-      color: var(--text-secondary);
-      line-height: 1.38;
-      text-align: center;
-      flex-shrink: 0;
-    }
-
-    .mobile-bottom-bar { display: none; }
-    @media (min-width: 721px) { .card-desc { display: none !important; } }
-    .thumb-strip { display: grid; grid-template-columns: repeat(auto-fit, minmax(110px, 180px)); justify-content: center; gap: 10px; flex-shrink: 0; }
-
-    .thumb-btn {
-      border-radius: var(--radius-sm);
-      border: 2px solid var(--border);
-      background: var(--surface);
-      overflow: hidden;
-      padding: 0;
-      display: flex;
-      flex-direction: column;
-      text-align: left;
-      opacity: 0.76;
-      transition: opacity 0.14s, border-color 0.14s;
-    }
-
-    .thumb-btn:hover { opacity: 1; border-color: var(--border-strong); }
-    .thumb-btn.active { opacity: 1; border-color: var(--accent); box-shadow: 0 0 0 2px var(--accent-soft); }
-    .thumb-preview { width: 100%; aspect-ratio: 16 / 9; background: #111520; overflow: hidden; }
-    .thumb-preview svg { width: 100%; height: 100%; display: block; }
-    .thumb-label {
-      padding: 5px 8px;
-      font-size: 11.5px;
-      font-weight: 600;
-      color: var(--text-secondary);
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-      background: var(--surface);
-      border-top: 1px solid var(--border);
-    }
-    .thumb-btn.active .thumb-label { color: var(--accent); }
-
-    .modal-info-pane {
-      padding: 18px 22px 22px;
-      display: flex;
-      flex-direction: column;
-      gap: 12px;
-      min-height: 0;
-      overflow-y: auto;
-    }
-
-    @media (max-width: 1040px) { .modal-info-pane { overflow-y: visible; } }
-
-    .info-header h2 { font-size: 21px; font-weight: 750; letter-spacing: -0.02em; line-height: 1.2; margin-top: 6px; }
-    .info-header p { font-size: 13.3px; color: var(--text-secondary); margin-top: 4px; line-height: 1.42; }
-
-    .project-actions { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
-
-    .metrics-strip { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
-
-    .metric-pill {
-      display: flex;
-      flex-direction: column;
-      justify-content: center;
-      padding: 9px 11px;
-      border-radius: var(--radius-sm);
-      background: var(--accent-soft);
-      border: 1px solid var(--accent-border);
-      border-top: 2.5px solid var(--accent);
-      min-width: 0;
-    }
-
-    .metric-pill strong { font-size: 13px; color: var(--text); font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-    .metric-pill span { font-size: 11.5px; color: var(--text-muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-
-    .info-block { background: var(--surface-subtle); border: 1px solid var(--border); border-radius: var(--radius-sm); padding: 11px 13px; }
-    .info-block h3 { font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.055em; color: var(--text-muted); margin-bottom: 5px; }
-    .info-block p { font-size: 13px; line-height: 1.48; color: var(--text); }
-
-    .step-list { list-style: none; display: flex; flex-direction: column; gap: 5px; }
-    .step-list li { font-size: 12.8px; line-height: 1.45; padding-left: 14px; position: relative; color: var(--text); }
-    .step-list li::before {
-      content: "";
-      position: absolute;
-      left: 2px;
-      top: 0.52em;
-      width: 5px;
-      height: 5px;
-      border-radius: 50%;
-      background: var(--accent);
-    }
-
-    .example-pre {
-      font-family: var(--font-mono);
-      font-size: 11.6px;
-      line-height: 1.48;
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 6px;
-      padding: 9px 11px;
-      color: var(--text);
-      white-space: pre-wrap;
-      overflow-x: auto;
-    }
-
-    .pills { display: flex; flex-wrap: wrap; gap: 6px; }
-    .pill { font-size: 12px; font-weight: 500; padding: 3px 9px; border-radius: 6px; background: var(--surface); border: 1px solid var(--border-strong); color: var(--text-secondary); }
-
-    .cv-modal { width: min(980px, 95vw); height: min(92vh, 960px); }
-    .cv-scroll { flex: 1; overflow-y: auto; padding: 24px; background: var(--surface-footer); display: flex; justify-content: center; }
-    .cv-sheet {
-      width: 100%; max-width: 794px; background: #ffffff; color: #1f2937;
-      border: 1px solid #d1d5db; border-radius: 6px; padding: 38px 46px;
-      box-shadow: 0 8px 28px rgba(0, 0, 0, 0.14); font-family: Calibri, "Segoe UI", Arial, sans-serif;
-      font-size: 13.8px; line-height: 1.38; height: fit-content;
-    }
-
-    @media (max-width: 640px) { .cv-scroll { padding: 10px; } .cv-sheet { padding: 22px 18px; font-size: 13px; } }
-
-    .cv-name { font-size: 24px; font-weight: 700; color: #1e3a5f; line-height: 1.15; }
-    .cv-sub { font-size: 14.5px; font-weight: 700; color: #1f2937; margin-top: 2px; }
-    .cv-contact { font-size: 13px; color: #4b5563; margin-top: 4px; padding-bottom: 10px; border-bottom: 1.5px solid #1e3a5f; }
-    .cv-sec { display: flex; justify-content: space-between; align-items: baseline; margin: 16px 0 6px; }
-    .cv-sec h3 { font-size: 15.5px; font-weight: 700; color: #1e3a5f; }
-    .cv-row { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; margin: 4px 0 5px; flex-wrap: wrap; }
-    .cv-meta { color: #4b5563; }
-    .cv-date { font-size: 13px; color: #4b5563; white-space: nowrap; }
-    .cv-ul { list-style: none; padding: 0; margin: 0; display: flex; flex-direction: column; gap: 5px; }
-    .cv-ul li { padding-left: 15px; position: relative; }
-    .cv-ul li::before { content: "•"; color: #1e3a5f; position: absolute; left: 2px; }
-
-    .lightbox {
-      position: fixed;
-      inset: 0;
-      background: rgba(5, 6, 9, 0.94);
-      z-index: 320;
-      display: none;
-      grid-template-rows: 44px 1fr 44px;
-      align-items: center;
-      justify-items: center;
-      padding: 12px 24px;
-      gap: 8px;
-    }
-
-    .lightbox.open { display: grid; }
-    .lightbox-top { width: min(1400px, 96vw); display: flex; align-items: center; justify-content: space-between; gap: 12px; color: #e5e7eb; font-size: 13.5px; }
-    .lightbox-close {
-      width: 34px; height: 34px; border-radius: 8px;
-      border: 1px solid rgba(255, 255, 255, 0.25); background: rgba(31, 36, 48, 0.85);
-      color: #ffffff; font-size: 20px; line-height: 1; display: inline-flex; align-items: center; justify-content: center;
-    }
-    .lightbox-close:hover { background: rgba(255, 255, 255, 0.16); border-color: rgba(255, 255, 255, 0.6); }
-
-    .lightbox-stage-wrap {
-      width: min(1400px, 96vw); height: 100%; max-height: calc(100vh - 128px);
-      aspect-ratio: 16 / 9; background: #111520; border-radius: var(--radius-md);
-      border: 1px solid rgba(255, 255, 255, 0.22); position: relative; overflow: hidden;
-    }
-    .lightbox-stage-wrap svg { width: 100%; height: 100%; display: block; }
-    .lightbox-bottom { width: min(1400px, 96vw); text-align: center; font-size: 13px; color: #cbd5e1; }
-
-    .toast {
-      position: fixed; bottom: 22px; left: 50%; transform: translateX(-50%) translateY(14px);
-      background: var(--text); color: var(--bg); font-size: 12.5px; font-weight: 600;
-      padding: 9px 16px; border-radius: 999px; opacity: 0; pointer-events: none;
-      transition: opacity 0.18s, transform 0.18s; z-index: 400;
-    }
-    .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
-
-    @media print {
-      body * { visibility: hidden; }
-      #cvSheet, #cvSheet * { visibility: visible; }
-      #cvSheet { position: fixed; left: 0; top: 0; width: 100%; max-width: none; border: none; box-shadow: none; padding: 0; }
-    }
-    @media (prefers-reduced-motion: reduce) { *, *::before, *::after { transition-duration: 0.01ms !important; animation-duration: 0.01ms !important; scroll-behavior: auto !important; } }
-  
-    /* Color hierarchy & readability refinements */
-
-    .desktop-nav-cluster {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 8px;
-      min-width: 0;
-      margin: 0 auto;
-    }
-    .desktop-topbar-title {
-      font-size: 13.5px;
-      font-weight: 700;
-      color: var(--text);
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-      max-width: 240px;
-    }
-
-    .card-title { font-size: 15.5px; line-height: 1.3; letter-spacing: -0.01em; }
-    .card-desc {
-      max-width: 44ch;
-      font-size: 13px;
-      line-height: 1.5;
-      color: var(--text-secondary);
-    }
-
-    .card-meta-top,
-    .info-header {
-      display: flex;
-      flex-direction: column;
-      align-items: flex-start;
-      gap: 6px;
-    }
-    .badge, .tag, .pill {
-      display: inline-flex;
-      align-items: center;
-      line-height: 1.15;
-      vertical-align: middle;
-    }
-
-    /* zoom transform handled strictly via JS */
-
-
-    /* Desktop helpers & new mobile-only elements hidden on desktop */
-    .modal-actions-group { display: inline-flex; align-items: center; gap: 8px; }
-    .modal-top-actions { display: inline-flex; align-items: center; gap: 8px; }
-    .mobile-back-btn,
-    .mobile-nav-cluster,
-    .mobile-chevron-btn,
-    .mobile-topbar-title,
-    .stage-mobile-bar,
-    .lightbox-caption-mobile,
-    .lightbox-mobile-controls { display: none; }
-
-    #themeToggle,
-    .split-pill .split-main { line-height: 1; }
-    #themeToggle .ico,
-    .split-pill.primary .split-main .ico { width: 16px; height: 16px; }
-
-    .action-btn {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 7px;
-      height: 34px;
-      padding: 0 13px;
-      border-radius: var(--radius-sm);
-      border: 1px solid var(--border-strong);
-      background: var(--surface-subtle);
-      color: var(--text);
-      font-size: 12.5px;
-      font-weight: 600;
-      line-height: 1;
-      white-space: nowrap;
-      transition: background 0.14s, border-color 0.14s, color 0.14s, transform 0.12s;
-    }
-    .action-btn:hover {
-      background: var(--surface-hover);
-      border-color: var(--accent-border);
-      color: var(--accent);
-    }
-    .action-btn:active { transform: scale(0.98); }
-    .action-btn:focus-visible {
-      outline: 2px solid var(--accent);
-      outline-offset: 2px;
-    }
-    .action-btn .ico,
-    .action-btn .ico-fill {
-      width: 15px;
-      height: 15px;
-      flex-shrink: 0;
-    }
-    .action-btn .ext-ico {
-      width: 13px;
-      height: 13px;
-      opacity: 0.72;
-      flex-shrink: 0;
-    }
-    .action-btn.primary {
-      background: var(--accent-soft);
-      border-color: var(--accent-border);
-      color: var(--accent);
-    }
-    .action-btn.primary:hover {
-      background: var(--accent-hover);
-      border-color: var(--accent-hover);
-      color: var(--on-accent);
-    }
-    .action-btn.primary .ext-ico { opacity: 0.85; }
-
-    .lightbox-title { font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-    .lightbox-top-actions { display: inline-flex; align-items: center; gap: 8px; flex-shrink: 0; }
-    .lightbox-icon-btn {
-      width: 34px; height: 34px; border-radius: 8px;
-      border: 1px solid rgba(255, 255, 255, 0.25); background: rgba(31, 36, 48, 0.85);
-      color: #f1f5f9; display: inline-flex; align-items: center; justify-content: center;
-    }
-    .lightbox-icon-btn:hover, .lightbox-icon-btn.active {
-      background: var(--accent); border-color: var(--accent-hover); color: var(--on-accent);
-    }
-    .lightbox-icon-btn .ico { width: 16px; height: 16px; }
-    .lightbox-viewport {
-      width: 100%; height: 100%; overflow: hidden; display: flex; align-items: center; justify-content: center;
-    }
-    .lightbox-canvas { width: 100%; height: 100%; display: flex; align-items: center; justify-content: center; }
-    .lightbox-canvas svg { width: 100%; height: 100%; display: block; }
-    .lightbox-stage-wrap.zoomed .lightbox-viewport {
-      overflow: auto; -webkit-overflow-scrolling: touch; display: block;
-    }
-    .lightbox-stage-wrap.zoomed .lightbox-canvas {
-      width: 175%; height: auto; min-height: 100%; max-width: none;
-    }
-    .lightbox-stage-wrap.zoomed .lightbox-canvas svg {
-      width: 100%; height: auto; aspect-ratio: 16 / 9;
-    }
-    .lightbox-bottom-bar {
-      width: min(1400px, 96vw); display: flex; flex-direction: column; align-items: center; gap: 8px;
-    }
-    .lightbox-nav-btn {
-      height: 38px; padding: 0 14px; border-radius: 8px;
-      border: 1px solid rgba(255, 255, 255, 0.24); background: rgba(255, 255, 255, 0.08);
-      color: #f1f5f9; font-size: 13px; font-weight: 600; white-space: nowrap;
-    }
-    .lightbox-counter { font-family: var(--font-mono); font-size: 12.5px; color: #cbd5e1; }
-
-    /* Mobile-native experience (<= 720px) */
-    @media (max-width: 720px) {
-      .card-desc {
-        display: block;
-        -webkit-line-clamp: unset;
-        overflow: visible;
-        font-size: 13.5px;
-        line-height: 1.45;
-      }
-
-      .toolbar {
-        display: grid;
-        grid-template-columns: 1fr 1fr;
-        width: 100%;
-        gap: 8px;
-      }
-      .toolbar > .split-pill:nth-child(1),
-      .toolbar > .split-pill:nth-child(2) { grid-column: 1 / -1; width: 100%; }
-      .toolbar-actions-row {
-        grid-column: 1 / -1;
-        display: grid;
-        grid-template-columns: repeat(3, minmax(0, 1fr));
-        gap: 8px;
-        width: 96%;
-        margin: 0 auto;
-      }
-      .toolbar-actions-row .split-main { justify-content: center; padding: 0 6px; gap: 4px; font-size: 12.5px; }
-      .toolbar-actions-row .split-side { width: 28px; flex-shrink: 0; }
-      .toolbar-actions-row #themeToggle { font-size: 12.5px; padding: 0 6px; gap: 5px; }
-      .split-pill.primary,
-      #themeToggle { height: 36px; width: 100%; }
-
-      .modal {
-        width: 100vw;
-        max-width: 100vw;
-        height: 100dvh;
-        max-height: 100dvh;
-        overflow: hidden;
-      }
-
-      .modal-topbar {
-        display: grid;
-        grid-template-columns: 36px minmax(0, 1fr) 36px;
-        align-items: center;
-        gap: 4px;
-        min-height: 52px;
-        padding: 6px 8px;
-        background: var(--surface);
-        border-bottom: 1px solid var(--border);
-      }
-      .mobile-back-btn { display: inline-flex; width: 36px; height: 36px; border: none; background: transparent; color: var(--text); flex-shrink: 0; }
-      .mobile-back-btn .ico { width: 20px; height: 20px; }
-      .mobile-nav-cluster { display: flex; align-items: center; justify-content: space-between; min-width: 0; gap: 2px; }
-      .modal-right-controls { display: flex; align-items: center; justify-content: flex-end; }
-
-      .modal-left-controls,
-      #closeProjBtn,
-      #closeCvBtn { display: none; }
-
-      .mobile-chevron-btn {
-        display: inline-flex;
-        align-items: center;
-        justify-content: center;
-        width: 28px;
-        height: 36px;
-        border: none;
-        background: transparent;
-        color: var(--text-secondary);
-        font-size: 22px;
-        line-height: 1;
-        flex-shrink: 0;
-        border-radius: 8px;
-      }
-      .mobile-chevron-btn:hover { background: var(--surface-hover); color: var(--accent); }
-      .mobile-topbar-title {
-        display: block;
-        flex: 1 1 auto;
-        min-width: 0;
-        padding: 0 4px;
-        font-size: 13px;
-        line-height: 1.22;
-        font-weight: 700;
-        color: var(--text);
-        white-space: normal;
-        text-align: center;
-        text-wrap: balance;
-      }
-
-      .cv-topbar .modal-left-controls {
-        display: flex;
-        flex: 1 1 auto;
-        justify-content: center;
-        align-items: baseline;
-        gap: 6px;
-        min-width: 0;
-      }
-      .cv-topbar .modal-left-controls strong { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-      .cv-topbar .modal-right-controls { width: 36px; flex-shrink: 0; }
-      .cv-actions-group { display: none; }
-
-      .modal-actions-group { display: contents; }
-      #copyProjLinkBtn { width: 36px; height: 36px; padding: 0; border: none; background: transparent; color: var(--text-secondary); }
-      #copyProjLinkBtn span { display: none; }
-
-      #modalTopActions { display: none; }
-      .mobile-bottom-bar {
-        display: grid;
-        grid-template-columns: 1fr 1fr;
-        gap: 10px;
-        padding: 10px 14px max(12px, env(safe-area-inset-bottom));
-        background: var(--surface);
-        border-top: 1px solid var(--border);
-        flex-shrink: 0;
-      }
-      .mobile-bottom-bar .action-btn,
-      .mobile-bottom-bar .btn {
-        width: 100%;
-        height: 42px;
-        border-radius: 10px;
-        font-size: 13.5px;
-        font-weight: 600;
-      }
-      #modalTopActions .btn { width: 100%; height: 34px; justify-content: center; padding: 0 8px; font-size: 12px; }
-
-      .modal-split {
-        display: flex;
-        flex-direction: column;
-        overflow-y: auto;
-        overflow-x: hidden;
-        flex: 1 1 auto;
-        min-height: 0;
-        -webkit-overflow-scrolling: touch;
-        background: var(--bg);
-      }
-
-      .modal-visual-pane {
-        padding: 0 0 12px;
-        gap: 10px;
-        overflow: visible;
-        flex: none;
-        width: 100%;
-        max-width: 100%;
-        background: var(--surface);
-        border-right: none;
-        border-bottom: 1px solid var(--border);
-      }
-
-      .subtabs {
-        display: grid;
-        grid-template-columns: 1fr 1fr;
-        width: calc(100% - 24px);
-        margin: 10px 12px 0;
-        align-self: stretch;
-      }
-      .subtab { padding: 8px 10px; font-size: 13px; text-align: center; }
-
-      /* Clean full-bleed stage without arrows covering the image */
-      .stage-wrap {
-        width: 100%;
-        min-height: 0;
-        max-height: none;
-        aspect-ratio: 16 / 9;
-        border-radius: 0;
-        border-left: none;
-        border-right: none;
-        border-top: 1px solid var(--border);
-        border-bottom: 1px solid var(--border);
-        flex: none;
-        background: #0d111a;
-      }
-      .stage-wrap .stage-badge-left,
-      .stage-wrap .stage-badge-count,
-      .stage-wrap .gal-arrow { display: none; }
-
-      .stage-wrap .stage-zoom-btn {
-        display: inline-flex;
-        width: 24px;
-        height: 24px;
-        right: 6px;
-        bottom: 6px;
-        border-radius: 6px;
-        background: rgba(15, 23, 42, 0.72);
-        border: 1px solid rgba(255, 255, 255, 0.26);
-      }
-      .stage-wrap .stage-zoom-btn .ico { width: 15px; height: 15px; }
-
-      .stage-media {
-        transition: opacity 0.22s ease, transform 0.22s ease;
-      }
-      .stage-media.is-swapping {
-        opacity: 0.28;
-        transform: scale(0.988);
-      }
-
-      /* Centered bottom slide bar */
-      .stage-mobile-bar {
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        gap: 10px;
-        padding: 0 12px;
-      }
-      .stage-mob-nav {
-        display: inline-flex;
-        align-items: center;
-        gap: 10px;
-      }
-      .stage-mob-btn {
-        display: inline-flex;
-        align-items: center;
-        justify-content: center;
-        width: 34px;
-        height: 32px;
-        border-radius: 8px;
-        border: 1px solid var(--border-strong);
-        background: var(--surface-subtle);
-        color: var(--text);
-        font-size: 18px;
-        line-height: 1;
-        transition: transform 0.14s ease, background 0.14s ease;
-      }
-      .stage-mob-btn:active { transform: scale(0.94); }
-      .stage-mob-count {
-        font-family: var(--font-mono);
-        font-size: 12px;
-        font-weight: 600;
-        color: var(--text-secondary);
-        min-width: 36px;
-        text-align: center;
-      }
-
-      .stage-caption {
-        padding: 0 14px;
-        font-size: 13px;
-        line-height: 1.45;
-        text-align: left;
-        color: var(--text-secondary);
-      }
-
-      /* Zero-peek wrapper: exactly 2 visible thumbnails on mobile */
-      .thumb-strip-wrap {
-        padding: 0 14px;
-        overflow: hidden;
-        width: 100%;
-      }
-      .thumb-strip {
-        display: grid;
-        grid-template-columns: none;
-        grid-auto-flow: column;
-        grid-auto-columns: calc((100% - 8px) / 2);
-        overflow-x: auto;
-        scroll-snap-type: x mandatory;
-        scroll-padding-inline: 0;
-        scroll-behavior: smooth;
-        -webkit-overflow-scrolling: touch;
-        gap: 8px;
-        padding: 2px 0 4px;
-        scrollbar-width: none;
-      }
-      .thumb-strip::-webkit-scrollbar { display: none; }
-      .thumb-btn { scroll-snap-align: start; border-width: 2px; min-width: 0; }
-      .thumb-label { font-size: 11.5px; padding: 6px 8px; white-space: normal; line-height: 1.25; text-align: center; }
-
-      .modal-info-pane {
-        padding: 16px 14px 24px;
-        gap: 14px;
-        overflow: visible;
-        flex: none;
-        width: 100%;
-        max-width: 100%;
-        background: var(--bg);
-      }
-
-      .info-header h2 { font-size: 20px; margin-top: 8px; }
-      .info-header p { font-size: 14px; line-height: 1.48; }
-
-      .metrics-strip {
-        display: grid;
-        grid-template-columns: repeat(3, minmax(0, 1fr));
-        gap: 6px;
-        align-items: stretch;
-      }
-      .metric-pill {
-        display: flex;
-        flex-direction: column;
-        justify-content: center;
-        align-items: center;
-        gap: 3px;
-        padding: 9px 6px;
-        background: var(--surface);
-        border: 1px solid var(--border);
-        border-top: 2px solid var(--accent);
-        border-radius: 10px;
-        text-align: center;
-        min-width: 0;
-      }
-      .metric-pill strong {
-        font-size: 12px;
-        line-height: 1.2;
-        font-variant-numeric: tabular-nums;
-        white-space: normal;
-        color: var(--text);
-      }
-      .metric-pill span {
-        font-size: 10.5px;
-        line-height: 1.22;
-        text-align: center;
-        white-space: normal;
-        color: var(--text-secondary);
-      }
-
-      .info-block {
-        background: var(--surface);
-        border: 1px solid var(--border);
-        border-radius: 10px;
-        padding: 13px 14px;
-        width: 100%;
-      }
-      .info-block h3 { font-size: 11px; margin-bottom: 6px; }
-      .info-block p { font-size: 14px; line-height: 1.54; text-align: left; }
-      .step-list { gap: 8px; }
-      .step-list li { font-size: 13.8px; line-height: 1.5; }
-      .example-pre {
-        width: 100%;
-        max-width: 100%;
-        overflow-x: visible;
-        font-family: var(--font-sans);
-        font-size: 12px;
-        line-height: 1.5;
-        padding: 10px 12px;
-        white-space: pre-wrap;
-        word-break: normal;
-        overflow-wrap: break-word;
-      }
-      .pills {
-        display: grid;
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-        gap: 6px;
-        align-items: stretch;
-      }
-      .pill { font-size: 12px; padding: 7px 8px; justify-content: center; text-align: center; line-height: 1.25; }
-
-      .cv-scroll { padding: 10px 8px 18px; }
-      .cv-sheet { padding: 20px 16px; font-size: 13.2px; }
-
-      .lightbox {
-        padding: 0;
-        display: flex;
-        flex-direction: column;
-        gap: 0;
-        background: #05070b;
-      }
-      .lightbox:not(.open) { display: none; }
-      .lightbox-top { width: 100%; height: 50px; padding: 0 12px; border-bottom: 1px solid rgba(255, 255, 255, 0.12); flex-shrink: 0; }
-      .lightbox-stage-wrap {
-        flex: 1 1 auto;
-        width: 100vw;
-        height: auto;
-        max-height: none;
-        aspect-ratio: auto;
-        border-radius: 0;
-        border: none;
-        background: #05070b;
-        position: relative;
-        display: flex;
-        flex-direction: column;
-        justify-content: center;
-        overflow: hidden;
-      }
-      .lightbox-stage-wrap .gal-arrow { display: none; }
-      .lightbox-viewport {
-        width: 100%;
-        height: auto;
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        overflow: hidden;
-        touch-action: pan-x pan-y;
-      }
-      .lightbox-canvas {
-        width: 100%;
-        height: auto;
-        transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1);
-        transform-origin: center center;
-      }
-      .lightbox-canvas svg { width: 100%; height: auto; aspect-ratio: 16 / 9; display: block; }
-      .lightbox-stage-wrap.zoomed .lightbox-viewport {
-        flex: 1 1 auto;
-        overflow: auto;
-        -webkit-overflow-scrolling: touch;
-        display: block;
-      }
-      .lightbox-stage-wrap.zoomed .lightbox-canvas {
-        width: 175vw;
-        min-width: 640px;
-        transform: none;
-        transition: none;
-      }
-      .lightbox-caption-mobile {
-        display: block;
-        width: 100%;
-        padding: 12px 16px 4px;
-        font-size: 13px;
-        line-height: 1.45;
-        color: #e2e8f0;
-        text-align: center;
-      }
-      .lightbox-bottom-bar { width: 100%; padding: 10px 14px max(12px, env(safe-area-inset-bottom)); border-top: 1px solid rgba(255, 255, 255, 0.12); background: #0b0e14; gap: 0; flex-shrink: 0; }
-      .lightbox-bottom { display: none; }
-      .lightbox-mobile-controls { display: flex; align-items: center; justify-content: space-between; width: 100%; gap: 10px; }
-    }
-
-    /* Landscape phones: maximize the lightbox image */
-    @media (max-height: 520px) and (orientation: landscape) {
-      .lightbox { grid-template-rows: 42px 1fr auto; }
-      .lightbox-top { height: 42px; padding: 0 14px; }
-      .lightbox-bottom-bar { padding: 6px 14px; flex-direction: row; justify-content: space-between; }
-      .lightbox-bottom { text-align: left; font-size: 12px; }
-      .lightbox-mobile-controls { width: auto; }
-      .lightbox-stage-wrap .gal-arrow { display: none; }
-      .lightbox-canvas svg { max-height: calc(100dvh - 96px); width: auto; max-width: 100vw; }
-    }
-
-    .private-badge {
-      display: inline-flex;
-      align-items: center;
-      gap: 5px;
-      font-size: 11.5px;
-      font-weight: 600;
-      line-height: 1;
-      color: var(--text-muted);
-      white-space: nowrap;
-    }
-    .ico-lock { width: 13px; height: 13px; flex-shrink: 0; }
-    .info-tags { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
-    .mobile-bottom-bar:empty, .modal-top-actions:empty { display: none !important; }
-    a.btn { text-decoration: none; }
-
-    .modal-visual-pane.is-single .gal-arrow,
-    .modal-visual-pane.is-single .stage-badge-count,
-    .modal-visual-pane.is-single .stage-mobile-bar,
-    .modal-visual-pane.is-single .thumb-strip-wrap,
-    .lightbox.is-single .gal-arrow,
-    .lightbox.is-single .lightbox-mobile-controls { display: none !important; }
-
-    /* Grade com destaques (?grade=destaques): três projetos grandes, três compactos. */
-    .grid--destaques .card--sm .card-open-btn { flex-direction: row; }
-    .grid--destaques .card--sm .card-cover {
-      width: 40%;
-      aspect-ratio: auto;
-      align-self: stretch;
-      border-bottom: none;
-      border-right: 1px solid var(--border);
-      background: #0b1220;
-    }
-    .grid--destaques .card--sm .card-cover img { position: absolute; inset: 0; object-fit: contain; }
-    .grid--destaques .card--sm .card-body { min-width: 0; justify-content: center; }
-    .grid--destaques .card--sm .card-top-row { flex-wrap: wrap; justify-content: flex-start; }
-    .grid--destaques .card--sm .metric-chip { display: none; }
-    .grid--destaques .card--lg .card-desc { display: -webkit-box !important; -webkit-line-clamp: 3; font-size: 13.5px; line-height: 1.45; }
-    .grid--destaques .card--lg h2 { font-size: 18px; }
-    .grid--destaques .card--lg .metrics-strip { margin-top: auto; padding-top: 6px; }
-    .grid--destaques .card--sm .card-cover { min-height: 128px; }
-    /* Com destaques a altura é natural: a página rola se precisar, em vez de esmagar os cards. */
-    @media (min-width: 1120px) and (min-height: 680px) {
-      html.destaques, html.destaques body { height: auto; overflow: auto; }
-      html.destaques .page { height: auto; min-height: 100vh; }
-      .grid.grid--destaques { flex: none; grid-template-rows: auto auto; }
-    }
-    @media (max-width: 1119px) {
-      .grid--destaques .card--lg:first-child,
-      .grid--destaques .card--sm { grid-column: 1 / -1; }
-    }
-    @media (max-width: 680px) {
-      .grid--destaques .card--sm .card-cover { width: 34%; }
-      .grid--destaques .card--sm .card-desc { display: none !important; }
-    }
-
-    /* Compact phones (<= 480px): clean card footers without stack truncation */
-    @media (max-width: 480px) {
-      .card-footer {
-        flex-direction: column;
-        align-items: stretch;
-        gap: 8px;
-      }
-      .card-stack {
-        white-space: normal;
-        font-size: 12.5px;
-      }
-      .card-footer-actions {
-        width: 100%;
-        display: flex;
-        align-items: center;
-        gap: 8px;
-      }
-      .card-footer .private-badge { flex: none; }
-      .card-cta { flex: 1 1 auto; height: 40px; justify-content: center; font-size: 13px; }
-    }
-
-    /* === Embed Real (Looker Studio / Data Studio) === */
-    .stage-wrap.is-embed {
-      aspect-ratio: 16 / 10;
-      min-height: 420px;
-      background: #fff;
-      padding: 0;
-      overflow: hidden;
-    }
-    .stage-wrap.is-embed .stage-zoom-btn,
-    .stage-wrap.is-embed .gal-arrow,
-    .stage-wrap.is-embed .stage-badge-count {
-      display: none;
-    }
-    .stage-wrap.is-embed .stage-media {
-      cursor: default;
-      width: 100%;
-      height: 100%;
-      display: block;
-    }
-    .bi-embed-frame {
-      width: 100%;
-      height: 100%;
-      min-height: 420px;
-      border: 0;
-      display: block;
-      background: #fff;
-    }
-
-    /* === Painel Interativo de Indicadores (Modo Operate) === */
-    .stage-wrap.is-interactive {
-      aspect-ratio: auto;
-      min-height: 0;
-      max-height: min(62vh, 560px);
-      background: var(--surface);
-      padding: 0;
-      overflow-y: auto;
-      overflow-x: hidden;
-      display: block;
-      align-items: stretch;
-      justify-content: flex-start;
-    }
-    .stage-wrap.is-interactive .stage-badge-count {
-      display: none;
-    }
-    .stage-wrap.is-interactive .stage-media {
-      cursor: default;
-      width: 100%;
-      height: auto;
-      display: block;
-    }
-    .stage-wrap.is-interactive .stage-zoom-btn,
-    .stage-wrap.is-interactive .gal-arrow {
-      display: none;
-    }
-    .kpi-app {
-      width: 100%;
-      padding: 14px 16px 16px;
-      display: flex;
-      flex-direction: column;
-      gap: 12px;
-      color: var(--text);
-      font-variant-numeric: tabular-nums;
-      text-align: left;
-    }
-    .kpi-head {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-      padding-bottom: 10px;
-      border-bottom: 1px solid var(--border);
-    }
-    .kpi-head-title {
-      font-size: 14px;
-      font-weight: 700;
-      color: var(--text);
-      line-height: 1.25;
-    }
-    .kpi-head-note {
-      font-size: 11.5px;
-      color: var(--text-muted);
-      margin-top: 2px;
-    }
-    .kpi-head-actions {
-      display: flex;
-      align-items: center;
-      gap: 6px;
-      flex-wrap: wrap;
-    }
-    .kpi-btn {
-      display: inline-flex;
-      align-items: center;
-      gap: 5px;
-      padding: 6px 10px;
-      border-radius: 7px;
-      border: 1px solid var(--border);
-      background: var(--surface-subtle);
-      color: var(--text);
-      font-size: 12px;
-      font-weight: 600;
-      transition: background 160ms ease, border-color 160ms ease;
-    }
-    .kpi-btn:hover {
-      background: var(--surface-hover);
-      border-color: var(--border-strong);
-    }
-    .kpi-btn.primary {
-      background: var(--accent);
-      border-color: var(--accent);
-      color: var(--on-accent);
-    }
-    .kpi-btn.primary:hover {
-      background: var(--accent-hover);
-      border-color: var(--accent-hover);
-    }
-    .kpi-filters {
-      display: grid;
-      grid-template-columns: repeat(4, minmax(0, 1fr));
-      gap: 8px;
-    }
-    .kpi-field {
-      display: flex;
-      flex-direction: column;
-      gap: 3px;
-    }
-    .kpi-field label {
-      font-size: 11px;
-      font-weight: 600;
-      color: var(--text-muted);
-    }
-    .kpi-field select,
-    .kpi-field input {
-      width: 100%;
-      padding: 6px 8px;
-      border-radius: 7px;
-      border: 1px solid var(--border);
-      background: var(--surface-subtle);
-      color: var(--text);
-      font-family: inherit;
-      font-size: 12px;
-      min-height: 32px;
-    }
-    .kpi-field select:focus,
-    .kpi-field input:focus {
-      outline: 2px solid var(--accent);
-      outline-offset: 1px;
-    }
-    .kpi-summary {
-      display: grid;
-      grid-template-columns: repeat(4, minmax(0, 1fr));
-      gap: 8px;
-    }
-    .kpi-stat {
-      padding: 10px 11px;
-      border-radius: 9px;
-      border: 1px solid var(--border);
-      background: var(--surface-subtle);
-      display: flex;
-      flex-direction: column;
-      gap: 2px;
-    }
-    .kpi-stat-lbl {
-      font-size: 11px;
-      color: var(--text-muted);
-      font-weight: 500;
-    }
-    .kpi-stat-val {
-      font-size: 18px;
-      font-weight: 700;
-      color: var(--text);
-      line-height: 1.2;
-    }
-    .kpi-stat-sub {
-      font-size: 11px;
-      color: var(--text-secondary);
-    }
-    .kpi-stat.is-ok .kpi-stat-val { color: var(--ok); }
-    .kpi-stat.is-warn .kpi-stat-val { color: var(--warn); }
-    .kpi-stat.is-err .kpi-stat-val { color: var(--err); }
-    .kpi-bars {
-      padding: 10px 12px;
-      border-radius: 9px;
-      border: 1px solid var(--border);
-      background: var(--surface-subtle);
-      display: flex;
-      flex-direction: column;
-      gap: 7px;
-    }
-    .kpi-bars-title {
-      font-size: 11.5px;
-      font-weight: 600;
-      color: var(--text-secondary);
-      display: flex;
-      justify-content: space-between;
-      gap: 8px;
-    }
-    .kpi-bar-row {
-      display: grid;
-      grid-template-columns: 148px 1fr 112px;
-      align-items: center;
-      gap: 8px;
-      font-size: 11.5px;
-    }
-    .kpi-bar-name {
-      color: var(--text);
-      font-weight: 500;
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-    }
-    .kpi-bar-track {
-      height: 9px;
-      border-radius: 999px;
-      background: var(--border);
-      overflow: hidden;
-    }
-    .kpi-bar-fill {
-      height: 100%;
-      border-radius: 999px;
-      background: var(--accent);
-      transition: width 200ms ease;
-    }
-    .kpi-bar-fill.is-ok { background: var(--ok); }
-    .kpi-bar-fill.is-warn { background: var(--warn); }
-    .kpi-bar-fill.is-err { background: var(--err); }
-    .kpi-bar-meta {
-      text-align: right;
-      color: var(--text-secondary);
-      font-size: 11px;
-      white-space: nowrap;
-    }
-    .kpi-table-wrap {
-      border: 1px solid var(--border);
-      border-radius: 9px;
-      overflow: auto;
-      max-height: 215px;
-      background: var(--surface);
-    }
-    .kpi-table {
-      width: 100%;
-      border-collapse: collapse;
-      font-size: 11.5px;
-    }
-    .kpi-table thead th {
-      position: sticky;
-      top: 0;
-      background: var(--surface-subtle);
-      color: var(--text-secondary);
-      font-weight: 600;
-      text-align: left;
-      padding: 7px 8px;
-      border-bottom: 1px solid var(--border);
-      white-space: nowrap;
-      user-select: none;
-    }
-    .kpi-table thead th button {
-      background: none;
-      border: 0;
-      padding: 0;
-      font: inherit;
-      color: inherit;
-      font-weight: 600;
-      display: inline-flex;
-      align-items: center;
-      gap: 4px;
-    }
-    .kpi-table thead th.num,
-    .kpi-table tbody td.num {
-      text-align: right;
-    }
-    .kpi-table tbody td {
-      padding: 6px 8px;
-      border-bottom: 1px solid var(--border);
-      color: var(--text);
-      white-space: nowrap;
-    }
-    .kpi-table tbody tr:last-child td { border-bottom: 0; }
-    .kpi-table tbody tr:hover td { background: var(--surface-hover); }
-    .kpi-badge {
-      display: inline-flex;
-      align-items: center;
-      padding: 2px 7px;
-      border-radius: 999px;
-      font-size: 10.5px;
-      font-weight: 600;
-      border: 1px solid transparent;
-    }
-    .kpi-badge.ok { color: var(--ok); background: var(--ok-soft); border-color: var(--ok-border); }
-    .kpi-badge.warn { color: var(--warn); background: var(--warn-soft); border-color: var(--warn-border); }
-    .kpi-badge.err { color: var(--err); background: var(--err-soft); border-color: var(--err-border); }
-    .kpi-empty {
-      padding: 20px 12px;
-      text-align: center;
-      color: var(--text-muted);
-      font-size: 12.5px;
-    }
-    @media (max-width: 720px) {
-      .stage-wrap.is-interactive { max-height: none; overflow-y: visible; }
-      .kpi-filters { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-      .kpi-summary { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-      .kpi-bar-row { grid-template-columns: 112px 1fr 86px; }
-    }
+:root {
+  color-scheme: light;
+  --bg: #f6f6f3; --surface: #ffffff; --surface-2: #eeefeb;
+  --line: #dcddd8; --control: #848a86;
+  --text: #1b1e20; --text-2: #43494d; --muted: #5d656a;
+  --accent: #0e7c7b; --accent-hover: #0a6362; --on-accent: #ffffff; --accent-soft: #e2f1f0;
+  --data-1: #009688; --data-2: #b7791f; --alert: #b42318; --alert-soft: #fcebe9;
+  --shadow: 0 8px 24px rgba(27, 30, 32, .10);
+  --s1: 4px; --s2: 8px; --s3: 16px; --s4: 24px; --s5: 32px; --s6: 48px;
+  --r1: 8px; --r2: 14px;
+}
+[data-theme="dark"] {
+  color-scheme: dark;
+  --bg: #15171a; --surface: #1d2024; --surface-2: #262a2f;
+  --line: #32373d; --control: #727a83;
+  --text: #f0f1f2; --text-2: #cbcfd4; --muted: #a0a7ae;
+  --accent: #3bc4bc; --accent-hover: #62d6cf; --on-accent: #0b1f1e; --accent-soft: #163434;
+  --data-1: #1fa8a2; --data-2: #c98a2b; --alert: #ff8a7a; --alert-soft: #3a211f;
+  --shadow: 0 10px 28px rgba(0, 0, 0, .45);
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { -webkit-text-size-adjust: 100%; }
+body { background: var(--bg); color: var(--text); font: 15px/1.55 "Inter", "Segoe UI Variable Text", "Segoe UI", system-ui, sans-serif; }
+[hidden] { display: none !important; }
+img { display: block; max-width: 100%; }
+a { color: var(--accent); }
+h1, h2, h3 { line-height: 1.25; text-wrap: balance; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+::selection { background: var(--accent); color: var(--on-accent); }
+.wrap { width: min(1360px, 100% - 48px); margin-inline: auto; }
+
+.ico { width: 18px; height: 18px; flex: none; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.ico.fill { fill: currentColor; stroke: none; }
+
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: var(--s2); min-height: 44px; padding: 0 var(--s3); border: 1px solid var(--line); border-radius: var(--r1); background: var(--surface); color: var(--text); font: inherit; font-weight: 600; text-decoration: none; white-space: nowrap; cursor: pointer; }
+.btn:hover { border-color: var(--control); background: var(--surface-2); }
+.btn.primary { background: var(--accent); border-color: var(--accent); color: var(--on-accent); }
+.btn.primary:hover { background: var(--accent-hover); border-color: var(--accent-hover); }
+.btn.square { width: 44px; padding: 0; }
+
+.topbar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--s3); padding-block: var(--s4) var(--s3); border-bottom: 1px solid var(--line); }
+.identity h1 { font-size: 26px; letter-spacing: -.01em; }
+.identity p { color: var(--muted); }
+.toolbar { display: flex; flex-wrap: wrap; gap: var(--s2); }
+.pair { display: inline-flex; }
+.pair .btn:first-child { border-radius: var(--r1) 0 0 var(--r1); }
+.pair .btn:last-child { border-radius: 0 var(--r1) var(--r1) 0; margin-left: -1px; }
+.intro { max-width: 75ch; color: var(--text-2); padding-block: var(--s3) var(--s4); }
+
+.grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--s4); padding-bottom: var(--s6); list-style: none; }
+.card { position: relative; display: flex; flex-direction: column; background: var(--surface); border: 1px solid var(--line); border-radius: var(--r2); overflow: hidden; transition: border-color .18s, box-shadow .18s; }
+.card:hover, .card:focus-within { border-color: var(--control); box-shadow: var(--shadow); }
+.card-cover { aspect-ratio: 2 / 1; width: 100%; height: auto; object-fit: cover; object-position: center top; background: var(--surface-2); border-bottom: 1px solid var(--line); }
+.card-body { display: flex; flex-direction: column; gap: var(--s2); flex: 1; padding: var(--s3) var(--s3) 0; }
+.card h2 { font-size: 19px; }
+.card h2 a { color: inherit; text-decoration: none; }
+.card h2 a::after { content: ""; position: absolute; inset: 0; }
+.card h2 a:focus-visible { outline: none; }
+.card:has(h2 a:focus-visible) { outline: 2px solid var(--accent); outline-offset: 2px; }
+.card-desc { color: var(--text-2); }
+.chips { display: flex; flex-wrap: wrap; gap: var(--s1) var(--s2); list-style: none; }
+.chips li { font-size: 12.5px; line-height: 1.4; padding: 2px var(--s2); border-radius: 6px; background: var(--surface-2); color: var(--muted); }
+.chips li.area { background: var(--accent-soft); color: var(--text); font-weight: 600; }
+.card .chips { margin-top: auto; padding-top: var(--s2); }
+.card-foot { display: flex; align-items: center; justify-content: space-between; gap: var(--s2); padding: var(--s3); }
+.card-foot > * { position: relative; z-index: 1; }
+.card-open { pointer-events: none; }
+.card.minor .card-cover { aspect-ratio: 8 / 3; object-position: center; }
+.card.minor h2 { font-size: 17px; }
+
+.project { padding-bottom: var(--s6); }
+.project-bar { position: sticky; top: 0; z-index: 5; background: var(--bg); border-bottom: 1px solid var(--line); }
+.project-bar .wrap { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: var(--s2); padding-block: var(--s2); }
+.bar-group { display: flex; flex-wrap: wrap; gap: var(--s2); }
+.project-head { display: flex; flex-direction: column; gap: var(--s2); padding-block: var(--s5) var(--s4); }
+.project-head h1 { font-size: 32px; letter-spacing: -.015em; }
+.project-head h1:focus { outline: none; }
+.project-head p { max-width: 75ch; font-size: 16.5px; color: var(--text-2); }
+.section { padding-block: var(--s4); }
+.section > h2 { font-size: 20px; margin-bottom: var(--s3); }
+.section > p { max-width: 75ch; color: var(--text-2); margin-bottom: var(--s3); }
+.panel { background: var(--surface); border: 1px solid var(--line); border-radius: var(--r2); padding: var(--s4); }
+.story { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--s5); border-block: 1px solid var(--line); padding-block: var(--s4); margin-block: var(--s4); }
+.story h2 { font-size: 16px; margin-bottom: var(--s2); }
+.story p, .story li { color: var(--text-2); }
+.story ul { padding-left: 18px; display: flex; flex-direction: column; gap: var(--s2); }
+.two { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--s4); align-items: start; }
+pre { font: 12.5px/1.6 ui-monospace, "Cascadia Code", Consolas, monospace; white-space: pre-wrap; overflow-wrap: anywhere; }
+.file h3 { font-size: 13px; font-weight: 600; color: var(--muted); margin-bottom: var(--s2); font-family: ui-monospace, "Cascadia Code", Consolas, monospace; }
+.note { font-size: 13px; color: var(--muted); }
+
+.flow { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--s4); list-style: none; counter-reset: step; }
+.flow li { position: relative; background: var(--surface); border: 1px solid var(--line); border-radius: var(--r2); padding: var(--s3); }
+.flow li h3 { font-size: 15px; margin-bottom: var(--s1); }
+.flow li p { color: var(--text-2); font-size: 14px; }
+.flow.steps li h3::before { counter-increment: step; content: counter(step) ". "; color: var(--accent); }
+
+.shot { display: block; width: 100%; padding: 0; border: 1px solid var(--line); border-radius: var(--r2); background: var(--surface-2); overflow: hidden; cursor: zoom-in; }
+.shot img { width: 100%; height: auto; }
+.shot-wrap { position: relative; max-width: 1040px; }
+.pin { position: absolute; width: 30px; height: 30px; display: grid; place-items: center; border-radius: 50%; background: var(--accent); color: var(--on-accent); font-weight: 700; border: 2px solid var(--surface); transform: translate(-50%, -50%); pointer-events: none; }
+.annotated { display: grid; grid-template-columns: minmax(0, 2.2fr) minmax(0, 1fr); gap: var(--s5); align-items: start; }
+.legend { padding-left: 22px; display: flex; flex-direction: column; gap: var(--s3); color: var(--text-2); }
+.legend li::marker { color: var(--accent); font-weight: 700; }
+
+.tabs { display: flex; flex-wrap: wrap; gap: var(--s2); margin-bottom: var(--s4); }
+.tabs button[aria-selected="true"] { background: var(--accent); border-color: var(--accent); color: var(--on-accent); }
+
+.filters { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)) auto; gap: var(--s3); align-items: end; }
+.field { display: flex; flex-direction: column; gap: var(--s1); font-size: 13px; font-weight: 600; color: var(--muted); }
+.field select, .field input { min-height: 44px; padding: 0 var(--s2); border: 1px solid var(--control); border-radius: var(--r1); background: var(--surface); color: var(--text); font: 15px/1.4 inherit; font-family: inherit; width: 100%; }
+.stats { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--s4); margin-block: var(--s4); border-block: 1px solid var(--line); padding-block: var(--s3); }
+.stat dt { font-size: 13px; color: var(--muted); }
+.stat dd { font-size: 30px; font-weight: 700; line-height: 1.2; }
+.stat dd small { display: block; font-size: 13px; font-weight: 400; color: var(--muted); }
+.stat.alert dd { color: var(--alert); }
+.charts { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--s5); }
+.chart h3 { font-size: 15px; margin-bottom: var(--s2); }
+.chart.wide { grid-column: 1 / -1; }
+.chart svg { display: block; width: 100%; overflow: visible; }
+.chart svg text { fill: var(--muted); font-size: 12px; font-variant-numeric: tabular-nums; }
+.chart svg .value { fill: var(--text); font-weight: 600; }
+.chart svg .grid-line { stroke: var(--line); stroke-width: 1; }
+.chart svg .target { stroke: var(--control); stroke-width: 1.5; stroke-dasharray: 5 4; }
+.chart svg .hit { fill: transparent; }
+.chart svg .hit:hover, .chart svg .hit:focus { fill: var(--text); fill-opacity: .06; outline: none; }
+.tip { position: fixed; z-index: 30; pointer-events: none; background: var(--text); color: var(--bg); font-size: 12.5px; padding: var(--s1) var(--s2); border-radius: 6px; white-space: pre; }
+.table-wrap { overflow-x: auto; margin-top: var(--s4); }
+table { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; font-size: 14px; }
+th, td { text-align: left; padding: 10px var(--s2); border-bottom: 1px solid var(--line); }
+th { color: var(--muted); font-size: 13px; }
+th button { background: none; border: 0; color: inherit; font: inherit; font-weight: 600; cursor: pointer; min-height: 32px; min-width: 32px; display: inline-flex; align-items: center; gap: var(--s1); }
+.num { text-align: right; }
+.status { display: inline-flex; align-items: center; gap: var(--s1); white-space: nowrap; }
+.status.bad { color: var(--alert); font-weight: 600; }
+.pager { display: flex; align-items: center; justify-content: flex-end; gap: var(--s2); margin-top: var(--s3); }
+.empty { padding: var(--s5); text-align: center; color: var(--muted); }
+.defs { display: grid; grid-template-columns: max-content 1fr; gap: var(--s2) var(--s4); }
+.defs dt { font-weight: 600; }
+.defs dd { color: var(--text-2); }
+
+dialog { margin: auto; border: 1px solid var(--line); border-radius: var(--r2); background: var(--surface); color: var(--text); padding: 0; max-height: 94vh; }
+dialog::backdrop { background: rgba(8, 10, 12, .8); }
+.dlg-bar { position: sticky; top: 0; display: flex; align-items: center; justify-content: space-between; gap: var(--s3); padding: var(--s2) var(--s3); background: var(--surface); border-bottom: 1px solid var(--line); }
+#zoomDlg { width: min(1500px, 96vw); }
+#zoomDlg img { width: 100%; height: auto; max-height: calc(94vh - 62px); object-fit: contain; }
+#cvModal { width: min(900px, 96vw); }
+.cv-sheet { background: #ffffff; color: #1f2937; padding: 40px 44px; font-size: 13.5px; }
+.cv-name { font-size: 24px; font-weight: 700; color: #1e3a5f; }
+.cv-sub { font-weight: 700; margin-top: 2px; }
+.cv-contact { color: #4b5563; margin-top: 4px; padding-bottom: 10px; border-bottom: 1.5px solid #1e3a5f; }
+.cv-contact a { color: #1e3a5f; }
+.cv-sec { display: flex; justify-content: space-between; align-items: baseline; margin: 16px 0 6px; }
+.cv-sec h3 { font-size: 15.5px; color: #1e3a5f; }
+.cv-row { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; margin: 4px 0; flex-wrap: wrap; }
+.cv-meta, .cv-date { color: #4b5563; }
+.cv-ul { padding-left: 18px; display: flex; flex-direction: column; gap: 5px; }
+
+.toast { position: fixed; left: 50%; bottom: var(--s4); translate: -50% 12px; opacity: 0; pointer-events: none; background: var(--text); color: var(--bg); padding: var(--s2) var(--s3); border-radius: var(--r1); transition: opacity .2s, translate .2s; z-index: 40; max-width: calc(100vw - 32px); }
+.toast.show { opacity: 1; translate: -50% 0; }
+
+@media (max-width: 1020px) {
+  .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .story { grid-template-columns: 1fr; gap: var(--s4); }
+  .two, .annotated, .charts { grid-template-columns: minmax(0, 1fr); }
+  .flow { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .filters { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 640px) {
+  .wrap { width: calc(100% - 32px); }
+  .grid, .flow { grid-template-columns: minmax(0, 1fr); }
+  .toolbar { width: 100%; }
+  .toolbar .pair { width: 100%; }
+  .toolbar .pair .btn:first-child { flex: 1; min-width: 0; }
+  .toolbar > .btn { flex: 1; padding: 0 var(--s2); }
+  .project-head h1 { font-size: 25px; }
+  .btn .wide-only { display: none; }
+  .stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .filters { grid-template-columns: minmax(0, 1fr); }
+  .defs { grid-template-columns: 1fr; gap: var(--s1); }
+  .panel { padding: var(--s3); }
+  .cv-sheet { padding: 20px 16px; }
+}
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; scroll-behavior: auto !important; } }
+@media print {
+  body > :not(#cvModal) { display: none !important; }
+  html, body { background: #fff !important; color-scheme: light !important; }
+  #cvModal::backdrop { background: #fff; }
+  #cvModal { background: #fff !important; }
+  #cvModal { position: static; margin: 0; width: 100%; max-width: none; max-height: none; border: 0; overflow: visible; }
+  #cvModal .dlg-bar { display: none; }
+  .cv-sheet { padding: 0; font-size: 12.4px; }
+  @page { size: A4; margin: 14mm; }
+}
   </style>
 </head>
 <body>
-  <div class="page">
-    <header class="topbar">
+  <div id="homeView">
+    <header class="wrap topbar">
       <div class="identity">
         <h1>Caio Correia</h1>
-        <p>Administração, Operações e Dados com IA &nbsp;·&nbsp; Portfólio de Projetos</p>
+        <p>Administração, Operações e Dados com IA</p>
       </div>
-
       <div class="toolbar">
-        <div class="split-pill">
-          <button type="button" class="split-main" id="copyEmailBtn" title="Clique para copiar o e-mail">
-            <svg class="ico" viewBox="0 0 24 24" aria-hidden="true" style="stroke-width:2.1;"><rect x="2.5" y="4.5" width="19" height="15" rx="2.5"/><path d="m3 7 8.4 5.5a1.1 1.1 0 0 0 1.2 0L21 7"/></svg>
-            <span>caionunes678@gmail.com</span>
-          </button>
-          <a class="split-side" href="mailto:caionunes678@gmail.com" title="Abrir no aplicativo de e-mail" aria-label="Abrir aplicativo de e-mail">
-            <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7"/><path d="M7 7h10v10"/></svg>
-          </a>
+        <div class="pair">
+          <button type="button" class="btn" id="copyEmailBtn" title="Copiar o e-mail" data-icon="mail"><span>caionunes678@gmail.com</span></button>
+          <a class="btn square" href="mailto:caionunes678@gmail.com" aria-label="Abrir no aplicativo de e-mail" data-icon="open"></a>
         </div>
-
-        <div class="split-pill">
-          <button type="button" class="split-main" id="copyPhoneBtn" title="Clique para copiar o WhatsApp">
-            <svg class="ico-fill" viewBox="0 0 24 24" aria-hidden="true"><path d="M17.47 14.38c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.16-.17.2-.35.22-.64.07-.3-.15-1.26-.46-2.39-1.47-.88-.79-1.48-1.76-1.65-2.06-.17-.3-.02-.46.13-.6.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.07-.15-.67-1.61-.92-2.21-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48 0 1.46 1.07 2.88 1.21 3.07.15.2 2.1 3.2 5.08 4.49.71.3 1.26.49 1.69.62.71.23 1.36.2 1.87.12.57-.09 1.76-.72 2.01-1.41.25-.7.25-1.29.17-1.41-.07-.13-.27-.2-.57-.35m-5.42 7.4h-.01a9.87 9.87 0 0 1-5.03-1.38l-.36-.21-3.74.98 1-3.65-.24-.37A9.86 9.86 0 0 1 2.19 11.9c0-5.45 4.44-9.88 9.89-9.88 2.64 0 5.12 1.03 6.99 2.9a9.82 9.82 0 0 1 2.89 6.99c0 5.45-4.44 9.87-9.91 9.87m8.41-18.3A11.81 11.81 0 0 0 12.05 0C5.49 0 .16 5.34.16 11.89c0 2.1.55 4.14 1.59 5.95L.06 24l6.3-1.65a11.88 11.88 0 0 0 5.68 1.45h.01c6.55 0 11.89-5.34 11.89-11.9 0-3.18-1.24-6.16-3.48-8.41"/></svg>
-            <span>(21) 98662-0788</span>
-          </button>
-          <a class="split-side" href="https://wa.me/5521986620788" target="_blank" rel="noopener" title="Abrir conversa no WhatsApp" aria-label="Abrir conversa no WhatsApp">
-            <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7"/><path d="M7 7h10v10"/></svg>
-          </a>
+        <div class="pair">
+          <button type="button" class="btn" id="copyPhoneBtn" title="Copiar o número" data-icon="phone"><span>(21) 98662-0788</span></button>
+          <a class="btn square" href="https://wa.me/5521986620788" target="_blank" rel="noopener" aria-label="Abrir conversa no WhatsApp" data-icon="open"></a>
         </div>
-
-        <div class="toolbar-actions-row">
-          <a class="btn" href="https://github.com/GeoForceMax" target="_blank" rel="noopener">
-            <svg class="ico-fill" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.57.11.78-.25.78-.55v-1.96c-3.2.7-3.88-1.54-3.88-1.54-.52-1.33-1.28-1.69-1.28-1.69-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.68 0-1.26.45-2.28 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.18 1.18a11.1 11.1 0 0 1 5.8 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.83 1.19 3.09 0 4.41-2.69 5.39-5.25 5.67.41.36.78 1.06.78 2.13v3.16c0 .3.2.67.79.55A11.51 11.51 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5Z"/></svg>
-            <span>GitHub</span>
-          </a>
-
-          <button type="button" class="btn btn-primary" id="openCvBtn" title="Visualizar currículo na tela ou salvar em PDF">
-            <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/><path d="M16 13H8"/><path d="M16 17H8"/><path d="M10 9H8"/></svg>
-            <span>Currículo</span>
-          </button>
-
-          <button type="button" class="btn" id="themeToggle" aria-label="Alternar tema visual"></button>
-        </div>
+        <a class="btn" href="https://github.com/GeoForceMax" target="_blank" rel="noopener" data-icon="github"><span>GitHub</span></a>
+        <button type="button" class="btn primary" id="openCvBtn" data-icon="file"><span>Currículo</span></button>
+        <button type="button" class="btn" id="themeToggle" aria-label="Alternar tema claro e escuro"></button>
       </div>
     </header>
-
-    <div class="subbar">
-      <p>Graduado em Administração Pública, com experiência em monitoramento de operações, planilhas e indicadores. Criei estes projetos para reduzir trabalho manual; as demonstrações usam dados fictícios.</p>
-    </div>
-
-    <main class="grid" id="projectGrid" aria-label="Projetos do portfólio"></main>
+    <main class="wrap">
+      <p class="intro">Graduado em Administração Pública, com experiência em monitoramento de operações, planilhas e indicadores. Criei estes projetos para reduzir trabalho manual; as demonstrações usam dados fictícios.</p>
+      <ul class="grid" id="projectGrid" aria-label="Projetos do portfólio"></ul>
+    </main>
   </div>
+  <main class="project" id="projectView" hidden></main>
 
-  <div class="modal-backdrop" id="projectModal" role="dialog" aria-modal="true" aria-labelledby="caseTitle">
-    <div class="modal">
-      <div class="modal-topbar">
-        <button type="button" class="icon-btn mobile-back-btn" id="mobileBackProjBtn" aria-label="Voltar para projetos">
-          <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5"/><path d="m12 19-7-7 7-7"/></svg>
-        </button>
-        <div class="modal-left-controls desktop-nav-cluster">
-          <button type="button" class="btn btn-sm" id="prevProjBtn" aria-label="Projeto anterior">‹</button>
-          <span class="desktop-topbar-title" id="desktopModalTitle">Projeto</span>
-          <span class="modal-counter" id="modalCounter" hidden>1 / 6</span>
-          <button type="button" class="btn btn-sm" id="nextProjBtn" aria-label="Próximo projeto">›</button>
-        </div>
-        <div class="mobile-nav-cluster">
-          <button type="button" class="mobile-chevron-btn" id="mobTopPrevProj" aria-label="Projeto anterior">‹</button>
-          <div class="mobile-topbar-title" id="mobileModalTitle">Projeto</div>
-          <button type="button" class="mobile-chevron-btn" id="mobTopNextProj" aria-label="Próximo projeto">›</button>
-        </div>
-        <div class="modal-right-controls">
-          <div class="modal-actions-group">
-            <div id="modalTopActions" class="modal-top-actions"></div>
-            <button type="button" class="btn btn-sm" id="copyProjLinkBtn" title="Copiar link direto deste projeto" aria-label="Copiar link direto deste projeto">
-              <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>
-              <span>Copiar link</span>
-            </button>
-          </div>
-          <button type="button" class="icon-btn" id="closeProjBtn" aria-label="Fechar janela">×</button>
-        </div>
-      </div>
-
-      <div class="modal-split" id="modalSplit"></div>
-      <div class="mobile-bottom-bar" id="mobileProjActions"></div>
+  <dialog id="cvModal" aria-labelledby="cvModalTitle">
+    <div class="dlg-bar">
+      <strong id="cvModalTitle">Currículo</strong>
+      <span style="display:flex;gap:8px">
+        <button type="button" class="btn primary" id="printCvBtn">Imprimir ou salvar PDF</button>
+        <button type="button" class="btn square" data-close aria-label="Fechar currículo" data-icon="close"></button>
+      </span>
     </div>
-  </div>
-
-  <div class="modal-backdrop" id="cvModal" role="dialog" aria-modal="true" aria-labelledby="cvModalTitle">
-    <div class="modal cv-modal">
-      <div class="modal-topbar cv-topbar">
-        <button type="button" class="icon-btn mobile-back-btn" id="mobileBackCvBtn" aria-label="Voltar para o portfólio">
-          <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5"/><path d="m12 19-7-7 7-7"/></svg>
-        </button>
-        <div class="modal-left-controls">
-          <strong id="cvModalTitle" style="font-size:14px;">Currículo — Caio Correia</strong>
-          <span class="modal-counter">v8 · 1 página</span>
-        </div>
-        <div class="modal-right-controls">
-          <div class="modal-actions-group cv-actions-group">
-            <button type="button" class="btn btn-sm btn-primary" id="printCvBtn">Imprimir / Salvar PDF</button>
-          </div>
-          <button type="button" class="icon-btn" id="closeCvBtn" aria-label="Fechar currículo">×</button>
-        </div>
-      </div>
-      <div class="cv-scroll">
-        <article class="cv-sheet" id="cvSheet">
+    <article class="cv-sheet" id="cvSheet">
           <div class="cv-name">Caio Correia</div>
           <div class="cv-sub">Administração, Operações e Dados com IA</div>
-          <div class="cv-contact">(21) 98662-0788 &nbsp;|&nbsp; caionunes678@gmail.com &nbsp;|&nbsp; Portfólio online</div>
+          <div class="cv-contact">(21) 98662-0788 &nbsp;|&nbsp; caionunes678@gmail.com &nbsp;|&nbsp; <a href="https://geoforcemax.github.io/portfolio-mockup/">geoforcemax.github.io/portfolio-mockup</a></div>
 
           <div class="cv-sec"><h3>Resumo profissional</h3></div>
           <p>Graduado em Administração Pública com experiência em monitoramento de operações, controle de planilhas, relatórios e indicadores. Uso Excel, Power BI e Python para otimizar rotinas e reduzir tarefas manuais. Em projetos próprios, aplico IA para padronizar processos, prototipar ferramentas e automatizar fluxos de trabalho.</p>
@@ -1984,315 +306,20 @@
             <span class="cv-date">fev/2026</span>
           </div>
         </article>
-      </div>
-    </div>
-  </div>
+  </dialog>
 
-  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Imagem ampliada">
-    <div class="lightbox-top">
-      <span id="lightboxTitle" class="lightbox-title"></span>
-      <div class="lightbox-top-actions">
-        <button type="button" class="lightbox-icon-btn" id="lbZoomToggleBtn" title="Ampliar / Ajustar" aria-label="Alternar zoom">
-          <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.35-4.35"/><path d="M11 8v6"/><path d="M8 11h6"/></svg>
-        </button>
-        <button type="button" class="lightbox-close" id="closeLightboxBtn" aria-label="Fechar">×</button>
-      </div>
+  <dialog id="zoomDlg" aria-labelledby="zoomTitle">
+    <div class="dlg-bar">
+      <strong id="zoomTitle">Imagem</strong>
+      <button type="button" class="btn square" data-close aria-label="Fechar imagem" data-icon="close"></button>
     </div>
-    <div class="lightbox-stage-wrap" id="lightboxStageWrap">
-      <button type="button" class="gal-arrow prev" id="lbPrevBtn" aria-label="Imagem anterior">‹</button>
-      <div class="lightbox-viewport" id="lightboxViewport">
-        <div class="lightbox-canvas" id="lightboxStage"></div>
-      </div>
-      <p class="lightbox-caption-mobile" id="lightboxCaptionMobile"></p>
-      <button type="button" class="gal-arrow next" id="lbNextBtn" aria-label="Próxima imagem">›</button>
-    </div>
-    <div class="lightbox-bottom-bar">
-      <div class="lightbox-bottom" id="lightboxCaption"></div>
-      <div class="lightbox-mobile-controls">
-        <button type="button" class="lightbox-nav-btn" id="lbMobPrevBtn" aria-label="Imagem anterior">‹ Anterior</button>
-        <span class="lightbox-counter" id="lbMobCounter">1 / 3</span>
-        <button type="button" class="lightbox-nav-btn" id="lbMobNextBtn" aria-label="Próxima imagem">Próxima ›</button>
-      </div>
-    </div>
-  </div>
+    <img id="zoomImg" alt="" />
+  </dialog>
 
+  <div class="tip" id="tip" role="tooltip" hidden></div>
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
   <script>
-    const PROJECTS = [
-      {
-        id: "indicadores-bi", tag: "Dados & BI", metricChip: "-3h / semana",
-        title: "Painel de Indicadores Operacionais",
-        shortDesc: "Junta horários, alterações e falhas de 4 canais em um só painel, feito com Excel e Power Query. Tem versão interativa para testar aqui.",
-        stackShort: "Excel · Power Query", cover: `<img src="assets/cover-indicadores.png" alt="Painel de indicadores operacionais com filtros, SLA médio e falhas" />`,
-        metrics: [{ val: "-3h / sem", lbl: "estimativa do estágio" }, { val: "4 canais", lbl: "8 relatórios/sem" }, { val: "48 linhas", lbl: "base fictícia" }],
-        slides: [
-          { label: "Painel Interativo", caption: "48 registros fictícios (4 canais × 12 semanas). Teste filtros, busca, ordenação e exportação em CSV.", interactive: "indicadores-bi" }
-        ],
-        problem: "Consolidar à mão horários, alterações e falhas de 4 canais públicos de TV em 8 relatórios semanais tomava horas e abria margem para erro.",
-        decisions: ["Base única com data, canal, minutos monitorados, SLA, alterações, falhas, tempo de fechamento, status e observação.", "Script de Power Query que define os tipos e calcula os minutos regulares.", "Resumo por canal em Excel, com fórmulas e gráfico."],
-        exampleTitle: "Fórmula do resumo",
-        exampleCode: "SLA médio por canal (aba Painel_Resumo):\n=MÉDIASE(Base_Monitoramento!$C$2:$C$49; A9;\n         Base_Monitoramento!$E$2:$E$49)",
-        result: "Reproduz, com dados fictícios, a integração que automatizei no estágio, com economia estimada de 3 horas por semana.",
-        tools: ["Excel", "Power Query", "Google Sheets"],
-        demoUrl: "#painel-interativo", demoLabel: "Testar painel"
-      },
-      {
-        id: "processos-ia", tag: "Processos & IA", metricChip: "Rastreável",
-        title: "Documentação de Processos e Versões",
-        shortDesc: "Decisões e pendências no Notion, versões no GitHub, cópias no Google Drive e prompts prontos para retomar o trabalho com IA.",
-        stackShort: "Notion · GitHub · Drive · IA", cover: `<img src="assets/cover-processos.png" alt="Quadro com o papel de Notion, GitHub, Google Drive e IA" />`,
-        metrics: [{ val: "3 fontes", lbl: "um papel cada" }, { val: "4 passos", lbl: "para retomar" }, { val: "Prompts", lbl: "reutilizáveis" }],
-        slides: [
-          { label: "Visão geral", caption: "Exemplo com dados fictícios: o papel de cada ferramenta e a retomada em 4 passos.", img: "assets/cover-processos.png" }
-        ],
-        problem: "Arquivos locais, versões soltas e conversas isoladas com IA perdem o histórico, e cada retomada vira retrabalho.",
-        decisions: ["Um papel para cada ferramenta: Notion para decisões e andamento, GitHub para versões, Drive para cópias e evidências.", "Nada é sobrescrito: originais e versões anteriores ficam guardados.", "Agentes de IA consultam essas fontes por conectores, com prompts reutilizáveis, antes de executar."],
-        exampleTitle: "Ciclo de retomada",
-        exampleCode: "1. Ler o checkpoint (Notion): estado e pendências\n2. Conferir a versão vigente (GitHub)\n3. Conferir as evidências (Drive)\n4. Executar e registrar só o que mudou",
-        result: "Cada retomada parte do mesmo ponto: o que foi decidido, qual versão vale e onde está a evidência.",
-        tools: ["Notion", "GitHub", "Google Drive", "ChatGPT", "Gemini", "Claude"]
-      },
-      {
-        id: "estudio-1-clique", tag: "Automação Python", metricChip: "Fluxo em 1 clique",
-        title: "Estúdio 1-Clique",
-        shortDesc: "Programa de Windows em Python: recebe um vídeo, separa o áudio e a voz, transcreve com Whisper e salva tudo com nomes padronizados.",
-        stackShort: "Python · Whisper · Desktop", cover: `<img src="assets/cover-estudio-1-clique.png" alt="Janela do Estúdio 1-Clique no Windows" />`,
-        metrics: [{ val: "4 → 1", lbl: "etapas em uma ação" }, { val: "Local", lbl: "sem custo por uso" }, { val: "SRT + TXT", lbl: "legenda e transcrição" }],
-        slides: [
-          { label: "Tela principal", caption: "Quatro ações com atalho de teclado e um combo para rodar várias de uma vez.", img: "assets/estudio-1-clique-main.png" }
-        ],
-        problem: "Preparar um vídeo exigia quatro etapas em programas diferentes: extrair o áudio, isolar a voz, transcrever e organizar os arquivos.",
-        decisions: ["Tudo em uma tela: cada etapa tem botão e atalho, e dá para combinar várias.", "Transcrição local com Whisper e captura de quadros em PNG.", "Abre no Windows por um rodar.bat, com opção de gerar o executável."],
-        exampleTitle: "Arquivos gerados",
-        exampleCode: "Entrada: video.mp4\n↓\nvideo_audio_48k.wav\nvideo_VOZ_LIMPA.wav\nvideo_legenda_frases.srt\nvideo_transcricao.txt\nvideo_ULTIMO_FRAME.png",
-        result: "Troca uma sequência de tarefas manuais por uma ação e entrega os arquivos com nomes previsíveis.",
-        tools: ["Python", "Whisper", "Demucs", "Automação Desktop", "JSON"]
-      },
-      {
-        id: "flow-voice-lab", tag: "Extensão de Navegador", metricChip: "3 navegadores",
-        title: "Flow Voice Lab",
-        shortDesc: "Extensão de navegador que guarda as vozes do Google Flow por conta e aplica a voz certa quando você cola um comando com @atalho.",
-        stackShort: "JavaScript · HTML/CSS", cover: `<img src="assets/cover-flow-voice.png" alt="Página de documentação do Flow Voice Lab" />`,
-        metrics: [{ val: "@atalho", lbl: "aplica a voz ao colar" }, { val: "Por conta", lbl: "catálogo separado" }, { val: "Backup", lbl: "antes de alterar" }],
-        slides: [
-          { label: "Documentação", caption: "Página de documentação do projeto, com instalação e política de privacidade.", img: "assets/flow-voice-lab-site.png" }
-        ],
-        problem: "Gerenciar dezenas de vozes à mão no Google Flow e repetir configurações entre projetos e contas deixava o trabalho lento e inconsistente.",
-        decisions: ["Catálogo local separado por conta, com cópia de segurança antes de alterações.", "Atalhos como @NomeDaVoz resolvidos ao colar o comando.", "Política de privacidade e instruções de instalação mantidas junto do código."],
-        exampleTitle: "Uso com atalho",
-        exampleCode: "Antes: abrir menu → procurar a voz → repetir em cada item\n\nCom a extensão:\ncolar o comando com @NarradorPrincipal\n→ identifica a conta, busca no catálogo e vincula",
-        result: "Em uso pessoal no Edge, Firefox e Chrome.",
-        tools: ["JavaScript", "WebExtensions (MV3)", "HTML / CSS", "Git"]
-      },
-      {
-        id: "extensoes-lote", tag: "Automação em Lote", metricChip: "2 extensões",
-        title: "Flow Studio & GPT Image Studio",
-        shortDesc: "Duas extensões para enviar comandos em fila, trabalhar em várias áreas na mesma aba e salvar os arquivos direto nas pastas do projeto.",
-        stackShort: "JavaScript · Filas · Pastas", cover: `<img src="assets/cover-extensoes-lote.png" alt="Fluxo em lote: lista de comandos, fila, áreas e pasta do projeto" />`,
-        metrics: [{ val: "Até 12", lbl: "áreas na mesma aba" }, { val: "Pastas", lbl: "salvamento automático" }, { val: "Fila", lbl: "com pausa e retomada" }],
-        subtabs: [
-          {
-            label: "GPT Image Studio",
-            slides: [
-              { label: "Fluxo", caption: "Diagrama do fluxo de trabalho no GPT Image Studio.", img: "assets/fluxo-gpt-image-studio.png" }
-            ],
-            problem: "Acompanhar pedidos paralelos em várias abas e organizar os downloads à mão quebrava o ritmo de trabalho.",
-            decisions: ["Até 12 áreas independentes em uma aba, em grade, lista ou foco.", "Distribuição de lotes sem sobrescrever rascunhos existentes.", "Downloads enviados para a pasta numerada do projeto."],
-            exampleTitle: "Lote em uma aba",
-            exampleCode: "Colar lista (4 itens) → áreas 1 a 4\n→ acompanhar tudo na mesma aba\n→ baixar grava em Projetos/77/p/A.png",
-            result: "Troca a alternância entre abas por uma tela única ligada às pastas do computador."
-          },
-          {
-            label: "Flow Studio",
-            slides: [
-              { label: "Fluxo", caption: "Diagrama do fluxo em lote no Flow Studio.", img: "assets/fluxo-flow-studio.png" }
-            ],
-            problem: "Enviar comandos um a um e baixar cada resultado com nome genérico gerava filas lentas e pastas bagunçadas.",
-            decisions: ["Importação em lote com prévia antes de enviar.", "Cada arquivo vai para a subpasta do número do projeto (c/ e v/).", "Filtros por status, atalhos de teclado e backup do espaço de trabalho."],
-            exampleTitle: "Organização em disco",
-            exampleCode: "Lote: 1A, 1B, 2 → fila com confirmação\nSalva em:\nProjetos/97/c/1a.jpg\nProjetos/97/c/1b.jpg\nProjetos/97/v/2.mp4",
-            result: "Processa o lote em fila e dispensa renomear e mover arquivo por arquivo."
-          }
-        ],
-        tools: ["JavaScript", "WebExtensions", "Filas", "Downloads / Pastas"]
-      },
-      {
-        id: "estudio-local", tag: "Aplicação Local", metricChip: "SQLite local",
-        title: "Estúdio Local (Gestão de Projetos)",
-        shortDesc: "Aplicativo local com banco SQLite para reunir projetos, referências e histórico, com backup completo em ZIP.",
-        stackShort: "JavaScript · Node · SQLite", cover: `<img src="assets/cover-estudio-local.png" alt="Tela de projetos do Estúdio Local" />`,
-        metrics: [{ val: "1 lugar", lbl: "projetos e arquivos" }, { val: "SQLite", lbl: "migrações versionadas" }, { val: "ZIP", lbl: "backup portátil" }],
-        slides: [
-          { label: "Lista de projetos", caption: "Tela inicial do aplicativo, com projetos fictícios.", img: "assets/estudio-local-home.png" }
-        ],
-        problem: "Arquivos e históricos espalhados em vários serviços dificultavam reaproveitar referências, saber qual versão valia e guardar cópias.",
-        decisions: ["Organização por projeto, com biblioteca reutilizável e histórico de tarefas.", "Dados em SQLite, com migrações SQL versionadas e separados do código.", "Exportação e importação de projetos inteiros como backup."],
-        exampleTitle: "Estrutura local",
-        exampleCode: "App local (Node + interface web)\n├── projetos por última modificação\n├── SQLite com migrações SQL\n└── backup: exporta e importa ZIP",
-        result: "Reúne projetos, arquivos e histórico no próprio computador, com cópia de segurança em ZIP.",
-        tools: ["JavaScript", "Node.js", "SQLite", "HTML / CSS"]
-      }
-    ];
-
-    const grid = document.getElementById("projectGrid");
-    const projectModal = document.getElementById("projectModal");
-    const modalSplit = document.getElementById("modalSplit");
-    const modalCounter = document.getElementById("modalCounter");
-    const mobileModalTitle = document.getElementById("mobileModalTitle");
-    const prevProjBtn = document.getElementById("prevProjBtn");
-    const nextProjBtn = document.getElementById("nextProjBtn");
-    const mobTopPrevProj = document.getElementById("mobTopPrevProj");
-    const mobTopNextProj = document.getElementById("mobTopNextProj");
-    const mobileProjActions = document.getElementById("mobileProjActions");
-    const copyProjLinkBtn = document.getElementById("copyProjLinkBtn");
-    const closeProjBtn = document.getElementById("closeProjBtn");
-    const mobileBackProjBtn = document.getElementById("mobileBackProjBtn");
-
-    const cvModal = document.getElementById("cvModal");
-    const openCvBtn = document.getElementById("openCvBtn");
-    const closeCvBtn = document.getElementById("closeCvBtn");
-    const mobileBackCvBtn = document.getElementById("mobileBackCvBtn");
-    const printCvBtn = document.getElementById("printCvBtn");
-
-    const lightbox = document.getElementById("lightbox");
-    const lightboxStageWrap = document.getElementById("lightboxStageWrap");
-    const lightboxStage = document.getElementById("lightboxStage");
-    const lightboxViewport = document.getElementById("lightboxViewport");
-    const lightboxTitle = document.getElementById("lightboxTitle");
-    const lightboxCaption = document.getElementById("lightboxCaption");
-    const lightboxCaptionMobile = document.getElementById("lightboxCaptionMobile");
-    const closeLightboxBtn = document.getElementById("closeLightboxBtn");
-    const lbZoomToggleBtn = document.getElementById("lbZoomToggleBtn");
-    const lbPrevBtn = document.getElementById("lbPrevBtn");
-    const lbNextBtn = document.getElementById("lbNextBtn");
-    const lbMobPrevBtn = document.getElementById("lbMobPrevBtn");
-    const lbMobNextBtn = document.getElementById("lbMobNextBtn");
-    const lbMobCounter = document.getElementById("lbMobCounter");
-
-    const copyEmailBtn = document.getElementById("copyEmailBtn");
-    const copyPhoneBtn = document.getElementById("copyPhoneBtn");
-    const themeToggle = document.getElementById("themeToggle");
-    const toast = document.getElementById("toast");
-
-    const GH_ICON = `<svg class="ico-fill" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.57.11.78-.25.78-.55 0-.27-.01-1-.02-1.96-3.2.7-3.88-1.54-3.88-1.54-.52-1.33-1.28-1.69-1.28-1.69-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.68 0-1.26.45-2.28 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.18 1.18a11.1 11.1 0 0 1 5.8 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.83 1.19 3.09 0 4.41-2.69 5.39-5.25 5.67.41.36.78 1.06.78 2.13 0 1.54-.01 2.78-.01 3.16 0 .31.21.67.79.55A11.51 11.51 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5z"/></svg>`;
-    const LOCK_ICON = `<svg class="ico-lock" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>`;
-    const ZOOM_ICON = `<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><polyline points="15 3 21 3 21 9"/><polyline points="9 21 3 21 3 15"/><line x1="21" y1="3" x2="14" y2="10"/><line x1="3" y1="21" x2="10" y2="14"/></svg>`;
-
-    let activeProject = -1, activeSubtab = 0, activeSlide = 0, lastFocused = null, toastTimer = null;
-    let pushedProject = false, pushedCv = false, pushedLightbox = false, lbZoomed = false;
-
-    function showToast(msg) {
-      toast.textContent = msg; toast.classList.add("show");
-      clearTimeout(toastTimer); toastTimer = setTimeout(() => toast.classList.remove("show"), 2300);
-    }
-
-    function copyText(text, label) {
-      if (navigator.clipboard && navigator.clipboard.writeText) {
-        navigator.clipboard.writeText(text).then(() => showToast(label + " copiado: " + text)).catch(() => showToast(label + ": " + text));
-      } else { showToast(label + ": " + text); }
-    }
-
-    function updateThemeBtn() {
-      const dark = document.documentElement.getAttribute("data-theme") === "dark";
-      themeToggle.innerHTML = dark
-        ? `<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg><span>Claro</span>`
-        : `<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg><span>Escuro</span>`;
-    }
-
-    const EXT_ICON = `<svg class="ext-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M7 7h10v10"/></svg>`;
-
-    function buildActionLinks(p) {
-      const repo = p.repoUrl
-        ? `<a class="action-btn primary" href="${p.repoUrl}" target="_blank" rel="noopener">${GH_ICON}<span>Repositório</span>${EXT_ICON}</a>`
-        : "";
-      const demo = p.demoUrl === "#painel-interativo"
-        ? `<a class="action-btn" href="#painel-interativo" data-focus-interactive="1"><span>${p.demoLabel}</span></a>`
-        : p.demoUrl
-          ? `<a class="action-btn" href="${p.demoUrl}" target="_blank" rel="noopener"><span>${p.demoLabel}</span>${EXT_ICON}</a>`
-          : "";
-      return repo + demo;
-    }
-
-    const privateBadge = p => p.repoUrl ? "" : `<span class="private-badge">${LOCK_ICON}Código privado</span>`;
-
-    function bindActionLinks(root) {
-      if (!root) return;
-      root.querySelectorAll("a[data-focus-interactive]").forEach(a => a.addEventListener("click", e => {
-        e.preventDefault();
-        if (activeProject >= 0 && activeSlide !== 0) {
-          openProject(activeProject, activeSubtab, 0);
-        }
-        const mount = document.getElementById("kpiCanalSel");
-        if (mount) { mount.scrollIntoView({ behavior: "smooth", block: "center" }); mount.focus(); }
-      }));
-    }
-
-    function bindHorizontalSwipe(el, onLeft, onRight, shouldIgnore) {
-      let sx = 0, sy = 0, tracking = false;
-      el.addEventListener("touchstart", e => {
-        if (shouldIgnore && shouldIgnore()) { tracking = false; return; }
-        if (e.touches.length !== 1) { tracking = false; return; }
-        sx = e.touches[0].clientX;
-        sy = e.touches[0].clientY;
-        tracking = true;
-      }, { passive: true });
-      el.addEventListener("touchend", e => {
-        if (!tracking || !e.changedTouches.length) return;
-        tracking = false;
-        const dx = e.changedTouches[0].clientX - sx;
-        const dy = e.changedTouches[0].clientY - sy;
-        if (Math.abs(dx) > 48 && Math.abs(dx) > Math.abs(dy) * 1.4) {
-          if (dx < 0) onLeft(); else onRight();
-        }
-      }, { passive: true });
-    }
-
-    function renderGrid() {
-      const destaques = new URLSearchParams(window.location.search).get("grade") === "destaques";
-      grid.innerHTML = "";
-      grid.classList.toggle("grid--destaques", destaques);
-      document.documentElement.classList.toggle("destaques", destaques);
-      PROJECTS.forEach((p, idx) => {
-        const card = document.createElement("article");
-        card.className = "card" + (destaques ? (idx < 3 ? " card--lg" : " card--sm") : "");
-        card.innerHTML = `
-          <button type="button" class="card-open-btn">
-            <div class="card-cover" aria-hidden="true">${p.cover}</div>
-            <div class="card-body">
-              <div class="card-top-row">
-                <span class="tag">${p.tag}</span>
-                <span class="metric-chip">${p.metricChip}</span>
-              </div>
-              <h2>${p.title}</h2>
-              <p class="card-desc">${p.shortDesc}</p>
-              ${destaques && idx < 3 ? `<div class="metrics-strip">${p.metrics.map(m => `<div class="metric-pill"><strong>${m.val}</strong><span>${m.lbl}</span></div>`).join("")}</div>` : ""}
-            </div>
-          </button>
-          <div class="card-footer">
-            <span class="card-stack">${p.stackShort}</span>
-            <div class="card-footer-actions">
-              ${privateBadge(p)}
-              <button type="button" class="card-cta">Ver projeto →</button>
-            </div>
-          </div>
-        `;
-        card.querySelectorAll(".card-open-btn, .card-cta").forEach(btn => btn.addEventListener("click", () => {
-          lastFocused = card.querySelector(".card-open-btn");
-          openProject(idx, 0, 0, { fromUser: true });
-        }));
-        grid.appendChild(card);
-      });
-    }
-
-
-    // === Base demonstrativa inspirada em rotina real de monitoramento de 4 canais (12 semanas) ===
-    const KPI_CHANNELS = [
-      "Canal 01 · Sinal Nacional",
-      "Canal 02 · Regional RJ",
-      "Canal 03 · Educativo",
-      "Canal 04 · Legislativo"
-    ];
     const KPI_RECORDS = [
       { sem: "S01", data: "2026-07-06", canal: "Canal 01 · Sinal Nacional", minMon: 480, sla: 99.2, alt: 1, falhas: 0, consMin: 38, status: "No prazo", obs: "Ajuste pontual de boletim ao vivo" },
       { sem: "S01", data: "2026-07-06", canal: "Canal 02 · Regional RJ",    minMon: 450, sla: 96.8, alt: 3, falhas: 1, consMin: 44, status: "Revisão",  obs: "Corte breve de áudio no bloco local" },
@@ -2344,649 +371,496 @@
       { sem: "S12", data: "2026-09-21", canal: "Canal 04 · Legislativo",    minMon: 460, sla: 98.3, alt: 1, falhas: 0, consMin: 22, status: "No prazo", obs: "Fechamento trimestral completo" }
     ];
 
-    const kpiState = {
-      canal: "all",
-      periodo: "all",
-      status: "all",
-      query: "",
-      sortKey: "sem",
-      sortDir: "desc"
-    };
+const svg = (paths, fill) => `<svg class="ico${fill ? " fill" : ""}" viewBox="0 0 24 24" aria-hidden="true">${paths}</svg>`;
+const ICON = {
+  github: svg('<path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.57.11.78-.25.78-.55v-1.96c-3.2.7-3.88-1.54-3.88-1.54-.52-1.33-1.28-1.69-1.28-1.69-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.68 0-1.26.45-2.28 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.18 1.18a11.1 11.1 0 0 1 5.8 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.83 1.19 3.09 0 4.41-2.69 5.39-5.25 5.67.41.36.78 1.06.78 2.13v3.16c0 .3.2.67.79.55A11.51 11.51 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5Z"/>', true),
+  mail: svg('<rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/>'),
+  phone: svg('<path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/>'),
+  open: svg('<path d="M7 17 17 7"/><path d="M8 7h9v9"/>'),
+  file: svg('<path d="M14 3H6a1 1 0 0 0-1 1v16a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V8z"/><path d="M14 3v5h5"/><path d="M9 13h6M9 17h6"/>'),
+  sun: svg('<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M19.1 4.9l-1.4 1.4M6.3 17.7l-1.4 1.4"/>'),
+  moon: svg('<path d="M21 12.8A9 9 0 1 1 11.2 3 7 7 0 0 0 21 12.8z"/>'),
+  back: svg('<path d="M19 12H5"/><path d="m12 19-7-7 7-7"/>'),
+  prev: svg('<path d="m15 18-6-6 6-6"/>'),
+  next: svg('<path d="m9 18 6-6-6-6"/>'),
+  link: svg('<path d="M10 13a5 5 0 0 0 7.5.5l3-3a5 5 0 0 0-7-7l-1.7 1.7"/><path d="M14 11a5 5 0 0 0-7.5-.5l-3 3a5 5 0 0 0 7 7l1.7-1.7"/>'),
+  close: svg('<path d="M18 6 6 18M6 6l12 12"/>'),
+  alert: svg('<path d="M12 4 2 20h20z"/><path d="M12 10v4M12 17v.5"/>')
+};
 
-    function getFilteredKpiRows() {
-      const q = kpiState.query.trim().toLowerCase();
-      const rows = KPI_RECORDS.filter(r => {
-        if (kpiState.canal !== "all" && r.canal !== kpiState.canal) return false;
-        if (kpiState.status !== "all" && r.status !== kpiState.status) return false;
-        if (kpiState.periodo === "s1_4" && Number(r.sem.slice(1)) > 4) return false;
-        if (kpiState.periodo === "s5_8" && (Number(r.sem.slice(1)) < 5 || Number(r.sem.slice(1)) > 8)) return false;
-        if (kpiState.periodo === "s9_12" && Number(r.sem.slice(1)) < 9) return false;
-        if (q && !(r.sem.toLowerCase().includes(q) || r.canal.toLowerCase().includes(q) || r.obs.toLowerCase().includes(q) || r.status.toLowerCase().includes(q))) return false;
-        return true;
-      });
-      const dir = kpiState.sortDir === "asc" ? 1 : -1;
-      rows.sort((a, b) => {
-        const va = a[kpiState.sortKey], vb = b[kpiState.sortKey];
-        if (typeof va === "number" && typeof vb === "number") return (va - vb) * dir;
-        return String(va).localeCompare(String(vb), "pt-BR") * dir;
-      });
-      return rows;
-    }
+const $ = (sel, root = document) => root.querySelector(sel);
+const home = $("#homeView"), view = $("#projectView"), grid = $("#projectGrid");
+const cvModal = $("#cvModal"), zoomDlg = $("#zoomDlg"), tip = $("#tip"), toast = $("#toast");
+const REPO = name => "https://github.com/GeoForceMax/" + name;
+const list = items => `<ul>${items.map(i => `<li>${i}</li>`).join("")}</ul>`;
+const esc = s => s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
 
-    function exportKpiCsv(rows) {
-      const header = ["Semana", "Data", "Canal", "MinutosMonitorados", "SLAPct", "AlteracoesGrade", "FalhasTecnicas", "TempoConsolidacaoMin", "Status", "Observacao"];
-      const lines = [header.join(";")].concat(rows.map(r => [
-        r.sem, r.data, r.canal, r.minMon, r.sla.toFixed(1).replace(".", ","), r.alt, r.falhas, r.consMin, r.status, r.obs.replace(/;/g, ",")
-      ].join(";")));
-      const blob = new Blob(["\uFEFF" + lines.join("\r\n")], { type: "text/csv;charset=utf-8;" });
-      const url = URL.createObjectURL(blob);
-      const a = document.createElement("a");
-      a.href = url;
-      a.download = "indicadores-operacionais-filtrado.csv";
-      document.body.appendChild(a);
-      a.click();
-      a.remove();
-      setTimeout(() => URL.revokeObjectURL(url), 1000);
-      showToast(`CSV exportado (${rows.length} registros).`);
-    }
+const PROJECTS = [
+  {
+    id: "indicadores-bi", area: "Dados e BI", title: "Painel de Indicadores Operacionais",
+    desc: "Horários, alterações e falhas de 4 canais de TV num painel só. No estágio, automatizar essa consolidação tinha economia estimada de 3 horas por semana.",
+    tools: ["Excel", "Power Query", "SQL"], cover: "cover-v41-indicadores.png", alt: "SLA semanal e falhas do painel",
+    repo: REPO("indicadores-operacionais-bi"),
+    problem: "Consolidar à mão horários, alterações e falhas de 4 canais públicos de TV em 8 relatórios semanais tomava horas e abria margem para erro.",
+    done: ["Uma base única com 10 colunas, preenchida no Excel.", "Power Query para definir os tipos e calcular os minutos regulares sem redigitar.", "Consultas SQL sobre um modelo de canal, semana e monitoramento."],
+    result: "A mesma lógica da integração que automatizei no estágio, aqui com dados fictícios que você pode filtrar e exportar.",
+    render: renderDashboardPage
+  },
+  {
+    id: "processos-ia", area: "Processos e IA", title: "Documentação de Processos e Versões",
+    desc: "Decisões ficam no Notion, versões no GitHub e cópias no Drive. Ao retomar um projeto, a IA lê as três antes de agir.",
+    tools: ["Notion", "GitHub", "Google Drive", "IA"], cover: "cover-v41-processos.png", alt: "Notion, GitHub e Drive alimentando a retomada com IA",
+    repo: REPO("processos-versoes-demo"),
+    problem: "Arquivos locais, versões soltas e conversas isoladas com IA perdem o histórico, e cada retomada vira retrabalho.",
+    done: ["Um papel para cada ferramenta, para não haver duas versões da mesma informação.", "Originais nunca são editados; cada entrega vira uma versão nova.", "Um prompt pronto faz a IA ler as três fontes antes de executar."],
+    result: "Cada retomada parte do mesmo ponto: o que foi decidido, qual versão vale e onde está a evidência.",
+    render: renderProcessPage
+  },
+  {
+    id: "estudio-1-clique", area: "Automação em Python", title: "Estúdio 1-Clique",
+    desc: "Programa para Windows que recebe um vídeo e entrega áudio, voz limpa, legenda e transcrição numa tela só.",
+    tools: ["Python", "Whisper", "Demucs"], cover: "cover-v41-1-clique.png", alt: "Tela principal do Estúdio 1-Clique",
+    repo: REPO("1-clique-public"),
+    problem: "Preparar um vídeo exigia quatro etapas em programas diferentes: extrair o áudio, isolar a voz, transcrever e organizar os arquivos.",
+    done: ["Python com janela própria, porque o trabalho é local e usa arquivos grandes.", "Whisper no próprio computador, sem custo por minuto transcrito.", "Cada ação tem atalho de teclado e várias podem rodar em sequência."],
+    result: "Uma sequência de tarefas manuais vira uma ação, com arquivos de nomes previsíveis.",
+    render: renderDesktopPage
+  },
+  {
+    id: "flow-voice-lab", area: "Extensão de navegador", title: "Flow Voice Lab",
+    desc: "Extensão que guarda suas vozes do Google Flow e aplica a certa quando você escreve @nome no comando, sem procurar no menu a cada cena.",
+    tools: ["JavaScript", "WebExtensions"], cover: "cover-v41-flow-voice.png", alt: "Comando com @nome ligado à voz do catálogo",
+    repo: REPO("flow-voice-lab-public"),
+    links: [{ label: "Documentação", href: "https://geoforcemax.github.io/flow-voice-lab-public/" }],
+    problem: "Procurar a mesma voz no menu e repetir a configuração a cada cena, projeto e conta deixava o trabalho lento e inconsistente.",
+    done: ["Extensão, porque a troca precisa acontecer dentro da página do Flow.", "Catálogo local separado por conta, com cópia de segurança antes de alterar.", "O atalho é resolvido no momento em que o comando é colado."],
+    result: "Em uso pessoal no Edge, Firefox e Chrome.",
+    render: renderVoicePage
+  },
+  {
+    id: "extensoes-lote", area: "Automação em lote", title: "Flow Studio e GPT Image Studio",
+    desc: "Você cola uma lista de pedidos, acompanha tudo numa aba e recebe os arquivos já na pasta certa.",
+    tools: ["JavaScript", "WebExtensions"], cover: "cover-v41-lote.png", alt: "Lista de pedidos, fila, acompanhamento e pasta",
+    repo: REPO("extensoes-lote-public"),
+    problem: "Acompanhar pedidos em várias abas, baixar um a um e renomear os arquivos quebrava o ritmo e bagunçava as pastas.",
+    done: ["Duas extensões, uma para o GPT e outra para o Google Flow.", "Fila com prévia, pausa e retomada, sem sobrescrever rascunhos.", "Downloads gravados direto na pasta numerada do projeto."],
+    result: "A alternância entre abas vira uma tela só, ligada às pastas do computador.",
+    render: renderBatchPage
+  },
+  {
+    id: "estudio-local", area: "Aplicativo local", title: "Estúdio Local",
+    desc: "Aplicativo no próprio computador que junta, por projeto, referências, histórico e uma cópia de segurança em ZIP.",
+    tools: ["JavaScript", "Node.js", "SQLite"], cover: "cover-v41-estudio-local.png", alt: "Lista de projetos do Estúdio Local", pos: "center top",
+    repo: REPO("estudio-local-public"),
+    problem: "Arquivos e históricos espalhados em vários serviços dificultavam reaproveitar referências, saber qual versão valia e guardar cópias.",
+    done: ["SQLite, porque os dados ficam num arquivo local, sem servidor de banco.", "Migrações SQL versionadas, separadas do código da tela.", "Testes automatizados nas bibliotecas de texto da interface."],
+    result: "Projetos, arquivos e histórico no próprio computador, com exportação e importação em ZIP.",
+    render: renderLocalPage
+  }
+];
 
-    function renderKpiDashboard(container) {
-      if (!container) return;
-      const rows = getFilteredKpiRows();
-      const count = rows.length;
-      const avgSla = count ? rows.reduce((s, r) => s + r.sla, 0) / count : 0;
-      const totalAlt = rows.reduce((s, r) => s + r.alt, 0);
-      const totalFalhas = rows.reduce((s, r) => s + r.falhas, 0);
-      const avgCons = count ? Math.round(rows.reduce((s, r) => s + r.consMin, 0) / count) : 0;
-      const slaClass = count === 0 ? "" : (avgSla >= 98 ? "is-ok" : avgSla >= 96.5 ? "is-warn" : "is-err");
+const chips = p => `<ul class="chips"><li class="area">${p.area}</li>${p.tools.map(t => `<li>${t}</li>`).join("")}</ul>`;
+const repoButton = (p, label) => `<a class="btn${label ? "" : " square"}" href="${p.repo}" target="_blank" rel="noopener" aria-label="Repositório no GitHub de ${p.title}" title="Repositório no GitHub">${ICON.github}${label ? `<span class="wide-only">Repositório</span>` : ""}</a>`;
 
-      const byChannel = KPI_CHANNELS.map(ch => {
-        const subset = rows.filter(r => r.canal === ch);
-        const chSla = subset.length ? subset.reduce((s, r) => s + r.sla, 0) / subset.length : 0;
-        const chFalhas = subset.reduce((s, r) => s + r.falhas, 0);
-        return { ch, n: subset.length, sla: chSla, falhas: chFalhas };
-      });
+function renderGrid() {
+  grid.innerHTML = PROJECTS.map((p, i) => `
+    <li class="card${i > 2 ? " minor" : ""}">
+      <img class="card-cover" src="assets/${p.cover}" alt="${p.alt}" width="1280" height="640"${p.pos ? ` style="object-position:${p.pos}"` : ""} />
+      <div class="card-body">
+        <h2><a href="?projeto=${p.id}" data-project="${p.id}">${p.title}</a></h2>
+        <p class="card-desc">${p.desc}</p>
+        ${chips(p)}
+      </div>
+      <div class="card-foot">
+        ${repoButton(p)}
+        <span class="btn primary card-open" aria-hidden="true">Ver projeto</span>
+      </div>
+    </li>`).join("");
+  grid.querySelectorAll("a[data-project]").forEach(a => a.addEventListener("click", e => {
+    if (e.ctrlKey || e.metaKey || e.shiftKey || e.button) return;
+    e.preventDefault();
+    history.replaceState({ layer: "home", y: scrollY }, "");
+    history.pushState({ layer: "project", fromHome: true }, "", "?projeto=" + a.dataset.project);
+    route();
+  }));
+}
 
-      const sortArrow = (k) => kpiState.sortKey === k ? (kpiState.sortDir === "asc" ? "↑" : "↓") : "↕";
-      const badgeCls = (st) => st === "No prazo" ? "ok" : st === "Revisão" ? "warn" : "err";
+/* ---------- Página do projeto ---------- */
 
-      container.innerHTML = `
-        <div class="kpi-app" id="kpiApp">
-          <div class="kpi-head">
-            <div>
-              <div class="kpi-head-title">Monitoramento Operacional — 4 Canais (12 semanas)</div>
-              <div class="kpi-head-note">Dados fictícios, modelados sobre a rotina de acompanhar grade e ocorrências por semana.</div>
-            </div>
-            <div class="kpi-head-actions">
-              <button type="button" class="kpi-btn" id="kpiResetBtn">Limpar filtros</button>
-              <button type="button" class="kpi-btn primary" id="kpiExportBtn">Exportar CSV (${count})</button>
-            </div>
-          </div>
+function goProject(step) {
+  const i = PROJECTS.findIndex(p => p.id === currentId());
+  const next = PROJECTS[(i + step + PROJECTS.length) % PROJECTS.length];
+  history.replaceState({ layer: "project", fromHome: history.state && history.state.fromHome }, "", "?projeto=" + next.id);
+  route();
+}
+function goHome() {
+  if (history.state && history.state.fromHome) { history.back(); return; }
+  history.replaceState({ layer: "home" }, "", location.pathname);
+  route();
+}
+const currentId = () => new URLSearchParams(location.search).get("projeto");
 
-          <div class="kpi-filters">
-            <div class="kpi-field">
-              <label for="kpiCanalSel">Canal</label>
-              <select id="kpiCanalSel">
-                <option value="all">Todos os 4 canais</option>
-                ${KPI_CHANNELS.map(ch => `<option value="${ch}" ${kpiState.canal === ch ? "selected" : ""}>${ch}</option>`).join("")}
-              </select>
-            </div>
-            <div class="kpi-field">
-              <label for="kpiPerSel">Período</label>
-              <select id="kpiPerSel">
-                <option value="all" ${kpiState.periodo === "all" ? "selected" : ""}>Todas (S01–S12)</option>
-                <option value="s1_4" ${kpiState.periodo === "s1_4" ? "selected" : ""}>S01–S04 · manual (simulado)</option>
-                <option value="s5_8" ${kpiState.periodo === "s5_8" ? "selected" : ""}>S05–S08 · com ETL (simulado)</option>
-                <option value="s9_12" ${kpiState.periodo === "s9_12" ? "selected" : ""}>S09–S12 · estável (simulado)</option>
-              </select>
-            </div>
-            <div class="kpi-field">
-              <label for="kpiStatusSel">Status</label>
-              <select id="kpiStatusSel">
-                <option value="all" ${kpiState.status === "all" ? "selected" : ""}>Todos os status</option>
-                <option value="No prazo" ${kpiState.status === "No prazo" ? "selected" : ""}>No prazo</option>
-                <option value="Revisão" ${kpiState.status === "Revisão" ? "selected" : ""}>Revisão</option>
-                <option value="Alerta SLA" ${kpiState.status === "Alerta SLA" ? "selected" : ""}>Alerta SLA</option>
-              </select>
-            </div>
-            <div class="kpi-field">
-              <label for="kpiSearchInp">Buscar ocorrência</label>
-              <input id="kpiSearchInp" type="search" placeholder="Ex.: áudio, plenária, S12" value="${kpiState.query.replace(/"/g, "&quot;")}" />
-            </div>
-          </div>
+function renderProject(p) {
+  const links = (p.links || []).map(l => `<a class="btn" href="${l.href}" target="_blank" rel="noopener"><span>${l.label}</span>${ICON.open}</a>`).join("");
+  view.innerHTML = `
+    <nav class="project-bar" aria-label="Navegação do projeto"><div class="wrap">
+      <button type="button" class="btn" id="backBtn">${ICON.back}<span>Projetos</span></button>
+      <div class="bar-group">
+        ${repoButton(p, true)}${links}
+        <button type="button" class="btn" id="copyLinkBtn" aria-label="Copiar link deste projeto">${ICON.link}<span class="wide-only">Copiar link</span></button>
+        <button type="button" class="btn square" id="prevBtn" aria-label="Projeto anterior">${ICON.prev}</button>
+        <button type="button" class="btn square" id="nextBtn" aria-label="Próximo projeto">${ICON.next}</button>
+      </div>
+    </div></nav>
+    <article class="wrap">
+      <header class="project-head">
+        <h1 id="caseTitle" tabindex="-1">${p.title}</h1>
+        <p>${p.desc}</p>
+        ${chips(p)}
+      </header>
+      <div id="evidence"></div>
+      <div class="story">
+        <section><h2>Problema</h2><p>${p.problem}</p></section>
+        <section><h2>O que fiz e por quê</h2>${list(p.done)}</section>
+        <section><h2>Resultado</h2><p>${p.result}</p></section>
+      </div>
+      <div id="extra"></div>
+    </article>`;
+  $("#backBtn", view).onclick = goHome;
+  $("#prevBtn", view).onclick = () => goProject(-1);
+  $("#nextBtn", view).onclick = () => goProject(1);
+  $("#copyLinkBtn", view).onclick = () => copyText(location.origin + location.pathname + "?projeto=" + p.id, "Link do projeto");
+  p.render($("#evidence", view), $("#extra", view));
+  view.querySelectorAll(".shot").forEach(b => b.addEventListener("click", () => openZoom(b)));
+}
 
-          <div class="kpi-summary">
-            <div class="kpi-stat ${slaClass}">
-              <span class="kpi-stat-lbl">SLA médio de grade</span>
-              <span class="kpi-stat-val">${count ? avgSla.toFixed(1).replace(".", ",") + "%" : "—"}</span>
-              <span class="kpi-stat-sub">Meta operacional: 98,0%</span>
-            </div>
-            <div class="kpi-stat">
-              <span class="kpi-stat-lbl">Alterações de grade</span>
-              <span class="kpi-stat-val">${totalAlt}</span>
-              <span class="kpi-stat-sub">${count} registros filtrados</span>
-            </div>
-            <div class="kpi-stat ${totalFalhas > 3 ? "is-err" : totalFalhas > 0 ? "is-warn" : "is-ok"}">
-              <span class="kpi-stat-lbl">Falhas técnicas</span>
-              <span class="kpi-stat-val">${totalFalhas}</span>
-              <span class="kpi-stat-sub">Áudio, link ou sinal</span>
-            </div>
-            <div class="kpi-stat">
-              <span class="kpi-stat-lbl">Fechamento médio</span>
-              <span class="kpi-stat-val">${count ? avgCons + " min" : "—"}</span>
-              <span class="kpi-stat-sub">Na simulação, o ETL leva de 39 para 20 min</span>
-            </div>
-          </div>
+const shot = (file, alt) => `<button type="button" class="shot" aria-label="Ampliar imagem: ${alt}"><img src="assets/${file}" alt="${alt}" loading="lazy" /></button>`;
+const flow = (items, numbered) => `<ol class="flow${numbered ? " steps" : ""}">${items.map(([h, t]) => `<li><h3>${h}</h3><p>${t}</p></li>`).join("")}</ol>`;
+const fileBox = (name, text) => `<div class="file panel"><h3>${name}</h3><pre>${esc(text)}</pre></div>`;
+const section = (title, body, intro) => `<section class="section"><h2>${title}</h2>${intro ? `<p>${intro}</p>` : ""}${body}</section>`;
 
-          <div class="kpi-bars">
-            <div class="kpi-bars-title">
-              <span>SLA médio por canal (escala 90% a 100%)</span>
-              <span>${count} / ${KPI_RECORDS.length} registros</span>
-            </div>
-            ${byChannel.map(b => {
-              const pct = b.n ? Math.max(4, Math.min(100, ((b.sla - 90) / 10) * 100)) : 0;
-              const cls = !b.n ? "" : (b.sla >= 98 ? "is-ok" : b.sla >= 96.5 ? "is-warn" : "is-err");
-              return `
-                <div class="kpi-bar-row">
-                  <span class="kpi-bar-name" title="${b.ch}">${b.ch}</span>
-                  <div class="kpi-bar-track"><div class="kpi-bar-fill ${cls}" style="width:${pct.toFixed(1)}%"></div></div>
-                  <span class="kpi-bar-meta">${b.n ? b.sla.toFixed(1).replace(".", ",") + "% · " + b.falhas + " falha(s)" : "sem dados"}</span>
-                </div>
-              `;
-            }).join("")}
-          </div>
+function renderProcessPage(ev, extra) {
+  ev.innerHTML = section("Um papel para cada ferramenta", flow([
+    ["Notion", "Estado atual: versão que vale, decisões, pendências e próxima ação."],
+    ["GitHub", "Procedimentos, prompts e o CHANGELOG, com histórico de cada mudança."],
+    ["Google Drive", "Entradas que não se editam, versões fechadas e evidências de teste."],
+    ["Agente de IA", "Lê as três fontes por conectores, executa e registra só o que mudou."]
+  ])) + section("A retomada em 4 passos", flow([
+    ["Ler o checkpoint", "Confirmar a versão, as pendências e os links no Notion."],
+    ["Conferir a versão", "Olhar o último commit antes de propor qualquer alteração."],
+    ["Guardar evidências", "Gravar entrega nova e prova de teste, sem sobrescrever o original."],
+    ["Registrar a mudança", "Atualizar o Notion e o CHANGELOG com o que mudou de fato."]
+  ], true));
+  extra.innerHTML = section("Trechos dos arquivos do repositório", `<div class="two">
+    ${fileBox("pops/POP-01-retomada-e-versionamento.md", "Objetivo\nGarantir que qualquer retomada (humana ou assistida por IA) parta do estado real vigente, sem duplicar arquivos nem sobrescrever originais.\n\n3. Preservar evidências no Google Drive: nunca editar arquivos em 01_Entradas/; gravar entregas novas em 02_Versoes/ e provas de validação em 03_Evidencias/.")}
+    ${fileBox("prompts/prompt-retomada-conectores.md", "Antes de executar qualquer alteração nesta frente:\n1. Consulte o Checkpoint Ativo no Notion.\n2. Verifique o último commit e os arquivos vigentes no GitHub.\n3. Confira se há evidências ou bases novas no Google Drive.\n4. Execute somente a próxima ação pendente, valide o resultado e registre o delta no Notion e no CHANGELOG.md.\nRegra de segurança: nunca sobrescreva originais em 01_Entradas/ nem invente números não observados.")}
+    ${fileBox("CHANGELOG.md", "[1.2.0]\nAdicionado: prompt reutilizável de retomada conectando Notion, GitHub e Google Drive.\n\n[1.1.0]\nAlterado: separação entre 01_Entradas, 02_Versoes e 03_Evidencias; publicação do POP-01.\n\n[1.0.0]\nAdicionado: padronização das colunas do CSV e checkpoint no Notion.")}
+  </div>`, "Exemplo montado com dados fictícios.");
+}
 
-          <div class="kpi-table-wrap">
-            ${count === 0 ? `<div class="kpi-empty">Nenhum registro encontrado com os filtros atuais. Clique em "Limpar filtros" para ver as 12 semanas.</div>` : `
-              <table class="kpi-table">
-                <thead>
-                  <tr>
-                    <th><button type="button" data-sort="sem">Sem. ${sortArrow("sem")}</button></th>
-                    <th><button type="button" data-sort="canal">Canal ${sortArrow("canal")}</button></th>
-                    <th class="num"><button type="button" data-sort="sla">SLA ${sortArrow("sla")}</button></th>
-                    <th class="num"><button type="button" data-sort="alt">Alt. ${sortArrow("alt")}</button></th>
-                    <th class="num"><button type="button" data-sort="falhas">Falhas ${sortArrow("falhas")}</button></th>
-                    <th class="num"><button type="button" data-sort="consMin">Fech. ${sortArrow("consMin")}</button></th>
-                    <th><button type="button" data-sort="status">Status ${sortArrow("status")}</button></th>
-                    <th>Registro</th>
-                  </tr>
-                </thead>
-                <tbody>
-                  ${rows.map(r => `
-                    <tr>
-                      <td>${r.sem}</td>
-                      <td>${r.canal}</td>
-                      <td class="num">${r.sla.toFixed(1).replace(".", ",")}%</td>
-                      <td class="num">${r.alt}</td>
-                      <td class="num">${r.falhas}</td>
-                      <td class="num">${r.consMin}m</td>
-                      <td><span class="kpi-badge ${badgeCls(r.status)}">${r.status}</span></td>
-                      <td>${r.obs}</td>
-                    </tr>
-                  `).join("")}
-                </tbody>
-              </table>
-            `}
-          </div>
-        </div>
-      `;
+function renderDesktopPage(ev, extra) {
+  const pins = [[13, 25.5], [61, 25.5], [13, 55.5], [61, 55.5]];
+  ev.innerHTML = section("A tela principal", `<div class="annotated">
+    <div class="shot-wrap">${shot("estudio-1-clique-tela.png", "Janela do Estúdio 1-Clique")}${pins.map(([x, y], i) => `<span class="pin" style="left:${x}%;top:${y}%" aria-hidden="true">${i + 1}</span>`).join("")}</div>
+    <ol class="legend">
+      <li><strong>Extrair o áudio</strong> do vídeo, sem perda, em WAV, MP3 ou M4A.</li>
+      <li><strong>Deixar somente a voz</strong>, separada da música e do ruído.</li>
+      <li><strong>Transcrever as falas</strong> sem internet, em texto e legenda.</li>
+      <li><strong>Capturar um quadro</strong> em PNG e copiar para colar.</li>
+    </ol>
+  </div>`);
+  extra.innerHTML = section("O que entra e o que sai", `<div class="two">
+    ${fileBox("Entrada", "video.mp4")}
+    ${fileBox("Saída", "video_audio_48k.wav\nvideo_VOZ_LIMPA.wav\nvideo_legenda_frases.srt\nvideo_transcricao.txt\nvideo_ULTIMO_FRAME.png")}
+  </div>`);
+}
 
-      const canalSel = container.querySelector("#kpiCanalSel");
-      const perSel = container.querySelector("#kpiPerSel");
-      const statusSel = container.querySelector("#kpiStatusSel");
-      const searchInp = container.querySelector("#kpiSearchInp");
-      const resetBtn = container.querySelector("#kpiResetBtn");
-      const exportBtn = container.querySelector("#kpiExportBtn");
+function renderVoicePage(ev, extra) {
+  ev.innerHTML = section("O que muda no dia a dia", `<div class="two">
+    <div class="panel"><h3>Sem a extensão</h3><pre>abrir o menu de vozes
+procurar a voz certa
+conferir a conta
+repetir em cada cena</pre></div>
+    <div class="panel"><h3>Com a extensão</h3><pre>colar o comando:
+"@NarradorPrincipal apresenta a rota do dia"
 
-      canalSel.addEventListener("change", e => { kpiState.canal = e.target.value; renderKpiDashboard(container); });
-      perSel.addEventListener("change", e => { kpiState.periodo = e.target.value; renderKpiDashboard(container); });
-      statusSel.addEventListener("change", e => { kpiState.status = e.target.value; renderKpiDashboard(container); });
-      searchInp.addEventListener("input", e => {
-        const pos = e.target.selectionStart;
-        kpiState.query = e.target.value;
-        renderKpiDashboard(container);
-        const nextInp = container.querySelector("#kpiSearchInp");
-        if (nextInp) { nextInp.focus(); nextInp.setSelectionRange(pos, pos); }
-      });
-      resetBtn.addEventListener("click", () => {
-        kpiState.canal = "all"; kpiState.periodo = "all"; kpiState.status = "all"; kpiState.query = "";
-        kpiState.sortKey = "sem"; kpiState.sortDir = "desc";
-        renderKpiDashboard(container);
-      });
-      exportBtn.addEventListener("click", () => {
-        if (!rows.length) { showToast("Nenhum registro filtrado para exportar."); return; }
-        exportKpiCsv(rows);
-      });
-      container.querySelectorAll("th button[data-sort]").forEach(btn => {
-        btn.addEventListener("click", () => {
-          const k = btn.dataset.sort;
-          if (kpiState.sortKey === k) {
-            kpiState.sortDir = kpiState.sortDir === "asc" ? "desc" : "asc";
-          } else {
-            kpiState.sortKey = k;
-            kpiState.sortDir = (k === "sem" || k === "sla") ? "desc" : "asc";
-          }
-          renderKpiDashboard(container);
-        });
-      });
-    }
+a voz do catálogo é vinculada</pre></div>
+  </div>`);
+  extra.innerHTML = section("Página de documentação", `<div class="shot-wrap">${shot("flow-voice-lab-site.png", "Página de documentação do Flow Voice Lab")}</div>`, "Instalação em cada navegador e política de privacidade.");
+}
 
-    function renderSlideMedia(slide, mode = "stage") {
-      if (slide.interactive === "indicadores-bi") {
-        if (mode === "thumb") {
-          return `<img src="assets/cover-indicadores.png" alt="Painel Interativo" loading="lazy" /><span class="thumb-vid-badge">Interativo</span>`;
-        }
-        return `<div id="kpiInteractiveMount"></div>`;
-      }
-      if (slide.video && (mode === "stage" || mode === "lightbox")) {
-        const ctrls = mode === "lightbox" ? " controls" : "";
-        return `<video src="${slide.video}" poster="${slide.poster || ""}" autoplay muted loop playsinline preload="metadata"${ctrls}></video>`;
-      }
-      if (slide.img || slide.poster) {
-        const src = slide.img || slide.poster;
-        const badge = (slide.video && mode === "thumb") ? `<span class="thumb-vid-badge">▶ Vídeo</span>` : "";
-        return `<img src="${src}" alt="${slide.label || ""}" loading="lazy" />${badge}`;
-      }
-      return "";
-    }
+const BATCH = [
+  {
+    name: "GPT Image Studio",
+    steps: [["Colar a lista", "Cada pedido vira um item, sem digitar um por um."], ["Distribuir", "Os itens vão para áreas livres, sem apagar rascunhos."], ["Acompanhar", "Até 12 áreas na mesma aba, em grade, lista ou foco."], ["Salvar", "O download grava na pasta do projeto."]],
+    disk: "Projetos/77/p/A.png"
+  },
+  {
+    name: "Flow Studio",
+    steps: [["Importar o lote", "Prévia do que será enviado antes de começar."], ["Enfileirar", "Envio com confirmação, pausa e retomada."], ["Filtrar", "Por status, com atalhos de teclado."], ["Salvar", "Cada arquivo na subpasta do número do projeto."]],
+    disk: "Projetos/97/c/1a.jpg\nProjetos/97/c/1b.jpg\nProjetos/97/v/2.mp4"
+  }
+];
+function renderBatchPage(ev) {
+  let tab = 0;
+  const draw = () => {
+    const b = BATCH[tab];
+    ev.innerHTML = section("Como o lote anda", `<div class="tabs" role="tablist">${BATCH.map((x, i) => `<button type="button" role="tab" class="btn" aria-selected="${i === tab}" data-tab="${i}">${x.name}</button>`).join("")}</div>${flow(b.steps, true)}`)
+      + section("Como fica no computador", fileBox(b.name, b.disk));
+    ev.querySelectorAll("[data-tab]").forEach(btn => btn.onclick = () => { tab = +btn.dataset.tab; draw(); $(`[data-tab="${tab}"]`, ev).focus(); });
+  };
+  draw();
+}
 
-    function getCurrentSlides() {
-      const p = PROJECTS[activeProject];
-      const data = p.subtabs ? p.subtabs[activeSubtab] : p;
-      return { p, data, slides: data.slides || p.slides };
-    }
+function renderLocalPage(ev, extra) {
+  ev.innerHTML = section("A lista de projetos", `<div class="shot-wrap">${shot("estudio-local-home.png", "Tela inicial do Estúdio Local com projetos fictícios")}</div>`);
+  extra.innerHTML = section("Como os dados se ligam", flow([
+    ["Projetos", "Nome, dono e data da última modificação."],
+    ["Arquivos", "Tipo, tamanho, origem, texto do pedido e marcação de biblioteca."],
+    ["Tarefas", "Estado e especificação de cada geração."],
+    ["Resultados", "Liga cada tarefa aos arquivos que ela produziu."]
+  ]), "Cada arquivo e cada tarefa pertence a um projeto, o que permite exportar um projeto inteiro em ZIP.");
+}
 
-    function syncBodyScroll() {
-      const anyOpen = projectModal.classList.contains("open") || cvModal.classList.contains("open") || lightbox.classList.contains("open");
-      document.body.style.overflow = anyOpen ? "hidden" : "";
-    }
+/* ---------- Painel de indicadores ---------- */
 
-    function openProject(idx, subIdx = 0, slideIdx = 0, opts = {}) {
-      const wasOpen = projectModal.classList.contains("open");
-      const prevIdx = activeProject;
-      activeProject = (idx + PROJECTS.length) % PROJECTS.length;
-      activeSubtab = subIdx;
-      const { p, data, slides } = getCurrentSlides();
-      activeSlide = (slideIdx + slides.length) % slides.length;
-      const slide = slides[activeSlide];
-      const single = slides.length === 1;
+const CHANNELS = [...new Set(KPI_RECORDS.map(r => r.canal))];
+const WEEKS = [...new Set(KPI_RECORDS.map(r => r.sem))];
+const state = { canal: "all", periodo: "all", status: "all", query: "", key: "sem", dir: -1, page: 0 };
+const PER_PAGE = 8;
+const nf = v => v.toFixed(1).replace(".", ",");
+const sum = (rows, k) => rows.reduce((s, r) => s + r[k], 0);
 
-      // O conteúdo é refeito a cada troca: guarda qual controle tinha o foco.
-      const focused = wasOpen && modalSplit.contains(document.activeElement) ? document.activeElement : null;
-      const focusSelector = !focused ? null
-        : focused.id ? "#" + focused.id
-        : focused.dataset.slide !== undefined ? `.thumb-btn[data-slide="${focused.dataset.slide}"]`
-        : focused.dataset.sub !== undefined ? `.subtab[data-sub="${focused.dataset.sub}"]`
-        : "";
+function filteredRows() {
+  const q = state.query.trim().toLowerCase();
+  return KPI_RECORDS.filter(r => {
+    const w = +r.sem.slice(1);
+    if (state.canal !== "all" && r.canal !== state.canal) return false;
+    if (state.status !== "all" && r.status !== state.status) return false;
+    if (state.periodo !== "all") { const [a, b] = state.periodo.split("-").map(Number); if (w < a || w > b) return false; }
+    return !q || [r.sem, r.canal, r.obs, r.status].join(" ").toLowerCase().includes(q);
+  }).sort((a, b) => {
+    const x = a[state.key], y = b[state.key];
+    return (typeof x === "number" ? x - y : String(x).localeCompare(String(y), "pt-BR")) * state.dir || a.canal.localeCompare(b.canal);
+  });
+}
 
-      modalCounter.textContent = `${activeProject + 1} / ${PROJECTS.length}`;
-      if (mobileModalTitle) mobileModalTitle.textContent = p.title;
-      const desktopModalTitle = document.getElementById("desktopModalTitle");
-      if (desktopModalTitle) desktopModalTitle.textContent = p.title;
+const option = (value, label, current) => `<option value="${value}"${current === value ? " selected" : ""}>${label}</option>`;
 
-      const topActions = document.getElementById("modalTopActions");
-      if (topActions) {
-        topActions.innerHTML = buildActionLinks(p);
-        bindActionLinks(topActions);
-      }
-      if (mobileProjActions) {
-        mobileProjActions.innerHTML = buildActionLinks(p);
-        bindActionLinks(mobileProjActions);
-      }
+function renderDashboardPage(ev, extra) {
+  ev.innerHTML = `<section class="panel" aria-label="Painel interativo">
+    <div class="filters">
+      <label class="field">Canal<select id="fCanal">${option("all", "Todos os 4 canais", state.canal)}${CHANNELS.map(c => option(c, c, state.canal)).join("")}</select></label>
+      <label class="field">Semanas<select id="fPeriodo">${option("all", "S01 a S12", state.periodo)}${option("1-4", "S01 a S04", state.periodo)}${option("5-8", "S05 a S08", state.periodo)}${option("9-12", "S09 a S12", state.periodo)}</select></label>
+      <label class="field">Status<select id="fStatus">${option("all", "Todos", state.status)}${["No prazo", "Revisão", "Alerta SLA"].map(s => option(s, s, state.status)).join("")}</select></label>
+      <label class="field">Buscar ocorrência<input id="fQuery" type="search" placeholder="áudio, plenária, S12" value="${state.query.replace(/"/g, "&quot;")}" /></label>
+      <button type="button" class="btn" id="fReset">Limpar</button>
+    </div>
+    <div id="results"></div>
+  </section>`;
+  const bind = (id, key, type) => $(id, ev).addEventListener(type, e => { state[key] = e.target.value; state.page = 0; drawResults(); });
+  bind("#fCanal", "canal", "change"); bind("#fPeriodo", "periodo", "change"); bind("#fStatus", "status", "change"); bind("#fQuery", "query", "input");
+  $("#fReset", ev).onclick = () => { Object.assign(state, { canal: "all", periodo: "all", status: "all", query: "", key: "sem", dir: -1, page: 0 }); renderDashboardPage(ev, extra); $("#fReset", ev).focus(); };
 
-      const subtabsHtml = p.subtabs ? `<div class="subtabs" role="tablist">${p.subtabs.map((st, i) => `<button type="button" class="subtab ${i === activeSubtab ? "active" : ""}" data-sub="${i}" role="tab" aria-selected="${i === activeSubtab}">${st.label}</button>`).join("")}</div>` : "";
-      const savedScroll = (wasOpen && prevIdx === activeProject) ? modalSplit.scrollTop : 0;
+  extra.innerHTML = section("Como cada número é calculado", `<div class="panel"><dl class="defs">
+      <dt>SLA médio</dt><dd>Média simples do SLA dos registros filtrados. Meta: 98,0%.</dd>
+      <dt>Alterações de grade</dt><dd>Soma das mudanças de horário registradas.</dd>
+      <dt>Falhas técnicas</dt><dd>Soma das falhas de áudio, link ou sinal.</dd>
+      <dt>Fechamento médio</dt><dd>Média dos minutos gastos para consolidar o relatório. Na simulação, o automatismo reduz de 39 para 20 min.</dd>
+      <dt>Origem dos dados</dt><dd>48 registros fictícios (4 canais por 12 semanas), modelados sobre a rotina de acompanhar grade e ocorrências.</dd>
+    </dl></div>`) + section("A mesma conta na planilha", fileBox("Painel_Resumo", "SLA médio por canal:\n=MÉDIASE(Base_Monitoramento!$C$2:$C$49; A9; Base_Monitoramento!$E$2:$E$49)"));
+  drawResults();
+}
 
-      modalSplit.innerHTML = `
-        <div class="modal-visual-pane${single ? " is-single" : ""}">
-          ${subtabsHtml}
-          <div class="stage-wrap ${slide.interactive ? "is-interactive" : ""}">
-            <span class="stage-badge-count">${activeSlide + 1} / ${slides.length}</span>
-            <button type="button" class="gal-arrow prev" id="galPrev" aria-label="Imagem anterior">‹</button>
-            <div class="stage-media" id="stageMedia" ${slide.interactive ? "" : 'title="Clique para ampliar"'}>${renderSlideMedia(slide, "stage")}</div>
-            <button type="button" class="gal-arrow next" id="galNext" aria-label="Próxima imagem">›</button>
-            <button type="button" class="stage-zoom-btn" id="stageZoom" title="Ampliar imagem" aria-label="Ampliar imagem">${ZOOM_ICON}</button>
-          </div>
-          <div class="stage-mobile-bar">
-            
-            <div class="stage-mob-nav">
-              <button type="button" class="stage-mob-btn" id="galMobPrev" aria-label="Imagem anterior">‹</button>
-              <span class="stage-mob-count">${activeSlide + 1} / ${slides.length}</span>
-              <button type="button" class="stage-mob-btn" id="galMobNext" aria-label="Próxima imagem">›</button>
-            </div>
-          </div>
-          <p class="stage-caption">${slide.caption}</p>
-          <div class="thumb-strip-wrap"><div class="thumb-strip" role="listbox">${slides.map((s, i) => `<button type="button" class="thumb-btn ${i === activeSlide ? "active" : ""}" data-slide="${i}" aria-selected="${i === activeSlide}" title="${s.label}"><div class="thumb-preview" aria-hidden="true">${renderSlideMedia(s, "thumb")}</div><span class="thumb-label">${s.label}</span></button>`).join("")}</div></div>
-        </div>
-        <div class="modal-info-pane">
-          <div class="info-header"><div class="info-tags"><span class="tag">${p.tag}</span>${privateBadge(p)}</div><h2 id="caseTitle">${p.title}</h2><p>${p.shortDesc}</p></div>
-          <div class="metrics-strip">${p.metrics.map(m => `<div class="metric-pill"><strong>${m.val}</strong><span>${m.lbl}</span></div>`).join("")}</div>
-          <div class="info-block"><h3>Problema</h3><p>${data.problem}</p></div>
-          <div class="info-block"><h3>O que foi feito</h3><ul class="step-list">${data.decisions.map(d => `<li>${d}</li>`).join("")}</ul></div>
-          <div class="info-block"><h3>${data.exampleTitle}</h3><pre class="example-pre">${data.exampleCode}</pre></div>
-          <div class="info-block"><h3>Resultado</h3><p>${data.result}</p></div>
-          <div class="info-block"><h3>Ferramentas</h3><div class="pills">${p.tools.map(t => `<span class="pill">${t}</span>`).join("")}</div></div>
-        </div>
-      `;
+function drawResults() {
+  const box = $("#results");
+  if (!box) return;
+  const rows = filteredRows(), n = rows.length;
+  if (!n) { box.innerHTML = `<p class="empty">Nenhum registro com esses filtros. Use "Limpar" para ver as 12 semanas.</p>`; return; }
+  const sla = sum(rows, "sla") / n, falhas = sum(rows, "falhas");
+  const pages = Math.ceil(n / PER_PAGE);
+  state.page = Math.min(state.page, pages - 1);
+  const head = [["sem", "Semana"], ["canal", "Canal"], ["sla", "SLA", 1], ["alt", "Alterações", 1], ["falhas", "Falhas", 1], ["consMin", "Fechamento", 1], ["status", "Status"]];
+  box.innerHTML = `
+    <dl class="stats">
+      <div class="stat${sla < 98 ? " alert" : ""}"><dt>SLA médio</dt><dd>${nf(sla)}%<small>${sla < 98 ? "abaixo da meta de 98,0%" : "meta de 98,0% atingida"}</small></dd></div>
+      <div class="stat"><dt>Alterações de grade</dt><dd>${sum(rows, "alt")}<small>em ${n} registros</small></dd></div>
+      <div class="stat"><dt>Falhas técnicas</dt><dd>${falhas}<small>áudio, link ou sinal</small></dd></div>
+      <div class="stat"><dt>Fechamento médio</dt><dd>${Math.round(sum(rows, "consMin") / n)} min<small>por relatório</small></dd></div>
+    </dl>
+    <div class="charts">
+      <div class="chart"><h3>SLA por semana (%)</h3><div id="cLine"></div></div>
+      <div class="chart"><h3>Falhas técnicas por semana</h3><div id="cBars"></div></div>
+      <div class="chart wide"><h3>SLA por canal (%), com a meta de 98</h3><div id="cDots"></div></div>
+    </div>
+    <div class="table-wrap"><table>
+      <caption class="note" style="text-align:left">Registros filtrados</caption>
+      <thead><tr>${head.map(([k, l, num]) => `<th${num ? ' class="num"' : ""} aria-sort="${state.key === k ? (state.dir > 0 ? "ascending" : "descending") : "none"}"><button type="button" data-sort="${k}">${l}${state.key === k ? (state.dir > 0 ? " ↑" : " ↓") : ""}</button></th>`).join("")}<th>Registro</th></tr></thead>
+      <tbody>${rows.slice(state.page * PER_PAGE, (state.page + 1) * PER_PAGE).map(r => `<tr>
+        <td>${r.sem}</td><td>${r.canal}</td><td class="num">${nf(r.sla)}%</td><td class="num">${r.alt}</td><td class="num">${r.falhas}</td><td class="num">${r.consMin} min</td>
+        <td><span class="status${r.status === "No prazo" ? "" : " bad"}">${r.status === "No prazo" ? "" : ICON.alert}${r.status}</span></td><td>${r.obs}</td></tr>`).join("")}</tbody>
+    </table></div>
+    <div class="pager">
+      <span class="note">Página ${state.page + 1} de ${pages}</span>
+      <button type="button" class="btn square" id="pPrev" aria-label="Página anterior"${state.page ? "" : " disabled"}>${ICON.prev}</button>
+      <button type="button" class="btn square" id="pNext" aria-label="Próxima página"${state.page < pages - 1 ? "" : " disabled"}>${ICON.next}</button>
+      <button type="button" class="btn" id="csvBtn">Exportar CSV (${n})</button>
+    </div>`;
+  box.querySelectorAll("[data-sort]").forEach(b => b.onclick = () => {
+    const k = b.dataset.sort;
+    state.dir = state.key === k ? -state.dir : (k === "sem" || k === "sla" ? -1 : 1);
+    state.key = k; drawResults(); $(`[data-sort="${k}"]`).focus();
+  });
+  const turn = (step, id) => { state.page += step; drawResults(); const b = $(id); (b.disabled ? $("#csvBtn") : b).focus(); };
+  $("#pPrev").onclick = () => turn(-1, "#pPrev");
+  $("#pNext").onclick = () => turn(1, "#pNext");
+  $("#csvBtn").onclick = () => exportCsv(rows);
+  drawCharts(rows);
+}
 
-      const swapSlide = (delta) => {
-        const media = document.getElementById("stageMedia");
-        if (media && window.innerWidth <= 720) {
-          media.classList.add("is-swapping");
-          setTimeout(() => openProject(activeProject, activeSubtab, activeSlide + delta), 110);
-        } else {
-          openProject(activeProject, activeSubtab, activeSlide + delta);
-        }
-      };
-      document.getElementById("galPrev").addEventListener("click", () => swapSlide(-1));
-      document.getElementById("galNext").addEventListener("click", () => swapSlide(1));
-      document.getElementById("galMobPrev").addEventListener("click", () => swapSlide(-1));
-      document.getElementById("galMobNext").addEventListener("click", () => swapSlide(1));
-      const stageMedia = document.getElementById("stageMedia");
-      if (slide.interactive === "indicadores-bi") {
-        renderKpiDashboard(document.getElementById("kpiInteractiveMount"));
-      } else {
-        stageMedia.addEventListener("click", () => openLightbox());
-        document.getElementById("stageZoom").addEventListener("click", () => openLightbox());
-        bindHorizontalSwipe(stageMedia,
-          () => openProject(activeProject, activeSubtab, activeSlide + 1),
-          () => openProject(activeProject, activeSubtab, activeSlide - 1)
-        );
-      }
+/* Gráficos em SVG, desenhados na largura real para o texto não encolher. */
+function drawCharts(rows) {
+  const weeks = WEEKS.map(w => ({ w, rows: rows.filter(r => r.sem === w) })).filter(x => x.rows.length);
+  const line = $("#cLine"), bars = $("#cBars"), dots = $("#cDots");
+  if (!line) return;
 
-      modalSplit.querySelectorAll(".subtab").forEach(b => b.addEventListener("click", () => openProject(activeProject, Number(b.dataset.sub), 0)));
-      modalSplit.querySelectorAll(".thumb-btn").forEach(b => b.addEventListener("click", () => openProject(activeProject, activeSubtab, Number(b.dataset.slide))));
+  const W = Math.max(280, line.clientWidth), H = 220, L = 34, B = 24, T = 12, R = 8;
+  const x = i => L + (W - L - R) * (i + .5) / weeks.length;
+  const band = (W - L - R) / weeks.length;
+  const vals = weeks.map(k => sum(k.rows, "sla") / k.rows.length);
+  const lo = Math.floor(Math.min(...vals, 98) - .5), hi = 100;
+  const y = v => T + (H - T - B) * (hi - v) / (hi - lo);
+  const ticks = []; for (let t = lo; t <= hi; t += Math.ceil((hi - lo) / 4)) ticks.push(t);
+  const gridY = (arr, fy) => arr.map(t => `<line class="grid-line" x1="${L}" x2="${W - R}" y1="${fy(t)}" y2="${fy(t)}"/><text x="${L - 6}" y="${fy(t) + 4}" text-anchor="end">${t}</text>`).join("");
+  const xLabels = weeks.map((k, i) => (W > 420 || i % 2 === 0) ? `<text x="${x(i)}" y="${H - 6}" text-anchor="middle">${k.w}</text>` : "").join("");
+  const hits = (fmt) => weeks.map((k, i) => `<rect class="hit" x="${x(i) - band / 2}" y="${T}" width="${band}" height="${H - T - B}" tabindex="0" data-tip="${fmt(k, i)}" aria-label="${fmt(k, i)}"/>`).join("");
+  line.innerHTML = `<svg viewBox="0 0 ${W} ${H}" height="${H}">${gridY(ticks, y)}
+    <line class="target" x1="${L}" x2="${W - R}" y1="${y(98)}" y2="${y(98)}"/><text x="${W - R}" y="${y(98) - 5}" text-anchor="end">meta 98</text>
+    <polyline fill="none" stroke="var(--data-1)" stroke-width="2" points="${vals.map((v, i) => x(i) + "," + y(v)).join(" ")}"/>
+    ${vals.map((v, i) => `<circle cx="${x(i)}" cy="${y(v)}" r="4" fill="var(--data-1)" stroke="var(--surface)" stroke-width="2"/>`).join("")}
+    ${xLabels}${hits((k, i) => `${k.w}: ${nf(vals[i])}%`)}</svg>`;
 
-      const activeThumb = modalSplit.querySelector(".thumb-btn.active");
-      if (activeThumb && window.innerWidth <= 720) {
-        activeThumb.scrollIntoView({ behavior: "auto", inline: "nearest", block: "nearest" });
-      }
+  const fails = weeks.map(k => sum(k.rows, "falhas"));
+  const max = Math.max(1, ...fails);
+  const by = v => T + (H - T - B) * (max - v) / max;
+  const step = Math.max(1, Math.ceil(max / 4));
+  const bticks = []; for (let t = 0; t <= max; t += step) bticks.push(t);
+  const bw = Math.min(28, band * .55);
+  bars.innerHTML = `<svg viewBox="0 0 ${W} ${H}" height="${H}">${gridY(bticks, by)}
+    ${fails.map((v, i) => v ? `<path fill="var(--data-2)" d="M${x(i) - bw / 2} ${by(0)}V${by(v) + 4}q0-4 4-4h${bw - 8}q4 0 4 4V${by(0)}z"/>` : "").join("")}
+    ${xLabels}${hits((k, i) => `${k.w}: ${fails[i]} falha(s)`)}</svg>`;
 
-      projectModal.classList.add("open");
-      modalSplit.scrollTop = (opts.fromUser || prevIdx !== activeProject) ? 0 : savedScroll;
-      syncBodyScroll();
+  const chans = CHANNELS.map(c => ({ c, rows: rows.filter(r => r.canal === c) })).filter(z => z.rows.length);
+  const W2 = Math.max(280, dots.clientWidth), RH = 34, narrow = W2 < 520;
+  const LL = narrow ? 62 : 190, RR = 52, H2 = chans.length * RH + 24;
+  const cv = chans.map(z => sum(z.rows, "sla") / z.rows.length);
+  const clo = Math.floor(Math.min(...cv, 98) - 1);
+  const cx = v => LL + (W2 - LL - RR) * (v - clo) / (100 - clo);
+  const cticks = []; for (let t = clo; t <= 100; t++) cticks.push(t);
+  dots.innerHTML = `<svg viewBox="0 0 ${W2} ${H2}" height="${H2}">
+    ${cticks.map(t => `<line class="grid-line" x1="${cx(t)}" x2="${cx(t)}" y1="0" y2="${H2 - 20}"/><text x="${cx(t)}" y="${H2 - 4}" text-anchor="middle">${t}</text>`).join("")}
+    <line class="target" x1="${cx(98)}" x2="${cx(98)}" y1="0" y2="${H2 - 20}"/>
+    ${chans.map((z, i) => { const yy = i * RH + RH / 2, v = cv[i], color = v >= 98 ? "var(--data-1)" : "var(--data-2)";
+      return `<text x="0" y="${yy + 4}">${narrow ? z.c.split(" · ")[0] : z.c}</text>
+      <circle cx="${cx(v)}" cy="${yy}" r="7" fill="${color}" stroke="var(--surface)" stroke-width="2"/>
+      <text class="value" x="${W2}" y="${yy + 4}" text-anchor="end">${nf(v)}</text>
+      <rect class="hit" x="0" y="${yy - RH / 2}" width="${W2}" height="${RH}" tabindex="0" data-tip="${z.c}: ${nf(v)}%, ${sum(z.rows, "falhas")} falha(s)" aria-label="${z.c}: ${nf(v)}%"/>`; }).join("")}
+  </svg>`;
 
-      if (!wasOpen) {
-        focusCloseProject();
-      } else if (focusSelector !== null) {
-        const again = focusSelector && modalSplit.querySelector(focusSelector);
-        if (again && again.getClientRects().length) again.focus({ preventScroll: true });
-        else focusCloseProject();
-      }
+  document.querySelectorAll(".chart .hit").forEach(h => {
+    const show = (cx_, cy_) => { tip.textContent = h.dataset.tip; tip.hidden = false; tip.style.left = Math.min(cx_ + 12, innerWidth - tip.offsetWidth - 8) + "px"; tip.style.top = Math.max(8, cy_ - 34) + "px"; };
+    h.addEventListener("pointermove", e => show(e.clientX, e.clientY));
+    h.addEventListener("focus", () => { const b = h.getBoundingClientRect(); show(b.left + b.width / 2, b.top + 40); });
+    h.addEventListener("pointerleave", () => tip.hidden = true);
+    h.addEventListener("blur", () => tip.hidden = true);
+  });
+}
 
-      if (!opts.skipHistory) {
-        const url = new URL(window.location.href);
-        url.searchParams.set("projeto", p.id);
-        if (!wasOpen && opts.fromUser) {
-          window.history.pushState({ layer: "project", id: p.id }, "", url);
-          pushedProject = true;
-        } else {
-          window.history.replaceState({ layer: "project", id: p.id }, "", url);
-        }
-      }
-    }
+function exportCsv(rows) {
+  const header = ["Semana", "Data", "Canal", "MinutosMonitorados", "SLAPct", "AlteracoesGrade", "FalhasTecnicas", "TempoConsolidacaoMin", "Status", "Observacao"];
+  const lines = [header.join(";")].concat(rows.map(r => [r.sem, r.data, r.canal, r.minMon, nf(r.sla), r.alt, r.falhas, r.consMin, r.status, r.obs.replace(/;/g, ",")].join(";")));
+  const url = URL.createObjectURL(new Blob(["\uFEFF" + lines.join("\r\n")], { type: "text/csv;charset=utf-8;" }));
+  const a = Object.assign(document.createElement("a"), { href: url, download: "indicadores-operacionais-filtrado.csv" });
+  document.body.appendChild(a); a.click(); a.remove();
+  setTimeout(() => URL.revokeObjectURL(url), 1000);
+  showToast(`CSV exportado com ${rows.length} registros.`);
+}
 
-    function focusCloseProject() {
-      const btn = closeProjBtn.getClientRects().length ? closeProjBtn : mobileBackProjBtn;
-      btn.focus({ preventScroll: true });
-    }
+/* ---------- Janelas, avisos, tema e rotas ---------- */
 
-    function trapTab(e) {
-      const dlg = [lightbox, cvModal, projectModal].find(d => d.classList.contains("open"));
-      if (!dlg) return;
-      const items = [...dlg.querySelectorAll('button, a[href], input, select, textarea, video[controls], [tabindex]:not([tabindex="-1"])')]
-        .filter(el => !el.disabled && el.getClientRects().length && getComputedStyle(el).visibility !== "hidden");
-      if (!items.length) return;
-      const first = items[0], last = items[items.length - 1];
-      const inside = dlg.contains(document.activeElement);
-      if (e.shiftKey && (!inside || document.activeElement === first)) { e.preventDefault(); last.focus(); }
-      else if (!e.shiftKey && (!inside || document.activeElement === last)) { e.preventDefault(); first.focus(); }
-    }
+let toastTimer;
+function showToast(msg) {
+  toast.textContent = msg; toast.classList.add("show");
+  clearTimeout(toastTimer); toastTimer = setTimeout(() => toast.classList.remove("show"), 2300);
+}
+function copyText(text, label) {
+  if (navigator.clipboard) navigator.clipboard.writeText(text).then(() => showToast(`${label} copiado: ${text}`), () => showToast(`${label}: ${text}`));
+  else showToast(`${label}: ${text}`);
+}
+function openDialog(dlg, hash) {
+  if (dlg.open) return;
+  dlg.showModal();
+  history.pushState({ ...history.state, dialog: true }, "", hash || location.href);
+}
+function closeDialog() { if (history.state && history.state.dialog) history.back(); else { cvModal.close(); zoomDlg.close(); if (location.hash) history.replaceState(history.state, "", location.pathname + location.search); } }
+function openZoom(button) {
+  const img = $("img", button);
+  $("#zoomImg").src = img.src; $("#zoomImg").alt = img.alt; $("#zoomTitle").textContent = img.alt;
+  openDialog(zoomDlg);
+}
+[cvModal, zoomDlg].forEach(d => {
+  d.addEventListener("cancel", e => { e.preventDefault(); closeDialog(); });
+  d.addEventListener("click", e => { if (e.target === d || e.target.closest("[data-close]")) closeDialog(); });
+});
 
-    function hideProjectDOM() {
-      projectModal.classList.remove("open");
-      activeProject = -1;
-      syncBodyScroll();
-      if (lastFocused) lastFocused.focus();
-    }
+function updateThemeBtn() {
+  const dark = document.documentElement.dataset.theme === "dark";
+  $("#themeToggle").innerHTML = (dark ? ICON.sun : ICON.moon) + `<span>${dark ? "Claro" : "Escuro"}</span>`;
+}
 
-    function requestCloseProject() {
-      if (!projectModal.classList.contains("open")) return;
-      if (pushedProject) {
-        window.history.back();
-        return;
-      }
-      hideProjectDOM();
-      const url = new URL(window.location.href);
-      url.searchParams.delete("projeto");
-      window.history.replaceState({ layer: "home" }, "", url);
-    }
+let shown = "";
+function route() {
+  if (!(history.state && history.state.dialog)) { cvModal.close(); zoomDlg.close(); }
+  tip.hidden = true;
+  const p = PROJECTS.find(x => x.id === currentId());
+  const key = p ? p.id : "home";
+  if (key === shown) return;
+  const before = shown;
+  shown = key;
+  home.hidden = !!p; view.hidden = !p;
+  if (p) {
+    renderProject(p);
+    document.title = `${p.title} | Caio Correia`;
+    scrollTo(0, 0);
+    if (before) $("#caseTitle").focus({ preventScroll: true });
+  } else {
+    view.innerHTML = "";
+    document.title = "Caio Correia — Portfólio de Projetos";
+    scrollTo(0, (history.state && history.state.y) || 0);
+    if (before) { const a = grid.querySelector(`a[data-project="${before}"]`); if (a) a.focus({ preventScroll: true }); }
+  }
+}
 
-    function setLightboxZoom(zoomed) {
-      lbZoomed = zoomed;
-      lightboxStageWrap.classList.toggle("zoomed", zoomed);
-      lbZoomToggleBtn.classList.toggle("active", zoomed);
-      lbZoomToggleBtn.setAttribute("title", zoomed ? "Ajustar à tela" : "Ampliar 2×");
-      if (zoomed) {
-        requestAnimationFrame(() => {
-          const maxX = Math.max(0, lightboxViewport.scrollWidth - lightboxViewport.clientWidth);
-          const maxY = Math.max(0, lightboxViewport.scrollHeight - lightboxViewport.clientHeight);
-          lightboxViewport.scrollLeft = Math.round(maxX * 0.5);
-          lightboxViewport.scrollTop = Math.round(maxY * 0.5);
-        });
-      } else {
-        lightboxViewport.scrollLeft = 0;
-        lightboxViewport.scrollTop = 0;
-      }
-    }
-
-    function renderLightboxContent() {
-      const { p, slides } = getCurrentSlides();
-      const slide = slides[activeSlide];
-      lightbox.classList.toggle("is-single", slides.length === 1);
-      lightboxStage.innerHTML = renderSlideMedia(slide, "lightbox");
-      lightboxTitle.textContent = `${p.title} (${activeSlide + 1} / ${slides.length})`;
-      lightboxCaption.textContent = slide.caption;
-      if (lightboxCaptionMobile) lightboxCaptionMobile.textContent = slide.caption;
-      if (lbMobCounter) lbMobCounter.textContent = `${activeSlide + 1} / ${slides.length}`;
-    }
-
-    function openLightbox(opts = {}) {
-      const wasOpen = lightbox.classList.contains("open");
-      setLightboxZoom(false);
-      renderLightboxContent();
-      lightbox.classList.add("open");
-      syncBodyScroll();
-      closeLightboxBtn.focus();
-      if (!wasOpen && !opts.skipHistory) {
-        const { p } = getCurrentSlides();
-        window.history.pushState({ layer: "lightbox", id: p.id }, "", window.location.href);
-        pushedLightbox = true;
-      }
-    }
-
-    function stepLightbox(delta) {
-      setLightboxZoom(false);
-      openProject(activeProject, activeSubtab, activeSlide + delta, { skipHistory: true });
-      renderLightboxContent();
-    }
-
-    function hideLightboxDOM() {
-      setLightboxZoom(false);
-      lightbox.classList.remove("open");
-      syncBodyScroll();
-      const zoomBtn = document.getElementById("stageZoom");
-      if (projectModal.classList.contains("open") && zoomBtn) zoomBtn.focus({ preventScroll: true });
-    }
-
-    function requestCloseLightbox() {
-      if (!lightbox.classList.contains("open")) return;
-      if (pushedLightbox) {
-        window.history.back();
-        return;
-      }
-      hideLightboxDOM();
-    }
-
-    function openCv(opts = {}) {
-      const wasOpen = cvModal.classList.contains("open");
-      cvModal.classList.add("open");
-      syncBodyScroll();
-      closeCvBtn.focus();
-      if (!wasOpen && !opts.skipHistory) {
-        const url = new URL(window.location.href);
-        url.hash = "curriculo";
-        window.history.pushState({ layer: "cv" }, "", url);
-        pushedCv = true;
-      }
-    }
-
-    function hideCvDOM() {
-      cvModal.classList.remove("open");
-      syncBodyScroll();
-      openCvBtn.focus({ preventScroll: true });
-    }
-
-    function requestCloseCv() {
-      if (!cvModal.classList.contains("open")) return;
-      if (pushedCv) {
-        window.history.back();
-        return;
-      }
-      hideCvDOM();
-      if (window.location.hash === "#curriculo") {
-        const url = new URL(window.location.href);
-        url.hash = "";
-        window.history.replaceState({ layer: "home" }, "", url);
-      }
-    }
-
-    window.addEventListener("popstate", (e) => {
-      const st = e.state || {};
-      if (lightbox.classList.contains("open") && st.layer !== "lightbox") {
-        pushedLightbox = false;
-        hideLightboxDOM();
-      }
-      if (cvModal.classList.contains("open") && st.layer !== "cv") {
-        pushedCv = false;
-        hideCvDOM();
-      }
-      if (st.layer === "cv") {
-        if (!cvModal.classList.contains("open")) openCv({ skipHistory: true });
-        return;
-      }
-      const urlProj = new URLSearchParams(window.location.search).get("projeto");
-      const targetId = st.id || urlProj;
-      if ((st.layer === "project" || st.layer === "lightbox" || targetId) && targetId) {
-        const idx = PROJECTS.findIndex(p => p.id === targetId);
-        if (idx >= 0) {
-          if (activeProject !== idx || !projectModal.classList.contains("open")) {
-            openProject(idx, 0, 0, { skipHistory: true });
-          }
-          if (st.layer === "lightbox" && !lightbox.classList.contains("open")) {
-            openLightbox({ skipHistory: true });
-          }
-          return;
-        }
-      }
-      if (projectModal.classList.contains("open")) {
-        pushedProject = false;
-        hideProjectDOM();
-      }
-    });
-
-    const SITE_LINKS = {
-      projectBaseUrl: window.location.origin + window.location.pathname
-    };
-
-    copyEmailBtn.addEventListener("click", () => copyText("caionunes678@gmail.com", "E-mail"));
-    copyPhoneBtn.addEventListener("click", () => copyText("(21) 98662-0788", "WhatsApp"));
-    copyProjLinkBtn.addEventListener("click", () => {
-      const shareUrl = new URL(SITE_LINKS.projectBaseUrl);
-      if (activeProject >= 0) shareUrl.searchParams.set("projeto", PROJECTS[activeProject].id);
-      copyText(shareUrl.toString(), "Link do projeto");
-    });
-
-    openCvBtn.addEventListener("click", () => openCv());
-    closeCvBtn.addEventListener("click", requestCloseCv);
-    mobileBackCvBtn.addEventListener("click", requestCloseCv);
-    printCvBtn.addEventListener("click", () => window.print());
-    
-    closeProjBtn.addEventListener("click", requestCloseProject);
-    mobileBackProjBtn.addEventListener("click", requestCloseProject);
-    prevProjBtn.addEventListener("click", () => openProject(activeProject - 1, 0, 0));
-    mobTopPrevProj.addEventListener("click", () => openProject(activeProject - 1, 0, 0));
-    mobTopNextProj.addEventListener("click", () => openProject(activeProject + 1, 0, 0));
-    nextProjBtn.addEventListener("click", () => openProject(activeProject + 1, 0, 0));
-
-    lbPrevBtn.addEventListener("click", () => stepLightbox(-1));
-    lbNextBtn.addEventListener("click", () => stepLightbox(1));
-    lbMobPrevBtn.addEventListener("click", () => stepLightbox(-1));
-    lbMobNextBtn.addEventListener("click", () => stepLightbox(1));
-    lbZoomToggleBtn.addEventListener("click", () => setLightboxZoom(!lbZoomed));
-    closeLightboxBtn.addEventListener("click", requestCloseLightbox);
-
-    let lastTap = 0;
-    lightboxViewport.addEventListener("touchend", () => {
-      const now = Date.now();
-      if (now - lastTap < 280) {
-        setLightboxZoom(!lbZoomed);
-        lastTap = 0;
-      } else {
-        lastTap = now;
-      }
-    }, { passive: true });
-    lightboxViewport.addEventListener("dblclick", () => setLightboxZoom(!lbZoomed));
-    bindHorizontalSwipe(lightboxStageWrap, () => stepLightbox(1), () => stepLightbox(-1), () => lbZoomed);
-
-    projectModal.addEventListener("click", e => { if (e.target === projectModal) requestCloseProject(); });
-    cvModal.addEventListener("click", e => { if (e.target === cvModal) requestCloseCv(); });
-    lightbox.addEventListener("click", e => { if (e.target === lightbox) requestCloseLightbox(); });
-
-    document.addEventListener("keydown", e => {
-      if (e.key === "Tab") { trapTab(e); return; }
-      if (lightbox.classList.contains("open")) {
-        if (e.key === "Escape") requestCloseLightbox();
-        if (e.key === "ArrowLeft") stepLightbox(-1);
-        if (e.key === "ArrowRight") stepLightbox(1);
-        return;
-      }
-      if (cvModal.classList.contains("open")) {
-        if (e.key === "Escape") requestCloseCv();
-        return;
-      }
-      if (activeProject === -1) return;
-      const tag = (e.target && e.target.tagName) ? e.target.tagName.toUpperCase() : "";
-      if (e.key === "Escape") requestCloseProject();
-      if (tag === "INPUT" || tag === "SELECT" || tag === "TEXTAREA") return;
-      if (e.key === "ArrowLeft") openProject(activeProject, activeSubtab, activeSlide - 1);
-      if (e.key === "ArrowRight") openProject(activeProject, activeSubtab, activeSlide + 1);
-    });
-
-    themeToggle.addEventListener("click", () => {
-      const cur = document.documentElement.getAttribute("data-theme");
-      const next = cur === "dark" ? "light" : "dark";
-      document.documentElement.setAttribute("data-theme", next);
-      try { localStorage.setItem("portfolio_theme", next); } catch (e) {}
-      updateThemeBtn();
-    });
-
-    updateThemeBtn();
-    renderGrid();
-
-    const initialProj = new URLSearchParams(window.location.search).get("projeto");
-    if (initialProj) {
-      const idx = PROJECTS.findIndex(p => p.id === initialProj);
-      if (idx >= 0) {
-        window.history.replaceState({ layer: "project", id: PROJECTS[idx].id }, "", window.location.href);
-        openProject(idx, 0, 0, { skipHistory: true });
-      }
-    } else if (window.location.hash === "#curriculo") {
-      window.history.replaceState({ layer: "cv" }, "", window.location.href);
-      openCv({ skipHistory: true });
-    } else {
-      window.history.replaceState({ layer: "home" }, "", window.location.href);
-    }
+document.querySelectorAll("[data-icon]").forEach(el => el.insertAdjacentHTML("afterbegin", ICON[el.dataset.icon]));
+$("#copyEmailBtn").onclick = () => copyText("caionunes678@gmail.com", "E-mail");
+$("#copyPhoneBtn").onclick = () => copyText("(21) 98662-0788", "WhatsApp");
+$("#openCvBtn").onclick = () => openDialog(cvModal, "#curriculo");
+$("#printCvBtn").onclick = () => print();
+$("#themeToggle").onclick = () => {
+  const next = document.documentElement.dataset.theme === "dark" ? "light" : "dark";
+  document.documentElement.dataset.theme = next;
+  try { localStorage.setItem("portfolio_theme", next); } catch (e) {}
+  updateThemeBtn();
+};
+document.addEventListener("keydown", e => { if (e.key === "Escape" && !view.hidden && !cvModal.open && !zoomDlg.open) goHome(); });
+addEventListener("popstate", route);
+let resizeTimer;
+addEventListener("resize", () => { clearTimeout(resizeTimer); resizeTimer = setTimeout(() => { if ($("#cLine")) drawCharts(filteredRows()); }, 150); });
+history.scrollRestoration = "manual";
+updateThemeBtn();
+renderGrid();
+route();
+if (location.hash === "#curriculo" && !cvModal.open) cvModal.showModal();
   </script>
 </body>
 </html>
