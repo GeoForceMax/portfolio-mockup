@@ -4,6 +4,15 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="robots" content="noindex, nofollow" />
+  <meta name="description" content="Portfólio de Caio Correia: painel interativo de indicadores operacionais (Excel e Power BI), documentação de processos, automação em Python, extensões de navegador e gestão local." />
+  <meta property="og:type" content="website" />
+  <meta property="og:locale" content="pt_BR" />
+  <meta property="og:title" content="Caio Correia — Portfólio de Projetos" />
+  <meta property="og:description" content="Projetos práticos de Administração, Operações e Dados com IA: painel interativo de indicadores, automação em Python, extensões de navegador e gestão local." />
+  <meta property="og:url" content="https://geoforcemax.github.io/portfolio-mockup/" />
+  <meta name="twitter:card" content="summary" />
+  <meta name="twitter:title" content="Caio Correia — Portfólio de Projetos" />
+  <meta name="twitter:description" content="Painel interativo de indicadores, automação em Python, extensões de navegador e gestão local." />
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%231d4ed8'/%3E%3Ctext x='16' y='21' text-anchor='middle' font-family='Arial,sans-serif' font-size='14' font-weight='700' fill='%23ffffff'%3ECC%3C/text%3E%3C/svg%3E" />
   <title>Caio Correia — Portfólio de Projetos</title>
   <script>
@@ -37,6 +46,12 @@
       --ok: #0f766e;
       --ok-soft: #f0fdfa;
       --ok-border: #99f6e4;
+      --warn: #b45309;
+      --warn-soft: #fffbeb;
+      --warn-border: #fde68a;
+      --err: #b91c1c;
+      --err-soft: #fef2f2;
+      --err-border: #fecaca;
       --backdrop: rgba(15, 23, 42, 0.64);
       --card-shadow: 0 1px 3px rgba(15, 23, 42, 0.06);
       --card-shadow-hover: 0 10px 26px rgba(15, 23, 42, 0.12);
@@ -65,6 +80,12 @@
       --ok: #2dd4bf;
       --ok-soft: rgba(45, 212, 191, 0.12);
       --ok-border: rgba(45, 212, 191, 0.32);
+      --warn: #fbbf24;
+      --warn-soft: rgba(251, 191, 36, 0.12);
+      --warn-border: rgba(251, 191, 36, 0.34);
+      --err: #f87171;
+      --err-soft: rgba(248, 113, 113, 0.14);
+      --err-border: rgba(248, 113, 113, 0.34);
       --backdrop: rgba(4, 5, 8, 0.82);
       --card-shadow: 0 1px 3px rgba(0, 0, 0, 0.38);
       --card-shadow-hover: 0 14px 32px rgba(0, 0, 0, 0.55);
@@ -1443,6 +1464,282 @@
       .card-repo-btn { width: 42px; height: 40px; }
       .card-cta { flex: 1 1 auto; height: 40px; justify-content: center; font-size: 13px; }
     }
+
+    /* === Painel Interativo de Indicadores (Modo Operate) === */
+    .stage-wrap.is-interactive {
+      aspect-ratio: auto;
+      min-height: 0;
+      max-height: min(62vh, 560px);
+      background: var(--surface);
+      padding: 0;
+      overflow-y: auto;
+      overflow-x: hidden;
+      display: block;
+      align-items: stretch;
+      justify-content: flex-start;
+    }
+    .stage-wrap.is-interactive .stage-badge-count {
+      display: none;
+    }
+    .stage-wrap.is-interactive .stage-media {
+      cursor: default;
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+    .stage-wrap.is-interactive .stage-zoom-btn,
+    .stage-wrap.is-interactive .gal-arrow {
+      display: none;
+    }
+    .kpi-app {
+      width: 100%;
+      padding: 14px 16px 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      color: var(--text);
+      font-variant-numeric: tabular-nums;
+      text-align: left;
+    }
+    .kpi-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid var(--border);
+    }
+    .kpi-head-title {
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--text);
+      line-height: 1.25;
+    }
+    .kpi-head-note {
+      font-size: 11.5px;
+      color: var(--text-muted);
+      margin-top: 2px;
+    }
+    .kpi-head-actions {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+    .kpi-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 6px 10px;
+      border-radius: 7px;
+      border: 1px solid var(--border);
+      background: var(--surface-subtle);
+      color: var(--text);
+      font-size: 12px;
+      font-weight: 600;
+      transition: background 160ms ease, border-color 160ms ease;
+    }
+    .kpi-btn:hover {
+      background: var(--surface-hover);
+      border-color: var(--border-strong);
+    }
+    .kpi-btn.primary {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: var(--on-accent);
+    }
+    .kpi-btn.primary:hover {
+      background: var(--accent-hover);
+      border-color: var(--accent-hover);
+    }
+    .kpi-filters {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 8px;
+    }
+    .kpi-field {
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+    }
+    .kpi-field label {
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--text-muted);
+    }
+    .kpi-field select,
+    .kpi-field input {
+      width: 100%;
+      padding: 6px 8px;
+      border-radius: 7px;
+      border: 1px solid var(--border);
+      background: var(--surface-subtle);
+      color: var(--text);
+      font-family: inherit;
+      font-size: 12px;
+      min-height: 32px;
+    }
+    .kpi-field select:focus,
+    .kpi-field input:focus {
+      outline: 2px solid var(--accent);
+      outline-offset: 1px;
+    }
+    .kpi-summary {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 8px;
+    }
+    .kpi-stat {
+      padding: 10px 11px;
+      border-radius: 9px;
+      border: 1px solid var(--border);
+      background: var(--surface-subtle);
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+    .kpi-stat-lbl {
+      font-size: 11px;
+      color: var(--text-muted);
+      font-weight: 500;
+    }
+    .kpi-stat-val {
+      font-size: 18px;
+      font-weight: 700;
+      color: var(--text);
+      line-height: 1.2;
+    }
+    .kpi-stat-sub {
+      font-size: 11px;
+      color: var(--text-secondary);
+    }
+    .kpi-stat.is-ok .kpi-stat-val { color: var(--ok); }
+    .kpi-stat.is-warn .kpi-stat-val { color: var(--warn); }
+    .kpi-stat.is-err .kpi-stat-val { color: var(--err); }
+    .kpi-bars {
+      padding: 10px 12px;
+      border-radius: 9px;
+      border: 1px solid var(--border);
+      background: var(--surface-subtle);
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+    }
+    .kpi-bars-title {
+      font-size: 11.5px;
+      font-weight: 600;
+      color: var(--text-secondary);
+      display: flex;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .kpi-bar-row {
+      display: grid;
+      grid-template-columns: 148px 1fr 112px;
+      align-items: center;
+      gap: 8px;
+      font-size: 11.5px;
+    }
+    .kpi-bar-name {
+      color: var(--text);
+      font-weight: 500;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .kpi-bar-track {
+      height: 9px;
+      border-radius: 999px;
+      background: var(--border);
+      overflow: hidden;
+    }
+    .kpi-bar-fill {
+      height: 100%;
+      border-radius: 999px;
+      background: var(--accent);
+      transition: width 200ms ease;
+    }
+    .kpi-bar-fill.is-ok { background: var(--ok); }
+    .kpi-bar-fill.is-warn { background: var(--warn); }
+    .kpi-bar-fill.is-err { background: var(--err); }
+    .kpi-bar-meta {
+      text-align: right;
+      color: var(--text-secondary);
+      font-size: 11px;
+      white-space: nowrap;
+    }
+    .kpi-table-wrap {
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      overflow: auto;
+      max-height: 215px;
+      background: var(--surface);
+    }
+    .kpi-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 11.5px;
+    }
+    .kpi-table thead th {
+      position: sticky;
+      top: 0;
+      background: var(--surface-subtle);
+      color: var(--text-secondary);
+      font-weight: 600;
+      text-align: left;
+      padding: 7px 8px;
+      border-bottom: 1px solid var(--border);
+      white-space: nowrap;
+      user-select: none;
+    }
+    .kpi-table thead th button {
+      background: none;
+      border: 0;
+      padding: 0;
+      font: inherit;
+      color: inherit;
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+    }
+    .kpi-table thead th.num,
+    .kpi-table tbody td.num {
+      text-align: right;
+    }
+    .kpi-table tbody td {
+      padding: 6px 8px;
+      border-bottom: 1px solid var(--border);
+      color: var(--text);
+      white-space: nowrap;
+    }
+    .kpi-table tbody tr:last-child td { border-bottom: 0; }
+    .kpi-table tbody tr:hover td { background: var(--surface-hover); }
+    .kpi-badge {
+      display: inline-flex;
+      align-items: center;
+      padding: 2px 7px;
+      border-radius: 999px;
+      font-size: 10.5px;
+      font-weight: 600;
+      border: 1px solid transparent;
+    }
+    .kpi-badge.ok { color: var(--ok); background: var(--ok-soft); border-color: var(--ok-border); }
+    .kpi-badge.warn { color: var(--warn); background: var(--warn-soft); border-color: var(--warn-border); }
+    .kpi-badge.err { color: var(--err); background: var(--err-soft); border-color: var(--err-border); }
+    .kpi-empty {
+      padding: 20px 12px;
+      text-align: center;
+      color: var(--text-muted);
+      font-size: 12.5px;
+    }
+    @media (max-width: 720px) {
+      .stage-wrap.is-interactive { max-height: none; overflow-y: visible; }
+      .kpi-filters { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .kpi-summary { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .kpi-bar-row { grid-template-columns: 112px 1fr 86px; }
+    }
   </style>
 </head>
 <body>
@@ -1475,15 +1772,10 @@
         </div>
 
         <div class="toolbar-actions-row">
-          <div class="split-pill primary">
-            <button type="button" class="split-main" id="openCvBtn" title="Visualizar currículo na tela">
-              <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/><path d="M16 13H8"/><path d="M16 17H8"/><path d="M10 9H8"/></svg>
-              <span>Currículo</span>
-            </button>
-            <a class="split-side" id="downloadCvBtn" href="Caio-Correia-Curriculo-v8.pdf" download="Caio-Correia-Curriculo-v8.pdf" title="Baixar currículo em PDF" aria-label="Baixar currículo em PDF">
-              <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
-            </a>
-          </div>
+          <button type="button" class="btn btn-primary" id="openCvBtn" title="Visualizar currículo na tela ou salvar em PDF">
+            <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/><path d="M16 13H8"/><path d="M16 17H8"/><path d="M10 9H8"/></svg>
+            <span>Currículo</span>
+          </button>
 
           <button type="button" class="btn" id="themeToggle" aria-label="Alternar tema visual"></button>
         </div>
@@ -1491,8 +1783,8 @@
     </header>
 
     <div class="subbar">
-      <p>Projetos práticos de indicadores (Excel e Power BI), documentação de processos, automação em Python, extensões de navegador e gestão local.</p>
-      <span class="hint">Clique em qualquer card para ver telas, exemplos reais e links</span>
+      <p>Painel interativo de indicadores (Excel e Power BI), organização de processos, programa desktop em Python, extensões de navegador e gestão local.</p>
+      <span class="hint">Clique em qualquer card para testar o painel, ver capturas reais e entender o que cada projeto faz</span>
     </div>
 
     <main class="grid" id="projectGrid" aria-label="Projetos do portfólio"></main>
@@ -1544,8 +1836,7 @@
         </div>
         <div class="modal-right-controls">
           <div class="modal-actions-group cv-actions-group">
-            <button type="button" class="btn btn-sm" id="printCvBtn">Imprimir / PDF</button>
-            <a class="btn btn-sm btn-primary" href="Caio-Correia-Curriculo-v8.pdf" download="Caio-Correia-Curriculo-v8.pdf" id="modalDownloadCv">Baixar PDF ↓</a>
+            <button type="button" class="btn btn-sm btn-primary" id="printCvBtn">Imprimir / Salvar PDF</button>
           </div>
           <button type="button" class="icon-btn" id="closeCvBtn" aria-label="Fechar currículo">×</button>
         </div>
@@ -1947,26 +2238,27 @@
       {
         id: "indicadores-bi", tag: "Dados & BI", metricChip: "-3h / semana",
         title: "Painel de Indicadores Operacionais",
-        shortDesc: "Integração automatizada entre Excel (Power Query) e Power BI para monitoramento diário e relatórios semanais.",
+        shortDesc: "Consolida horários, alterações e falhas de 4 canais em um painel de indicadores (Excel, Power Query e Power BI), com versão interativa para testar aqui.",
         stackShort: "Excel · Power BI · Power Query", cover: `<img src="assets/indicadores-bi-dashboard.png" alt="Painel de Indicadores Operacionais" loading="lazy" />`,
         metrics: [{ val: "-3h / sem", lbl: "economia estimada" }, { val: "4 canais", lbl: "8 relatórios/sem" }, { val: "1 clique", lbl: "atualização ETL" }],
         slides: [
-          { label: "Painel Consolidado", caption: "Painel demonstrativo gerado a partir da base fictícia de 4 canais (Excel + Power Query).", img: "assets/indicadores-bi-dashboard.png" },
+          { label: "Painel Interativo", caption: "Teste os filtros por canal, período e status, ordene a tabela e exporte o CSV filtrado diretamente no navegador (base demonstrativa inspirada em rotina real).", interactive: "indicadores-bi" },
+          { label: "Painel Consolidado", caption: "Visão consolidada gerada a partir da base demonstrativa de 4 canais (Excel + Power Query).", img: "assets/indicadores-bi-dashboard.png" },
           { label: "Power Query & Modelo", caption: "Fluxo de tratamento automático e modelo estrela com medidas DAX.", svg: VIEWS.bi_2 },
-          { label: "Planilha Base Excel", caption: "Base fictícia estruturada com validação de dados pronta para alimentação recorrente.", svg: VIEWS.bi_3 }
+          { label: "Planilha Base Excel", caption: "Planilha de entrada com validação de dados pronta para alimentação semanal.", svg: VIEWS.bi_3 }
         ],
-        result: "Reproduz com dados fictícios a integração que economizou cerca de 3 horas semanais na rotina operacional real.",
+        result: "Reproduz em painel interativo a lógica da integração que economizou cerca de 3 horas semanais na rotina real de monitoramento.",
         problem: "Consolidar manualmente horários, alterações e falhas de 4 canais públicos de TV em 8 relatórios semanais consumia horas repetitivas e abria margem para erro.",
         decisions: ["Planilha base padronizada em Excel com validação de entradas.", "Tratamento e tipagem automática no Power Query sem retrabalho manual.", "Modelo estrela no Power BI com medidas DAX de SLA e histórico semanal."],
         exampleTitle: "Exemplo da lógica aplicada",
         exampleCode: "Excel (fOcorrencias) → Power Query (padroniza data/hora/canal)\n→ Relação 1:N com dCalendario e dCanais\n→ SLA% = DIVIDE([Minutos Regulares], [Total Monitorado], 0)",
         tools: ["Excel", "Power Query", "Tabelas Dinâmicas", "Power BI", "Modelagem", "DAX"],
-        repoUrl: "#", demoUrl: "#", repoLabel: "Repositório", demoLabel: "Relatório"
+        repoUrl: "#", demoUrl: "#painel-interativo", repoLabel: "Repositório", demoLabel: "Testar painel"
       },
       {
         id: "processos-ia", tag: "Processos & IA", metricChip: "Rastreável",
         title: "Documentação de Processos e Versões",
-        shortDesc: "Fluxo integrado unindo Notion, GitHub e Google Drive, também conectado a agentes de IA com prompts reutilizáveis.",
+        shortDesc: "Organiza decisões e pendências no Notion, versões de código no GitHub e backups no Google Drive, com instruções reutilizáveis para agentes de IA.",
         stackShort: "Notion · GitHub · Drive · IA", cover: `<img src="assets/processos-versoes-fluxo.png" alt="Documentação de Processos e Versões" loading="lazy" />`,
         metrics: [{ val: "3 camadas", lbl: "Notion · GitHub · Drive" }, { val: "0 perda", lbl: "retomada rastreável" }, { val: "Prompts", lbl: "critérios fixos" }],
         slides: [
@@ -1985,7 +2277,7 @@
       {
         id: "estudio-1-clique", tag: "Automação Python", metricChip: "Fluxo em 1 clique",
         title: "Estúdio 1-Clique",
-        shortDesc: "Aplicativo desktop em Python que consolida extração de áudio, transcrição e organização automática dos arquivos gerados.",
+        shortDesc: "Programa desktop em Python que recebe um vídeo, extrai o áudio, transcreve o texto com Whisper e separa os arquivos em pastas com um clique.",
         stackShort: "Python · Whisper · Desktop", cover: `<img src="assets/estudio-1-clique-main.png" alt="Interface real do Estúdio 1-Clique" loading="lazy" />`,
         metrics: [{ val: "4 → 1 etapa", lbl: "pipeline unificado" }, { val: "100% local", lbl: "sem custo por uso" }, { val: "Pastas", lbl: "saída padronizada" }],
         slides: [
@@ -2005,7 +2297,7 @@
       {
         id: "flow-voice-lab", tag: "Extensão de Navegador", metricChip: "Docs no ar",
         title: "Flow Voice Lab",
-        shortDesc: "Extensão para organizar bibliotecas de vozes no Google Flow, resolver atalhos e manter catálogo sincronizado.",
+        shortDesc: "Extensão de navegador que guarda vozes do Google Flow por conta e aplica a voz certa automaticamente ao colar comandos com @atalho.",
         stackShort: "JavaScript · HTML/CSS · Banco Local", cover: `<img src="assets/flow-voice-lab-site.png" alt="Documentação pública do Flow Voice Lab" loading="lazy" />`,
         metrics: [{ val: "3 navegadores", lbl: "Edge · Firefox · Chrome" }, { val: "HTTPS ativo", lbl: "documentação no ar" }, { val: "Isolado", lbl: "catálogo por conta" }],
         slides: [
@@ -2026,7 +2318,7 @@
       {
         id: "extensoes-lote", tag: "Automação em Lote", metricChip: "2 extensões",
         title: "Flow Studio & GPT Image Studio",
-        shortDesc: "Extensões para enfileirar comandos em lote, gerenciar múltiplas áreas e salvar arquivos automaticamente em pastas.",
+        shortDesc: "Duas extensões (Flow Studio e GPT Image Studio) para mandar comandos em fila, trabalhar em várias áreas na mesma aba e salvar arquivos direto nas pastas do projeto.",
         stackShort: "JavaScript · Filas · Pastas Automáticas", cover: `<img src="assets/gpt-image-studio-real-bancada.png" alt="Captura real do GPT Image Studio no Microsoft Edge" loading="lazy" />`,
         metrics: [{ val: "Até 12 áreas", lbl: "na mesma aba" }, { val: "Pastas p/c/v", lbl: "salvamento automático" }, { val: "Fila segura", lbl: "sem duplicações" }],
         subtabs: [
@@ -2070,7 +2362,7 @@
       {
         id: "estudio-local", tag: "Aplicação Local", metricChip: "SQLite Local",
         title: "Estúdio Local (Gestão de Projetos)",
-        shortDesc: "Aplicação web local com banco SQLite para centralizar projetos, biblioteca de arquivos, histórico e backups portáteis.",
+        shortDesc: "Aplicação web local com banco SQLite para reunir projetos, arquivos de referência, histórico de execuções e exportar backups completos em ZIP.",
         stackShort: "JavaScript · Node · SQLite", cover: `<img src="assets/estudio-local-home.png" alt="Tela inicial do Estúdio Local" loading="lazy" />`,
         metrics: [{ val: "1 ambiente", lbl: "projetos e biblioteca" }, { val: "SQLite", lbl: "migrações versionadas" }, { val: "Backup ZIP", lbl: "exportação portátil" }],
         slides: [
@@ -2109,8 +2401,6 @@
     const closeCvBtn = document.getElementById("closeCvBtn");
     const mobileBackCvBtn = document.getElementById("mobileBackCvBtn");
     const printCvBtn = document.getElementById("printCvBtn");
-    const downloadCvBtn = document.getElementById("downloadCvBtn");
-    const modalDownloadCv = document.getElementById("modalDownloadCv");
 
     const lightbox = document.getElementById("lightbox");
     const lightboxStageWrap = document.getElementById("lightboxStageWrap");
@@ -2161,11 +2451,16 @@
     function buildActionLinks(p) {
       const repoExt = p.repoUrl && p.repoUrl.startsWith("http");
       const demoExt = p.demoUrl && p.demoUrl.startsWith("http");
-      const repoAttr = repoExt ? 'target="_blank" rel="noopener"' : 'data-toast="Link do repositório será conectado após saneamento."';
-      const demoAttr = demoExt ? 'target="_blank" rel="noopener"' : 'data-toast="Link da demonstração será conectado em seguida."';
+      const demoInteractive = p.demoUrl === "#painel-interativo";
+      const repoAttr = repoExt ? 'target="_blank" rel="noopener"' : 'data-toast="Repositório em preparação privada; detalhes e fluxo exibidos neste estudo de caso."';
+      const demoAttr = demoExt
+        ? 'target="_blank" rel="noopener"'
+        : demoInteractive
+          ? 'data-focus-interactive="1"'
+          : 'data-toast="Demonstração exibida nas capturas deste estudo de caso."';
       return `
         <a class="action-btn primary" href="${p.repoUrl}" ${repoAttr}>${GH_ICON}<span>${p.repoLabel}</span>${EXT_ICON}</a>
-        <a class="action-btn" href="${p.demoUrl}" ${demoAttr}><span>${p.demoLabel}</span>${EXT_ICON}</a>
+        <a class="action-btn" href="${p.demoUrl}" ${demoAttr}><span>${p.demoLabel}</span>${demoInteractive ? "" : EXT_ICON}</a>
       `;
     }
 
@@ -2174,6 +2469,14 @@
       root.querySelectorAll("a[data-toast]").forEach(a => a.addEventListener("click", e => {
         e.preventDefault();
         showToast(a.dataset.toast);
+      }));
+      root.querySelectorAll("a[data-focus-interactive]").forEach(a => a.addEventListener("click", e => {
+        e.preventDefault();
+        if (activeProject >= 0 && activeSlide !== 0) {
+          openProject(activeProject, activeSubtab, 0);
+        }
+        const mount = document.getElementById("kpiCanalSel");
+        if (mount) { mount.scrollIntoView({ behavior: "smooth", block: "center" }); mount.focus(); }
       }));
     }
 
@@ -2233,7 +2536,299 @@
       });
     }
 
+
+    // === Base demonstrativa inspirada em rotina real de monitoramento de 4 canais (12 semanas) ===
+    const KPI_CHANNELS = [
+      "Canal 01 · Sinal Nacional",
+      "Canal 02 · Regional RJ",
+      "Canal 03 · Educativo",
+      "Canal 04 · Legislativo"
+    ];
+    const KPI_RECORDS = [
+      { sem: "S01", data: "2026-07-06", canal: "Canal 01 · Sinal Nacional", minMon: 480, sla: 99.2, alt: 1, falhas: 0, consMin: 38, status: "No prazo", obs: "Ajuste pontual de boletim ao vivo" },
+      { sem: "S01", data: "2026-07-06", canal: "Canal 02 · Regional RJ",    minMon: 450, sla: 96.8, alt: 3, falhas: 1, consMin: 44, status: "Revisão",  obs: "Corte breve de áudio no bloco local" },
+      { sem: "S01", data: "2026-07-06", canal: "Canal 03 · Educativo",      minMon: 420, sla: 98.9, alt: 1, falhas: 0, consMin: 35, status: "No prazo", obs: "Grade regular sem desvios" },
+      { sem: "S01", data: "2026-07-06", canal: "Canal 04 · Legislativo",    minMon: 460, sla: 94.5, alt: 5, falhas: 1, consMin: 52, status: "Alerta SLA", obs: "Sessão plenária estendida" },
+      { sem: "S02", data: "2026-07-13", canal: "Canal 01 · Sinal Nacional", minMon: 480, sla: 99.4, alt: 1, falhas: 0, consMin: 36, status: "No prazo", obs: "Fechamento regular" },
+      { sem: "S02", data: "2026-07-13", canal: "Canal 02 · Regional RJ",    minMon: 450, sla: 97.6, alt: 2, falhas: 0, consMin: 40, status: "No prazo", obs: "Entrada antecipada de jornal local" },
+      { sem: "S02", data: "2026-07-13", canal: "Canal 03 · Educativo",      minMon: 420, sla: 99.1, alt: 0, falhas: 0, consMin: 32, status: "No prazo", obs: "Sem ocorrências" },
+      { sem: "S02", data: "2026-07-13", canal: "Canal 04 · Legislativo",    minMon: 460, sla: 96.2, alt: 3, falhas: 1, consMin: 46, status: "Revisão",  obs: "Reagendamento de audiência pública" },
+      { sem: "S03", data: "2026-07-20", canal: "Canal 01 · Sinal Nacional", minMon: 480, sla: 98.7, alt: 2, falhas: 0, consMin: 34, status: "No prazo", obs: "Cobertura especial vespertina" },
+      { sem: "S03", data: "2026-07-20", canal: "Canal 02 · Regional RJ",    minMon: 450, sla: 95.1, alt: 4, falhas: 2, consMin: 48, status: "Alerta SLA", obs: "Instabilidade de link externo" },
+      { sem: "S03", data: "2026-07-20", canal: "Canal 03 · Educativo",      minMon: 420, sla: 99.5, alt: 0, falhas: 0, consMin: 30, status: "No prazo", obs: "Sem ocorrências" },
+      { sem: "S03", data: "2026-07-20", canal: "Canal 04 · Legislativo",    minMon: 460, sla: 97.4, alt: 2, falhas: 0, consMin: 41, status: "No prazo", obs: "Pauta concluída no horário" },
+      { sem: "S04", data: "2026-07-27", canal: "Canal 01 · Sinal Nacional", minMon: 480, sla: 99.6, alt: 0, falhas: 0, consMin: 29, status: "No prazo", obs: "Padronização Power Query ativa" },
+      { sem: "S04", data: "2026-07-27", canal: "Canal 02 · Regional RJ",    minMon: 450, sla: 98.1, alt: 2, falhas: 0, consMin: 33, status: "No prazo", obs: "Validação automática de horários" },
+      { sem: "S04", data: "2026-07-27", canal: "Canal 03 · Educativo",      minMon: 420, sla: 98.8, alt: 1, falhas: 0, consMin: 28, status: "No prazo", obs: "Troca de reprise documentada" },
+      { sem: "S04", data: "2026-07-27", canal: "Canal 04 · Legislativo",    minMon: 460, sla: 96.9, alt: 3, falhas: 0, consMin: 36, status: "Revisão",  obs: "Atraso de 12 min em comissão" },
+      { sem: "S05", data: "2026-08-03", canal: "Canal 01 · Sinal Nacional", minMon: 480, sla: 99.1, alt: 1, falhas: 0, consMin: 26, status: "No prazo", obs: "Atualização em 1 clique no BI" },
+      { sem: "S05", data: "2026-08-03", canal: "Canal 02 · Regional RJ",    minMon: 450, sla: 97.9, alt: 2, falhas: 0, consMin: 29, status: "No prazo", obs: "Sem falhas técnicas" },
+      { sem: "S05", data: "2026-08-03", canal: "Canal 03 · Educativo",      minMon: 420, sla: 99.3, alt: 1, falhas: 0, consMin: 24, status: "No prazo", obs: "Fechamento antecipado" },
+      { sem: "S05", data: "2026-08-03", canal: "Canal 04 · Legislativo",    minMon: 460, sla: 94.8, alt: 5, falhas: 1, consMin: 38, status: "Alerta SLA", obs: "Votação extraordinária noturna" },
+      { sem: "S06", data: "2026-08-10", canal: "Canal 01 · Sinal Nacional", minMon: 480, sla: 99.5, alt: 0, falhas: 0, consMin: 23, status: "No prazo", obs: "Sem ocorrências" },
+      { sem: "S06", data: "2026-08-10", canal: "Canal 02 · Regional RJ",    minMon: 450, sla: 98.4, alt: 1, falhas: 0, consMin: 26, status: "No prazo", obs: "Boletim de trânsito estendido" },
+      { sem: "S06", data: "2026-08-10", canal: "Canal 03 · Educativo",      minMon: 420, sla: 99.0, alt: 1, falhas: 0, consMin: 22, status: "No prazo", obs: "Grade estável" },
+      { sem: "S06", data: "2026-08-10", canal: "Canal 04 · Legislativo",    minMon: 460, sla: 97.1, alt: 2, falhas: 0, consMin: 30, status: "No prazo", obs: "Ajuste registrado no log" },
+      { sem: "S07", data: "2026-08-17", canal: "Canal 01 · Sinal Nacional", minMon: 480, sla: 99.2, alt: 1, falhas: 0, consMin: 22, status: "No prazo", obs: "Fechamento regular" },
+      { sem: "S07", data: "2026-08-17", canal: "Canal 02 · Regional RJ",    minMon: 450, sla: 96.5, alt: 3, falhas: 1, consMin: 31, status: "Revisão",  obs: "Dessincronia de legenda corrigida" },
+      { sem: "S07", data: "2026-08-17", canal: "Canal 03 · Educativo",      minMon: 420, sla: 99.4, alt: 0, falhas: 0, consMin: 21, status: "No prazo", obs: "Sem ocorrências" },
+      { sem: "S07", data: "2026-08-17", canal: "Canal 04 · Legislativo",    minMon: 460, sla: 97.8, alt: 2, falhas: 0, consMin: 28, status: "No prazo", obs: "Relatório semanal validado" },
+      { sem: "S08", data: "2026-08-24", canal: "Canal 01 · Sinal Nacional", minMon: 480, sla: 99.6, alt: 0, falhas: 0, consMin: 20, status: "No prazo", obs: "Sem ocorrências" },
+      { sem: "S08", data: "2026-08-24", canal: "Canal 02 · Regional RJ",    minMon: 450, sla: 98.7, alt: 1, falhas: 0, consMin: 24, status: "No prazo", obs: "Grade regular" },
+      { sem: "S08", data: "2026-08-24", canal: "Canal 03 · Educativo",      minMon: 420, sla: 98.5, alt: 2, falhas: 0, consMin: 22, status: "No prazo", obs: "Mostra especial de documentários" },
+      { sem: "S08", data: "2026-08-24", canal: "Canal 04 · Legislativo",    minMon: 460, sla: 95.6, alt: 4, falhas: 1, consMin: 34, status: "Alerta SLA", obs: "Interrupção temporária de sinal" },
+      { sem: "S09", data: "2026-08-31", canal: "Canal 01 · Sinal Nacional", minMon: 480, sla: 99.3, alt: 1, falhas: 0, consMin: 19, status: "No prazo", obs: "Consolidação automática" },
+      { sem: "S09", data: "2026-08-31", canal: "Canal 02 · Regional RJ",    minMon: 450, sla: 98.2, alt: 2, falhas: 0, consMin: 23, status: "No prazo", obs: "Sem falhas técnicas" },
+      { sem: "S09", data: "2026-08-31", canal: "Canal 03 · Educativo",      minMon: 420, sla: 99.6, alt: 0, falhas: 0, consMin: 18, status: "No prazo", obs: "Sem ocorrências" },
+      { sem: "S09", data: "2026-08-31", canal: "Canal 04 · Legislativo",    minMon: 460, sla: 97.5, alt: 2, falhas: 0, consMin: 26, status: "No prazo", obs: "Pauta dentro do previsto" },
+      { sem: "S10", data: "2026-09-07", canal: "Canal 01 · Sinal Nacional", minMon: 480, sla: 98.9, alt: 2, falhas: 0, consMin: 20, status: "No prazo", obs: "Cobertura de feriado nacional" },
+      { sem: "S10", data: "2026-09-07", canal: "Canal 02 · Regional RJ",    minMon: 450, sla: 97.4, alt: 2, falhas: 0, consMin: 24, status: "No prazo", obs: "Programação especial de feriado" },
+      { sem: "S10", data: "2026-09-07", canal: "Canal 03 · Educativo",      minMon: 420, sla: 99.2, alt: 1, falhas: 0, consMin: 19, status: "No prazo", obs: "Grade regular" },
+      { sem: "S10", data: "2026-09-07", canal: "Canal 04 · Legislativo",    minMon: 460, sla: 98.1, alt: 1, falhas: 0, consMin: 24, status: "No prazo", obs: "Sem falhas técnicas" },
+      { sem: "S11", data: "2026-09-14", canal: "Canal 01 · Sinal Nacional", minMon: 480, sla: 99.5, alt: 0, falhas: 0, consMin: 18, status: "No prazo", obs: "Sem ocorrências" },
+      { sem: "S11", data: "2026-09-14", canal: "Canal 02 · Regional RJ",    minMon: 450, sla: 98.6, alt: 1, falhas: 0, consMin: 21, status: "No prazo", obs: "Fechamento no prazo" },
+      { sem: "S11", data: "2026-09-14", canal: "Canal 03 · Educativo",      minMon: 420, sla: 97.2, alt: 2, falhas: 1, consMin: 25, status: "Revisão",  obs: "Microqueda de áudio na madrugada" },
+      { sem: "S11", data: "2026-09-14", canal: "Canal 04 · Legislativo",    minMon: 460, sla: 97.9, alt: 2, falhas: 0, consMin: 24, status: "No prazo", obs: "Sessão encerrada no horário" },
+      { sem: "S12", data: "2026-09-21", canal: "Canal 01 · Sinal Nacional", minMon: 480, sla: 99.7, alt: 0, falhas: 0, consMin: 17, status: "No prazo", obs: "Melhor marca do trimestre" },
+      { sem: "S12", data: "2026-09-21", canal: "Canal 02 · Regional RJ",    minMon: 450, sla: 98.9, alt: 1, falhas: 0, consMin: 20, status: "No prazo", obs: "Relatório consolidado em 20 min" },
+      { sem: "S12", data: "2026-09-21", canal: "Canal 03 · Educativo",      minMon: 420, sla: 99.4, alt: 0, falhas: 0, consMin: 18, status: "No prazo", obs: "Sem ocorrências" },
+      { sem: "S12", data: "2026-09-21", canal: "Canal 04 · Legislativo",    minMon: 460, sla: 98.3, alt: 1, falhas: 0, consMin: 22, status: "No prazo", obs: "Fechamento trimestral completo" }
+    ];
+
+    const kpiState = {
+      canal: "all",
+      periodo: "all",
+      status: "all",
+      query: "",
+      sortKey: "sem",
+      sortDir: "desc"
+    };
+
+    function getFilteredKpiRows() {
+      const q = kpiState.query.trim().toLowerCase();
+      const rows = KPI_RECORDS.filter(r => {
+        if (kpiState.canal !== "all" && r.canal !== kpiState.canal) return false;
+        if (kpiState.status !== "all" && r.status !== kpiState.status) return false;
+        if (kpiState.periodo === "s1_4" && Number(r.sem.slice(1)) > 4) return false;
+        if (kpiState.periodo === "s5_8" && (Number(r.sem.slice(1)) < 5 || Number(r.sem.slice(1)) > 8)) return false;
+        if (kpiState.periodo === "s9_12" && Number(r.sem.slice(1)) < 9) return false;
+        if (q && !(r.sem.toLowerCase().includes(q) || r.canal.toLowerCase().includes(q) || r.obs.toLowerCase().includes(q) || r.status.toLowerCase().includes(q))) return false;
+        return true;
+      });
+      const dir = kpiState.sortDir === "asc" ? 1 : -1;
+      rows.sort((a, b) => {
+        const va = a[kpiState.sortKey], vb = b[kpiState.sortKey];
+        if (typeof va === "number" && typeof vb === "number") return (va - vb) * dir;
+        return String(va).localeCompare(String(vb), "pt-BR") * dir;
+      });
+      return rows;
+    }
+
+    function exportKpiCsv(rows) {
+      const header = ["Semana", "Data", "Canal", "MinutosMonitorados", "SLAPct", "AlteracoesGrade", "FalhasTecnicas", "TempoConsolidacaoMin", "Status", "Observacao"];
+      const lines = [header.join(";")].concat(rows.map(r => [
+        r.sem, r.data, r.canal, r.minMon, r.sla.toFixed(1).replace(".", ","), r.alt, r.falhas, r.consMin, r.status, r.obs.replace(/;/g, ",")
+      ].join(";")));
+      const blob = new Blob(["\uFEFF" + lines.join("\r\n")], { type: "text/csv;charset=utf-8;" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = "indicadores-operacionais-filtrado.csv";
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      setTimeout(() => URL.revokeObjectURL(url), 1000);
+      showToast(`CSV exportado (${rows.length} registros).`);
+    }
+
+    function renderKpiDashboard(container) {
+      if (!container) return;
+      const rows = getFilteredKpiRows();
+      const count = rows.length;
+      const avgSla = count ? rows.reduce((s, r) => s + r.sla, 0) / count : 0;
+      const totalAlt = rows.reduce((s, r) => s + r.alt, 0);
+      const totalFalhas = rows.reduce((s, r) => s + r.falhas, 0);
+      const avgCons = count ? Math.round(rows.reduce((s, r) => s + r.consMin, 0) / count) : 0;
+      const slaClass = count === 0 ? "" : (avgSla >= 98 ? "is-ok" : avgSla >= 96.5 ? "is-warn" : "is-err");
+
+      const byChannel = KPI_CHANNELS.map(ch => {
+        const subset = rows.filter(r => r.canal === ch);
+        const chSla = subset.length ? subset.reduce((s, r) => s + r.sla, 0) / subset.length : 0;
+        const chFalhas = subset.reduce((s, r) => s + r.falhas, 0);
+        return { ch, n: subset.length, sla: chSla, falhas: chFalhas };
+      });
+
+      const sortArrow = (k) => kpiState.sortKey === k ? (kpiState.sortDir === "asc" ? "↑" : "↓") : "↕";
+      const badgeCls = (st) => st === "No prazo" ? "ok" : st === "Revisão" ? "warn" : "err";
+
+      container.innerHTML = `
+        <div class="kpi-app" id="kpiApp">
+          <div class="kpi-head">
+            <div>
+              <div class="kpi-head-title">Monitoramento Operacional — 4 Canais (12 semanas)</div>
+              <div class="kpi-head-note">Base demonstrativa modelada sobre rotina real de grade, ocorrências e consolidação semanal.</div>
+            </div>
+            <div class="kpi-head-actions">
+              <button type="button" class="kpi-btn" id="kpiResetBtn">Limpar filtros</button>
+              <button type="button" class="kpi-btn primary" id="kpiExportBtn">Exportar CSV (${count})</button>
+            </div>
+          </div>
+
+          <div class="kpi-filters">
+            <div class="kpi-field">
+              <label for="kpiCanalSel">Canal</label>
+              <select id="kpiCanalSel">
+                <option value="all">Todos os 4 canais</option>
+                ${KPI_CHANNELS.map(ch => `<option value="${ch}" ${kpiState.canal === ch ? "selected" : ""}>${ch}</option>`).join("")}
+              </select>
+            </div>
+            <div class="kpi-field">
+              <label for="kpiPerSel">Período</label>
+              <select id="kpiPerSel">
+                <option value="all" ${kpiState.periodo === "all" ? "selected" : ""}>Todas (S01–S12)</option>
+                <option value="s1_4" ${kpiState.periodo === "s1_4" ? "selected" : ""}>Mês 1 (S01–S04 · manual)</option>
+                <option value="s5_8" ${kpiState.periodo === "s5_8" ? "selected" : ""}>Mês 2 (S05–S08 · ETL)</option>
+                <option value="s9_12" ${kpiState.periodo === "s9_12" ? "selected" : ""}>Mês 3 (S09–S12 · estável)</option>
+              </select>
+            </div>
+            <div class="kpi-field">
+              <label for="kpiStatusSel">Status</label>
+              <select id="kpiStatusSel">
+                <option value="all" ${kpiState.status === "all" ? "selected" : ""}>Todos os status</option>
+                <option value="No prazo" ${kpiState.status === "No prazo" ? "selected" : ""}>No prazo</option>
+                <option value="Revisão" ${kpiState.status === "Revisão" ? "selected" : ""}>Revisão</option>
+                <option value="Alerta SLA" ${kpiState.status === "Alerta SLA" ? "selected" : ""}>Alerta SLA</option>
+              </select>
+            </div>
+            <div class="kpi-field">
+              <label for="kpiSearchInp">Buscar ocorrência</label>
+              <input id="kpiSearchInp" type="search" placeholder="Ex.: áudio, plenária, S12" value="${kpiState.query.replace(/"/g, "&quot;")}" />
+            </div>
+          </div>
+
+          <div class="kpi-summary">
+            <div class="kpi-stat ${slaClass}">
+              <span class="kpi-stat-lbl">SLA médio de grade</span>
+              <span class="kpi-stat-val">${count ? avgSla.toFixed(1).replace(".", ",") + "%" : "—"}</span>
+              <span class="kpi-stat-sub">Meta operacional: 98,0%</span>
+            </div>
+            <div class="kpi-stat">
+              <span class="kpi-stat-lbl">Alterações de grade</span>
+              <span class="kpi-stat-val">${totalAlt}</span>
+              <span class="kpi-stat-sub">${count} registros filtrados</span>
+            </div>
+            <div class="kpi-stat ${totalFalhas > 3 ? "is-err" : totalFalhas > 0 ? "is-warn" : "is-ok"}">
+              <span class="kpi-stat-lbl">Falhas técnicas</span>
+              <span class="kpi-stat-val">${totalFalhas}</span>
+              <span class="kpi-stat-sub">Áudio, link ou sinal</span>
+            </div>
+            <div class="kpi-stat">
+              <span class="kpi-stat-lbl">Fechamento médio</span>
+              <span class="kpi-stat-val">${count ? avgCons + " min" : "—"}</span>
+              <span class="kpi-stat-sub">Queda de 39→20 min com ETL</span>
+            </div>
+          </div>
+
+          <div class="kpi-bars">
+            <div class="kpi-bars-title">
+              <span>SLA médio por canal (escala 90% a 100%)</span>
+              <span>${count} / ${KPI_RECORDS.length} registros</span>
+            </div>
+            ${byChannel.map(b => {
+              const pct = b.n ? Math.max(4, Math.min(100, ((b.sla - 90) / 10) * 100)) : 0;
+              const cls = !b.n ? "" : (b.sla >= 98 ? "is-ok" : b.sla >= 96.5 ? "is-warn" : "is-err");
+              return `
+                <div class="kpi-bar-row">
+                  <span class="kpi-bar-name" title="${b.ch}">${b.ch}</span>
+                  <div class="kpi-bar-track"><div class="kpi-bar-fill ${cls}" style="width:${pct.toFixed(1)}%"></div></div>
+                  <span class="kpi-bar-meta">${b.n ? b.sla.toFixed(1).replace(".", ",") + "% · " + b.falhas + " falha(s)" : "sem dados"}</span>
+                </div>
+              `;
+            }).join("")}
+          </div>
+
+          <div class="kpi-table-wrap">
+            ${count === 0 ? `<div class="kpi-empty">Nenhum registro encontrado com os filtros atuais. Clique em "Limpar filtros" para ver as 12 semanas.</div>` : `
+              <table class="kpi-table">
+                <thead>
+                  <tr>
+                    <th><button type="button" data-sort="sem">Sem. ${sortArrow("sem")}</button></th>
+                    <th><button type="button" data-sort="canal">Canal ${sortArrow("canal")}</button></th>
+                    <th class="num"><button type="button" data-sort="sla">SLA ${sortArrow("sla")}</button></th>
+                    <th class="num"><button type="button" data-sort="alt">Alt. ${sortArrow("alt")}</button></th>
+                    <th class="num"><button type="button" data-sort="falhas">Falhas ${sortArrow("falhas")}</button></th>
+                    <th class="num"><button type="button" data-sort="consMin">Fech. ${sortArrow("consMin")}</button></th>
+                    <th><button type="button" data-sort="status">Status ${sortArrow("status")}</button></th>
+                    <th>Registro</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  ${rows.map(r => `
+                    <tr>
+                      <td>${r.sem}</td>
+                      <td>${r.canal}</td>
+                      <td class="num">${r.sla.toFixed(1).replace(".", ",")}%</td>
+                      <td class="num">${r.alt}</td>
+                      <td class="num">${r.falhas}</td>
+                      <td class="num">${r.consMin}m</td>
+                      <td><span class="kpi-badge ${badgeCls(r.status)}">${r.status}</span></td>
+                      <td>${r.obs}</td>
+                    </tr>
+                  `).join("")}
+                </tbody>
+              </table>
+            `}
+          </div>
+        </div>
+      `;
+
+      const canalSel = container.querySelector("#kpiCanalSel");
+      const perSel = container.querySelector("#kpiPerSel");
+      const statusSel = container.querySelector("#kpiStatusSel");
+      const searchInp = container.querySelector("#kpiSearchInp");
+      const resetBtn = container.querySelector("#kpiResetBtn");
+      const exportBtn = container.querySelector("#kpiExportBtn");
+
+      canalSel.addEventListener("change", e => { kpiState.canal = e.target.value; renderKpiDashboard(container); });
+      perSel.addEventListener("change", e => { kpiState.periodo = e.target.value; renderKpiDashboard(container); });
+      statusSel.addEventListener("change", e => { kpiState.status = e.target.value; renderKpiDashboard(container); });
+      searchInp.addEventListener("input", e => {
+        const pos = e.target.selectionStart;
+        kpiState.query = e.target.value;
+        renderKpiDashboard(container);
+        const nextInp = container.querySelector("#kpiSearchInp");
+        if (nextInp) { nextInp.focus(); nextInp.setSelectionRange(pos, pos); }
+      });
+      resetBtn.addEventListener("click", () => {
+        kpiState.canal = "all"; kpiState.periodo = "all"; kpiState.status = "all"; kpiState.query = "";
+        kpiState.sortKey = "sem"; kpiState.sortDir = "desc";
+        renderKpiDashboard(container);
+      });
+      exportBtn.addEventListener("click", () => {
+        if (!rows.length) { showToast("Nenhum registro filtrado para exportar."); return; }
+        exportKpiCsv(rows);
+      });
+      container.querySelectorAll("th button[data-sort]").forEach(btn => {
+        btn.addEventListener("click", () => {
+          const k = btn.dataset.sort;
+          if (kpiState.sortKey === k) {
+            kpiState.sortDir = kpiState.sortDir === "asc" ? "desc" : "asc";
+          } else {
+            kpiState.sortKey = k;
+            kpiState.sortDir = (k === "sem" || k === "sla") ? "desc" : "asc";
+          }
+          renderKpiDashboard(container);
+        });
+      });
+    }
+
     function renderSlideMedia(slide, mode = "stage") {
+      if (slide.interactive === "indicadores-bi") {
+        if (mode === "thumb") {
+          return `<img src="assets/indicadores-bi-dashboard.png" alt="Painel Interativo" loading="lazy" /><span class="thumb-vid-badge">Interativo</span>`;
+        }
+        return `<div id="kpiInteractiveMount"></div>`;
+      }
       if (slide.video && (mode === "stage" || mode === "lightbox")) {
         const ctrls = mode === "lightbox" ? " controls" : "";
         return `<video src="${slide.video}" poster="${slide.poster || ""}" autoplay muted loop playsinline preload="metadata"${ctrls}></video>`;
@@ -2287,11 +2882,11 @@
       modalSplit.innerHTML = `
         <div class="modal-visual-pane">
           ${subtabsHtml}
-          <div class="stage-wrap">
+          <div class="stage-wrap ${slide.interactive ? "is-interactive" : ""}">
             
             <span class="stage-badge-count">${activeSlide + 1} / ${slides.length}</span>
             <button type="button" class="gal-arrow prev" id="galPrev" aria-label="Imagem anterior">‹</button>
-            <div class="stage-media" id="stageMedia" title="Clique para ampliar">${renderSlideMedia(slide, "stage")}</div>
+            <div class="stage-media" id="stageMedia" ${slide.interactive ? "" : 'title="Clique para ampliar"'}>${renderSlideMedia(slide, "stage")}</div>
             <button type="button" class="gal-arrow next" id="galNext" aria-label="Próxima imagem">›</button>
             <button type="button" class="stage-zoom-btn" id="stageZoom" title="Ampliar imagem" aria-label="Ampliar imagem">${ZOOM_ICON}</button>
           </div>
@@ -2331,12 +2926,16 @@
       document.getElementById("galMobPrev").addEventListener("click", () => swapSlide(-1));
       document.getElementById("galMobNext").addEventListener("click", () => swapSlide(1));
       const stageMedia = document.getElementById("stageMedia");
-      stageMedia.addEventListener("click", () => openLightbox());
-      document.getElementById("stageZoom").addEventListener("click", () => openLightbox());
-      bindHorizontalSwipe(stageMedia,
-        () => openProject(activeProject, activeSubtab, activeSlide + 1),
-        () => openProject(activeProject, activeSubtab, activeSlide - 1)
-      );
+      if (slide.interactive === "indicadores-bi") {
+        renderKpiDashboard(document.getElementById("kpiInteractiveMount"));
+      } else {
+        stageMedia.addEventListener("click", () => openLightbox());
+        document.getElementById("stageZoom").addEventListener("click", () => openLightbox());
+        bindHorizontalSwipe(stageMedia,
+          () => openProject(activeProject, activeSubtab, activeSlide + 1),
+          () => openProject(activeProject, activeSubtab, activeSlide - 1)
+        );
+      }
 
       modalSplit.querySelectorAll(".subtab").forEach(b => b.addEventListener("click", () => openProject(activeProject, Number(b.dataset.sub), 0)));
       modalSplit.querySelectorAll(".thumb-btn").forEach(b => b.addEventListener("click", () => openProject(activeProject, activeSubtab, Number(b.dataset.slide))));
@@ -2511,20 +3110,8 @@
     });
 
     const SITE_LINKS = {
-      cvPdfUrl: "Caio-Correia-Curriculo-v8.pdf",
-      cvPdfFilename: "Caio-Correia-Curriculo-v8.pdf",
       projectBaseUrl: window.location.origin + window.location.pathname
     };
-    [downloadCvBtn, modalDownloadCv].forEach(el => {
-      if (!el) return;
-      el.href = SITE_LINKS.cvPdfUrl;
-      el.setAttribute("download", SITE_LINKS.cvPdfFilename);
-      el.addEventListener("click", () => {
-        if (window.location.protocol === "file:") {
-          showToast("Coloque Caio-Correia-Curriculo-v8.pdf na mesma pasta ou use Imprimir / PDF.");
-        }
-      });
-    });
 
     copyEmailBtn.addEventListener("click", () => copyText("caionunes678@gmail.com", "E-mail"));
     copyPhoneBtn.addEventListener("click", () => copyText("(21) 98662-0788", "WhatsApp"));
@@ -2582,7 +3169,9 @@
         return;
       }
       if (activeProject === -1) return;
+      const tag = (e.target && e.target.tagName) ? e.target.tagName.toUpperCase() : "";
       if (e.key === "Escape") requestCloseProject();
+      if (tag === "INPUT" || tag === "SELECT" || tag === "TEXTAREA") return;
       if (e.key === "ArrowLeft") openProject(activeProject, activeSubtab, activeSlide - 1);
       if (e.key === "ArrowRight") openProject(activeProject, activeSubtab, activeSlide + 1);
     });
