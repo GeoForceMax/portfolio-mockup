@@ -1,4 +1,5 @@
-/* O que a janela mostra de cada projeto: imagens { img, size, alt, label, caption }
+/* O que a janela mostra de cada projeto: imagens { img, size, alt, label, caption },
+   vídeos { video, thumb, size, alt, label, caption }
    ou, enquanto não há captura real, um quadro { html, caption }. */
 const flow = (items, extra = "") => `<ol class="flow ${extra}">${items.map(([h, t]) => `<li><h3>${h}</h3><p>${t}</p></li>`).join("")}</ol>`;
 const fileBox = (name, text) => `<div class="file panel"><h3>${name}</h3><pre>${esc(text)}</pre></div>`;
@@ -9,7 +10,9 @@ const STAGES = {
     { label: "Power BI", img: "power-bi-painel.png", size: [2360, 1290], alt: "Relatório no Power BI com os quatro totais, gráficos por semana e por canal e a tabela de registros", caption: "Os mesmos dados no Power BI, com medidas em DAX: os totais batem com os do painel." }
   ],
   desktop: () => [
-    { label: "Programa", img: "estudio-1-clique-resultado.png", size: [1260, 860], alt: "Janela do Estúdio 1-Clique depois de transcrever um vídeo fictício", caption: "Tudo roda no próprio computador, sem enviar o vídeo a nenhum serviço." }
+    { label: "Programa", img: "estudio-1-clique-resultado.png", size: [1260, 860], alt: "Janela do Estúdio 1-Clique com as quatro ações marcadas e concluídas", caption: "Quatro ações marcadas e um comando: o programa terminou em 21 segundos, sem enviar o vídeo a nenhum serviço." },
+    { label: "Vídeo de entrada", video: "estudio-1-clique-video.mp4", thumb: "estudio-1-clique-video.jpg", size: [1280, 720], alt: "Vídeo de uma reunião de trabalho com uma pessoa falando para a equipe", caption: "O vídeo usado no teste. Reunião fictícia, gerada por IA." },
+    { label: "Pasta gerada", img: "estudio-1-clique-pasta.png", size: [1045, 482], alt: "Pasta com o vídeo, o áudio, a voz limpa, duas legendas, a transcrição e o último quadro", caption: "Na mesma pasta do vídeo: áudio, voz limpa, duas legendas, transcrição e último quadro." }
   ],
   process: () => [
     { caption: "Exemplo montado com dados fictícios.", html: flow([

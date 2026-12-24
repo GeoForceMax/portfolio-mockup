@@ -2,6 +2,10 @@
 
 Formato baseado em [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/).
 
+## [v47] - 2026-12-24
+- Estúdio 1-Clique: três visões na mesma tela (programa, vídeo de entrada e pasta gerada), com um teste novo sobre um vídeo de reunião fictício gerado por IA.
+- A galeria aceita vídeo.
+
 ## [v46] - 2026-12-24
 - Azul volta a ser a cor do site; um botão no topo troca para o verde.
 - Janela do projeto: repositório e link na barra de cima, setas junto do nome, fechar no canto.

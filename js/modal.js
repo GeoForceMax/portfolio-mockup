@@ -31,14 +31,13 @@ const outputHtml = o => `<section class="case-output"><h2>${o.title}</h2>${fileB
 
 function stageHtml(slides) {
   const s = slides[0];
-  if (!s.img && !s.live) return `<div class="case-stage"><div class="media-html">${s.html}</div><p class="media-caption">${s.caption}</p></div>`;
+  if (!s.img && !s.video && !s.live) return `<div class="case-stage"><div class="media-html">${s.html}</div><p class="media-caption">${s.caption}</p></div>`;
   const many = slides.length > 1;
-  const nav = (step, label, icon) => `<button type="button" class="img-nav ${step < 0 ? "prev" : "next"}" data-step="${step}" aria-label="${label}">${icon}</button>`;
   return `<div class="case-stage">
     ${s.live ? `<div class="dash-slot"></div>` : ""}
     <div class="media">
       <img tabindex="0" role="button" />
-      ${many && !s.live ? nav(-1, "Imagem anterior", ICON.prev) + nav(1, "Próxima imagem", ICON.next) : ""}
+      ${slides.some(x => x.video) ? `<video controls playsinline preload="metadata" hidden></video>` : ""}
     </div>
     <p class="media-caption"></p>
     ${many ? `<div class="thumbs" role="group" aria-label="Visões do projeto">${slides.map((x, i) => `<button type="button" class="thumb" data-slide="${i}" ><img src="assets/${x.thumb || x.img}" alt="" /><span>${x.label}</span></button>`).join("")}</div>` : ""}
@@ -50,16 +49,23 @@ function bindGallery(slides) {
   if (!img) return;
   let at = 0;
   const show = i => {
-    at = (i + slides.length) % slides.length;
+    at = i;
     const s = slides[at], caption = $(".media-caption", projectDlg), slot = $(".dash-slot", projectDlg);
     if (slot) slot.hidden = !s.live;
     img.parentElement.hidden = !!s.live;
-    if (!s.live) {
+    img.hidden = !!s.video;
+    const video = $(".media video", projectDlg);
+    if (video) {
+      video.hidden = !s.video;
+      if (!s.video) video.pause();
+      else { video.src = "assets/" + s.video; video.poster = "assets/" + s.thumb; video.setAttribute("aria-label", s.alt); }
+    }
+    if (s.img) {
       img.src = "assets/" + s.img;
       img.alt = s.alt;
       img.setAttribute("aria-label", "Ampliar imagem: " + s.alt);
-      if (s.size) img.parentElement.style.setProperty("--ratio", s.size[0] / s.size[1]);
     }
+    if (s.size) img.parentElement.style.setProperty("--ratio", s.size[0] / s.size[1]);
     caption.textContent = s.caption;
     caption.hidden = !s.caption;
     if (s.live) drawResults(); // só com o painel visível e a imagem fora dá para medir
@@ -67,7 +73,6 @@ function bindGallery(slides) {
   };
   img.addEventListener("click", () => openZoom(img));
   img.addEventListener("keydown", e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); openZoom(img); } });
-  projectDlg.querySelectorAll("[data-step]").forEach(b => b.onclick = () => show(at + +b.dataset.step));
   projectDlg.querySelectorAll("[data-slide]").forEach(b => b.onclick = () => show(+b.dataset.slide));
   show(0);
 }
@@ -78,7 +83,7 @@ function renderProject(p) {
   const dash = p.stage === "dashboard";
   const size = slides[0].size;
   const kind = dash ? " is-dash" : size ? " has-image" : "";
-  const style = size ? ` style="--ratio:${size[0] / size[1]};--thumbs:${slides.length > 1 ? "84px" : "0px"}"` : "";
+  const style = size ? ` style="--ratio:${size[0] / size[1]};--thumbs:${slides.length > 1 ? "100px" : "0px"}"` : "";
   const extra = dash ? formulaHtml() : p.output ? outputHtml(p.output) : "";
   projectDlg.innerHTML = `
     <article class="case${kind}"${style}>
@@ -113,7 +118,7 @@ projectDlg.addEventListener("cancel", e => { e.preventDefault(); closeProject();
 projectDlg.addEventListener("click", e => { if (e.target === projectDlg) closeProject(); });
 projectDlg.addEventListener("keydown", e => {
   if (e.altKey || e.ctrlKey || e.metaKey || (e.key !== "ArrowLeft" && e.key !== "ArrowRight")) return;
-  if (e.target.closest("input, select")) return;
+  if (e.target.closest("input, select, video")) return;
   e.preventDefault();
   goProject(e.key === "ArrowLeft" ? -1 : 1);
 });

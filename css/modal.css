@@ -49,10 +49,7 @@ dialog::backdrop { background: rgba(8, 10, 12, .8); }
 
 .media { position: relative; width: 100%; aspect-ratio: var(--ratio); }
 .media > img { width: 100%; height: 100%; object-fit: contain; border-radius: var(--r1); cursor: zoom-in; }
-.img-nav { position: absolute; top: 50%; translate: 0 -50%; width: 44px; height: 44px; display: grid; place-items: center; border: 1px solid var(--control); border-radius: 50%; background: var(--surface); color: var(--text); cursor: pointer; box-shadow: var(--shadow); }
-.img-nav:hover { border-color: var(--accent); background: var(--accent); color: var(--on-accent); }
-.img-nav.prev { left: var(--s2); }
-.img-nav.next { right: var(--s2); }
+.media > video { width: 100%; height: 100%; background: #000; border-radius: var(--r1); }
 .media-caption { text-align: center; color: var(--muted); font-size: 13px; }
 .thumbs { display: flex; justify-content: center; gap: var(--s2); }
 .thumb { display: flex; flex-direction: column; gap: 2px; width: 112px; padding: 3px; color: var(--text); font: inherit; font-size: 12px; font-weight: 600; border: 2px solid var(--line); border-radius: var(--r1); background: var(--surface); cursor: pointer; }
@@ -85,6 +82,7 @@ pre { font: 13px/1.6 ui-monospace, "Cascadia Code", Consolas, monospace; white-s
   .case-head { position: sticky; top: 0; z-index: 4; background: var(--surface); grid-template-columns: 1fr auto; grid-template-areas: "actions close" "nav nav"; gap: var(--s2); padding: var(--s2); }
   .case-nav { justify-content: space-between; }
   .is-dash .thumbs { order: -1; }
+  .thumb { flex: 1 1 0; width: auto; min-width: 0; max-width: 128px; }
   .head-actions .btn { width: auto; padding: 0 var(--s3); }
   .head-actions .btn span { display: inline; }
   .case-title { flex: 1; width: auto; }
