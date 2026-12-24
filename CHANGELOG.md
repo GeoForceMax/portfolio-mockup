@@ -6,7 +6,7 @@ Formato baseado em [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/).
 
 - Uma moldura só para os seis projetos, sem mudar de tamanho entre projeto, imagem ou vídeo.
 - Setas para trocar de imagem, na janela do projeto e na imagem ampliada.
-- Processos: pedido, resposta e fechamento em telas inteiras, sem rolagem; IA e fechamento por último.
+- Processos: conversa com a IA num print único e fechamento em duas telas, sem rolagem; IA e fechamento por último.
 - Três fatos de cada projeto também dentro da janela; texto lateral maior.
 
 ## v48 (2026-12-24)

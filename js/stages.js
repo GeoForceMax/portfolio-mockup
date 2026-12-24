@@ -18,8 +18,7 @@ const STAGES = {
     { label: "Notion", img: "processos-notion.png", size: [1600, 1000], alt: "Página no Notion com a versão vigente, a próxima ação e o quadro de entregas", caption: "Notion guarda o estado: versão vigente, próxima ação e quadro de entregas." },
     { label: "GitHub", img: "processos-github.png", size: [1600, 1000], alt: "Repositório no GitHub com selos de versão e o painel de indicadores no README", caption: "GitHub guarda o código que calcula os números e o histórico das versões." },
     { label: "Drive", img: "processos-drive.png", size: [1600, 1000], alt: "Pasta da versão 1.4.0 no Google Drive com documento, painel, planilha e relatório em PDF", caption: "Drive guarda cada versão fechada com os arquivos dela." },
-    { label: "Pedido", img: "processos-pedido.png", size: [1600, 1000], alt: "Pedido no ChatGPT para ler Notion, GitHub e Drive e registrar o fechamento", caption: "O pedido à IA: ler as três fontes, executar a próxima ação e registrar." },
-    { label: "Resposta", img: "processos-resposta.png", size: [1600, 1000], alt: "Resposta do ChatGPT com o que foi lido em cada fonte e o que foi registrado", caption: "A resposta: o que a IA leu em cada fonte e o que registrou." },
+    { label: "IA", img: "processos-conversa.png", size: [2200, 2170], alt: "Conversa no ChatGPT: o pedido para ler Notion, GitHub e Drive e a resposta com o que foi lido e registrado", caption: "A conversa inteira: o pedido à IA e o que ela leu e registrou." },
     { label: "Alertas", img: "processos-alertas.png", size: [1600, 1000], alt: "Documento de fechamento do trimestre, com o resultado e os quatro alertas de SLA", caption: "O documento que a IA entregou: resultado e os quatro alertas." },
     { label: "Ações", img: "processos-acoes.png", size: [1600, 1000], alt: "Segunda parte do fechamento, com uma ação por canal e a próxima ação", caption: "Uma ação por canal, a próxima ação e a fonte dos dados." }
   ],
