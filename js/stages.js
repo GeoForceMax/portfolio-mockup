@@ -19,7 +19,7 @@ const STAGES = {
     { label: "GitHub", img: "processos-github.png", size: [2000, 1594], alt: "Repositório no GitHub com as pastas de código, testes e procedimento e o selo de conferência aprovada", caption: "Código, testes e procedimento no repositório, com a conferência automática aprovada." },
     { label: "Drive", img: "processos-drive.png", size: [2000, 874], alt: "Pasta no Google Drive com as doze fichas semanais em PDF", caption: "Drive guarda cada versão fechada, aqui as doze fichas semanais." },
     { label: "IA", img: "processos-conversa.png", size: [2200, 2170], alt: "Conversa no ChatGPT: o pedido para ler Notion, GitHub e Drive e a resposta com o que foi lido e registrado", caption: "A conversa inteira: o pedido à IA e o que ela leu e registrou." },
-    { label: "Fechamento", img: "processos-fechamento.png", size: [2000, 1391], alt: "Documento de fechamento do trimestre com os quatro alertas de SLA, uma ação por canal e a próxima ação", caption: "O documento que a IA entregou: alertas, uma ação por canal e a próxima ação." }
+    { label: "Fechamento", img: "processos-fechamento.png", size: [2000, 2570], alt: "Plano de ação da versão 1.5.0 para Regional RJ e Legislativo, com diagnóstico, responsáveis, prazos e próxima ação", caption: "O documento que a IA entregou na última versão: diagnóstico, plano por canal e próxima ação." }
   ],
   voice: () => [
     { caption: "Antes e depois do mesmo passo, em cada cena.", html: fileBox("Sem a extensão", "abrir o menu de vozes\nprocurar a voz certa\nconferir a conta\nrepetir em cada cena")
