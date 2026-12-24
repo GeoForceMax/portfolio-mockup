@@ -2,6 +2,11 @@
 
 Formato baseado em [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/).
 
+## v48 (2026-12-24)
+
+- Processos: ciclo real entre Notion, IA, Drive e GitHub, com galeria de cinco capturas e capa nova.
+- Textos sem rótulo de demonstração.
+
 ## [v47] - 2026-12-24
 - Estúdio 1-Clique: três visões na mesma tela (programa, vídeo de entrada e pasta gerada), com um teste novo sobre um vídeo de reunião online gerado por IA.
 - A galeria aceita vídeo.
@@ -78,7 +83,7 @@ Formato baseado em [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/).
 ## [v39] - 2026-12-23
 
 ### Alterado
-- `cover-processos.png` atualizada para vitrine Bento em 4 camadas .
+- `cover-processos.png` atualizada para vitrine Bento em 4 camadas.
 
 ## [v38] - 2026-12-23
 

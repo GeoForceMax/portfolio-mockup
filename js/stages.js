@@ -15,7 +15,7 @@ const STAGES = {
     { label: "Pasta gerada", img: "estudio-1-clique-pasta.png", size: [1260, 860], alt: "Pasta com o vídeo, o áudio, a voz limpa, duas legendas, a transcrição e o último quadro", caption: "Na mesma pasta do vídeo: áudio, voz limpa, duas legendas, transcrição e último quadro." }
   ],
   process: () => [
-    { label: "Notion", img: "processos-notion.png", size: [1600, 1000], alt: "Página no Notion com a versão vigente, a próxima ação e o quadro de entregas", caption: "Notion guarda o estado: versão vigente, entregas, decisões e prompts." },
+    { label: "Notion", img: "processos-notion.png", size: [1600, 1000], alt: "Página no Notion com a versão vigente, a próxima ação e o quadro de entregas", caption: "Notion guarda o estado: versão vigente, próxima ação e quadro de entregas." },
     { label: "IA", img: "processos-ia.png", size: [1600, 1000], alt: "Pedido no ChatGPT para ler Notion, GitHub e Drive, e a resposta com o que foi lido e registrado", caption: "A IA lê as três fontes, executa a pendência e registra o que fez." },
     { label: "Fechamento", img: "processos-fechamento.png", size: [1600, 1000], alt: "Documento de fechamento do trimestre com os quatro alertas de SLA e uma ação por canal", caption: "O documento que a IA entregou: quatro alertas revisados e uma ação por canal." },
     { label: "Drive", img: "processos-drive.png", size: [1600, 1000], alt: "Pasta da versão 1.4.0 no Google Drive com documento, painel, planilha e relatório em PDF", caption: "Drive guarda cada versão fechada com os arquivos dela." },
