@@ -11,16 +11,14 @@ const STAGES = {
   ],
   desktop: () => [
     { label: "Programa", img: "estudio-1-clique-resultado.png", size: [1260, 860], alt: "Janela do Estúdio 1-Clique com as quatro ações marcadas e concluídas", caption: "Quatro ações marcadas e um comando: o programa terminou em 16 segundos, sem enviar o vídeo a nenhum serviço." },
-    { label: "Vídeo de entrada", video: "estudio-1-clique-video.mp4", thumb: "estudio-1-clique-video.jpg", size: [1280, 720], alt: "Vídeo de uma pessoa falando para a equipe numa reunião online", caption: "O vídeo usado no teste. Reunião online fictícia, gerada por IA." },
-    { label: "Pasta gerada", img: "estudio-1-clique-pasta.png", size: [1045, 482], alt: "Pasta com o vídeo, o áudio, a voz limpa, duas legendas, a transcrição e o último quadro", caption: "Na mesma pasta do vídeo: áudio, voz limpa, duas legendas, transcrição e último quadro." }
+    { label: "Vídeo de entrada", video: "estudio-1-clique-video.mp4", thumb: "estudio-1-clique-video.jpg", size: [1260, 860], alt: "Vídeo de uma pessoa falando para a equipe numa reunião online", caption: "O vídeo usado no teste. Reunião online fictícia, gerada por IA." },
+    { label: "Pasta gerada", img: "estudio-1-clique-pasta.png", size: [1260, 860], alt: "Pasta com o vídeo, o áudio, a voz limpa, duas legendas, a transcrição e o último quadro", caption: "Na mesma pasta do vídeo: áudio, voz limpa, duas legendas, transcrição e último quadro." }
   ],
   process: () => [
-    { caption: "Exemplo montado com dados fictícios.", html: flow([
-        ["Notion", "Estado atual: versão que vale, decisões, pendências e próxima ação."],
-        ["GitHub", "Procedimentos, prompts e o CHANGELOG, com o histórico de cada mudança."],
-        ["Google Drive", "Entradas que não se editam, versões fechadas e evidências de teste."],
-        ["Agente de IA", "Lê as três fontes por conectores, executa e registra só o que mudou."]])
-      + fileBox("prompts/prompt-retomada-conectores.md", "Antes de executar qualquer alteração nesta frente:\n1. Consulte o Checkpoint Ativo no Notion.\n2. Verifique o último commit e os arquivos vigentes no GitHub.\n3. Confira se há evidências ou bases novas no Google Drive.\n4. Execute somente a próxima ação pendente, valide o resultado e registre o delta no Notion e no CHANGELOG.md.\nRegra de segurança: nunca sobrescreva originais em 01_Entradas/ nem invente números não observados.") }
+    { label: "Notion", img: "processos-notion.png", size: [1600, 1000], alt: "Página no Notion com o checkpoint: versão em produção, repositório, pasta de evidências, status e próxima ação", caption: "Notion guarda o estado atual: versão que vale, status e próxima ação." },
+    { label: "GitHub", img: "processos-github.png", size: [1600, 1000], alt: "Repositório no GitHub com as pastas de procedimentos e prompts, o CHANGELOG e o README", caption: "GitHub guarda procedimentos, prompts e o histórico de cada mudança." },
+    { label: "Drive", img: "processos-drive.png", size: [1600, 1000], alt: "Pasta no Google Drive com as subpastas de entradas, versões e evidências", caption: "Drive guarda as entradas que não se editam, as versões fechadas e as evidências." },
+    { label: "Prompt", img: "processos-prompt.png", size: [1600, 1000], alt: "Prompt de retomada que manda a IA consultar Notion, GitHub e Drive antes de agir", caption: "A IA lê as três fontes antes de agir e registra só o que mudou." }
   ],
   voice: () => [
     { caption: "Antes e depois do mesmo passo, em cada cena.", html: fileBox("Sem a extensão", "abrir o menu de vozes\nprocurar a voz certa\nconferir a conta\nrepetir em cada cena")
