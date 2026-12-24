@@ -39,8 +39,8 @@ const PROJECTS = [
     output: {
       title: "O que saiu do vídeo de teste",
       name: "reuniao_rota_clara_transcricao.txt",
-      text: "Bom dia, equipe. A operação começa a 7. Temos quatro rotas no centro e duas na zona norte.\nOs relatórios fecham às 18 horas.",
-      note: "Texto como o programa gravou, sem correção à mão (\"a 7\" é \"às 7\")."
+      text: "Bom dia, equipe. A operação começa às 7. Temos quatro rotas no centro e duas na zona norte.\nOs relatórios fecham às 18 horas.",
+      note: "O programa grava o .txt e duas legendas .srt: uma por frase e outra por palavra."
     },
     stage: "desktop"
   },
