@@ -81,8 +81,5 @@ td { line-height: 20px; } /* linhas de mesma altura: a paginação não muda de 
   .dash, .dash-results { gap: 4px; }
   .stat dd { font-size: 20px; }
   .pager { min-height: 36px; }
-  .is-dash .thumbs { bottom: var(--s2); }
-  .is-dash .thumb { width: auto; min-height: 34px; justify-content: center; padding: 0 var(--s2); }
-  .is-dash .thumb img { display: none; }
   th button { min-height: 24px; }
 }

@@ -14,8 +14,9 @@ function closeProject() {
   route();
 }
 
-/* Contexto, depois impacto, depois processo. */
+/* Três fatos, depois contexto, impacto e processo. */
 const sideHtml = (p, extra) => `<aside class="case-side">
+    <ul class="facts">${p.facts.map(([a, b]) => `<li><strong>${a}</strong><span>${b}</span></li>`).join("")}</ul>
     <section><h2>Problema</h2><p>${p.problem}</p></section>
     <section><h2>Resultado</h2><p>${p.result}</p></section>
     <section><h2>O que foi feito</h2><ul>${p.done.map(d => `<li>${d}</li>`).join("")}</ul></section>
@@ -40,7 +41,7 @@ function stageHtml(slides) {
       ${slides.some(x => x.video) ? `<video controls playsinline preload="metadata" hidden></video>` : ""}
     </div>
     <p class="media-caption"></p>
-    ${many ? `<div class="thumbs" role="group" aria-label="Visões do projeto">${slides.map((x, i) => `<button type="button" class="thumb" data-slide="${i}" ><img src="assets/${x.thumb || x.img}" alt="" /><span>${x.label}</span></button>`).join("")}</div>` : ""}
+    ${many ? `<div class="strip"><button type="button" class="media-arrow" data-step="-1" aria-label="Imagem anterior">${ICON.prev}</button><div class="thumbs" role="group" aria-label="Visões do projeto">${slides.map((x, i) => `<button type="button" class="thumb" data-slide="${i}" ><img src="assets/${x.thumb || x.img}" alt="" /><span>${x.label}</span></button>`).join("")}</div><button type="button" class="media-arrow" data-step="1" aria-label="Próxima imagem">${ICON.next}</button></div>` : ""}
   </div>`;
 }
 
@@ -65,17 +66,25 @@ function bindGallery(slides) {
       img.alt = s.alt;
       img.setAttribute("aria-label", "Ampliar imagem: " + s.alt);
     }
-    img.parentElement.classList.toggle("long", !!s.long); // print estendido: rola dentro da mesma moldura
-    img.parentElement.scrollTop = 0;
     if (s.size) img.parentElement.style.setProperty("--ratio", s.size[0] / s.size[1]);
     caption.textContent = s.caption;
     caption.hidden = !s.caption;
     if (s.live) drawResults(); // só com o painel visível e a imagem fora dá para medir
     projectDlg.querySelectorAll(".thumb").forEach((t, n) => t.setAttribute("aria-pressed", n === at));
   };
-  img.addEventListener("click", () => openZoom(img));
-  img.addEventListener("keydown", e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); openZoom(img); } });
+  const step = d => show((at + d + slides.length) % slides.length);
+  /* Na imagem ampliada as setas passam só pelas imagens; vídeo e painel ficam na janela do projeto. */
+  const fixas = slides.map((s, i) => s.img ? i : -1).filter(i => i >= 0);
+  const passarZoom = d => { show(fixas[(fixas.indexOf(at) + d + fixas.length) % fixas.length]); showZoom(img); };
+  const zoom = () => {
+    zoomDlg.querySelectorAll("[data-zoom-step]").forEach(b => { b.hidden = fixas.length < 2; b.onclick = () => passarZoom(+b.dataset.zoomStep); });
+    zoomDlg.onkeydown = e => { if (fixas.length > 1 && (e.key === "ArrowLeft" || e.key === "ArrowRight")) { e.preventDefault(); passarZoom(e.key === "ArrowLeft" ? -1 : 1); } };
+    openZoom(img);
+  };
+  img.addEventListener("click", zoom);
+  img.addEventListener("keydown", e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); zoom(); } });
   projectDlg.querySelectorAll("[data-slide]").forEach(b => b.onclick = () => show(+b.dataset.slide));
+  projectDlg.querySelectorAll("[data-step]").forEach(b => b.onclick = () => step(+b.dataset.step));
   show(0);
 }
 
@@ -84,8 +93,8 @@ function renderProject(p) {
   const n = PROJECTS.indexOf(p) + 1;
   const dash = p.stage === "dashboard";
   const size = slides[0].size;
-  const kind = dash ? " is-dash" : size ? " has-image" : "";
-  const style = size ? ` style="--ratio:${size[0] / size[1]};--thumbs:${slides.length > 1 ? "100px" : "0px"}"` : "";
+  const kind = dash ? " is-dash" : "";
+  const style = size ? ` style="--ratio:${size[0] / size[1]}"` : "";
   const extra = dash ? formulaHtml() : p.output ? outputHtml(p.output) : "";
   projectDlg.innerHTML = `
     <article class="case${kind}"${style}>

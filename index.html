@@ -122,7 +122,11 @@
   <dialog id="zoomDlg" aria-labelledby="zoomTitle">
     <div class="dlg-bar">
       <strong id="zoomTitle">Imagem</strong>
-      <button type="button" class="btn square" data-close aria-label="Fechar imagem" data-icon="close"></button>
+      <div class="dlg-actions">
+        <button type="button" class="btn square" data-zoom-step="-1" aria-label="Imagem anterior" data-icon="prev"></button>
+        <button type="button" class="btn square" data-zoom-step="1" aria-label="Próxima imagem" data-icon="next"></button>
+        <button type="button" class="btn square" data-close aria-label="Fechar imagem" data-icon="close"></button>
+      </div>
     </div>
     <img id="zoomImg" alt="" />
   </dialog>

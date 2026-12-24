@@ -16,10 +16,12 @@ const STAGES = {
   ],
   process: () => [
     { label: "Notion", img: "processos-notion.png", size: [1600, 1000], alt: "Página no Notion com a versão vigente, a próxima ação e o quadro de entregas", caption: "Notion guarda o estado: versão vigente, próxima ação e quadro de entregas." },
-    { label: "IA", img: "processos-ia.png?v=4", size: [1600, 1000], long: true, alt: "Pedido no ChatGPT para ler Notion, GitHub e Drive, e a resposta com o que foi lido e registrado", caption: "A conversa inteira: o pedido e o que a IA leu e registrou. Role a imagem." },
-    { label: "Alertas", img: "processos-fechamento.png?v=2", size: [1600, 1000], long: true, alt: "Documento de fechamento do trimestre com os quatro alertas de SLA e uma ação por canal", caption: "O documento que a IA entregou, inteiro. Role a imagem." },
+    { label: "GitHub", img: "processos-github.png", size: [1600, 1000], alt: "Repositório no GitHub com selos de versão e o painel de indicadores no README", caption: "GitHub guarda o código que calcula os números e o histórico das versões." },
     { label: "Drive", img: "processos-drive.png", size: [1600, 1000], alt: "Pasta da versão 1.4.0 no Google Drive com documento, painel, planilha e relatório em PDF", caption: "Drive guarda cada versão fechada com os arquivos dela." },
-    { label: "GitHub", img: "processos-github.png", size: [1600, 1000], alt: "Repositório no GitHub com selos de versão e o painel de indicadores no README", caption: "GitHub guarda o código que calcula os números e o histórico das versões." }
+    { label: "Pedido", img: "processos-pedido.png", size: [1600, 1000], alt: "Pedido no ChatGPT para ler Notion, GitHub e Drive e registrar o fechamento", caption: "O pedido à IA: ler as três fontes, executar a próxima ação e registrar." },
+    { label: "Resposta", img: "processos-resposta.png", size: [1600, 1000], alt: "Resposta do ChatGPT com o que foi lido em cada fonte e o que foi registrado", caption: "A resposta: o que a IA leu em cada fonte e o que registrou." },
+    { label: "Alertas", img: "processos-alertas.png", size: [1600, 1000], alt: "Documento de fechamento do trimestre, com o resultado e os quatro alertas de SLA", caption: "O documento que a IA entregou: resultado e os quatro alertas." },
+    { label: "Ações", img: "processos-acoes.png", size: [1600, 1000], alt: "Segunda parte do fechamento, com uma ação por canal e a próxima ação", caption: "Uma ação por canal, a próxima ação e a fonte dos dados." }
   ],
   voice: () => [
     { caption: "Antes e depois do mesmo passo, em cada cena.", html: fileBox("Sem a extensão", "abrir o menu de vozes\nprocurar a voz certa\nconferir a conta\nrepetir em cada cena")
