@@ -15,14 +15,11 @@ const STAGES = {
     { label: "Pasta gerada", img: "estudio-1-clique-pasta.png", size: [1260, 860], alt: "Pasta com o vídeo, o áudio, a voz limpa, duas legendas, a transcrição e o último quadro", caption: "Na mesma pasta do vídeo: áudio, voz limpa, duas legendas, transcrição e último quadro." }
   ],
   process: () => [
-    { label: "Notion", img: "processos-notion.png", size: [1975, 2223], alt: "Página no Notion com a versão vigente, os indicadores do trimestre e um cartão por canal", caption: "Notion guarda o estado: versão vigente, indicadores e um cartão por canal." },
-    { label: "Entregas", img: "processos-notion2.png", size: [2000, 2395], alt: "Painel do trimestre e quadro de entregas na página do Notion", caption: "Na mesma página, o painel gerado pelo código e o quadro de entregas." },
+    { label: "Notion", img: "processos-notion.png", size: [2000, 1792], alt: "Página no Notion com a versão vigente, os indicadores do trimestre e um cartão por canal", caption: "Notion guarda o estado: versão vigente, indicadores e um cartão por canal." },
     { label: "GitHub", img: "processos-github.png", size: [2000, 1594], alt: "Repositório no GitHub com as pastas de código, testes e procedimento e o selo de conferência aprovada", caption: "Código, testes e procedimento no repositório, com a conferência automática aprovada." },
-    { label: "Código", img: "processos-codigo.png", size: [2000, 1247], alt: "Arquivo do código que desenha o painel e os cartões, com a árvore de módulos ao lado", caption: "Um módulo para cada responsabilidade: dados, indicadores, gráficos e planilha." },
     { label: "Drive", img: "processos-drive.png", size: [2000, 874], alt: "Pasta no Google Drive com as doze fichas semanais em PDF", caption: "Drive guarda cada versão fechada, aqui as doze fichas semanais." },
     { label: "IA", img: "processos-conversa.png", size: [2200, 2170], alt: "Conversa no ChatGPT: o pedido para ler Notion, GitHub e Drive e a resposta com o que foi lido e registrado", caption: "A conversa inteira: o pedido à IA e o que ela leu e registrou." },
-    { label: "Alertas", img: "processos-alertas.png", size: [1600, 1000], alt: "Documento de fechamento do trimestre, com o resultado e os quatro alertas de SLA", caption: "O documento que a IA entregou: resultado e os quatro alertas." },
-    { label: "Ações", img: "processos-acoes.png", size: [1600, 1000], alt: "Segunda parte do fechamento, com uma ação por canal e a próxima ação", caption: "Uma ação por canal, a próxima ação e a fonte dos dados." }
+    { label: "Fechamento", img: "processos-fechamento.png", size: [2000, 1391], alt: "Documento de fechamento do trimestre com os quatro alertas de SLA, uma ação por canal e a próxima ação", caption: "O documento que a IA entregou: alertas, uma ação por canal e a próxima ação." }
   ],
   voice: () => [
     { caption: "Antes e depois do mesmo passo, em cada cena.", html: fileBox("Sem a extensão", "abrir o menu de vozes\nprocurar a voz certa\nconferir a conta\nrepetir em cada cena")
