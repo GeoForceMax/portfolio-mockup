@@ -65,6 +65,8 @@ function bindGallery(slides) {
       img.alt = s.alt;
       img.setAttribute("aria-label", "Ampliar imagem: " + s.alt);
     }
+    img.parentElement.classList.toggle("long", !!s.long); // print estendido: rola dentro da mesma moldura
+    img.parentElement.scrollTop = 0;
     if (s.size) img.parentElement.style.setProperty("--ratio", s.size[0] / s.size[1]);
     caption.textContent = s.caption;
     caption.hidden = !s.caption;

@@ -49,6 +49,8 @@ dialog::backdrop { background: rgba(8, 10, 12, .8); }
 
 .media { position: relative; width: 100%; aspect-ratio: var(--ratio); }
 .media > img { width: 100%; height: 100%; object-fit: contain; border-radius: var(--r1); cursor: zoom-in; }
+.media.long { overflow-y: auto; border: 1px solid var(--line); border-radius: var(--r1); }
+.media.long > img { height: auto; }
 .media > video { width: 100%; height: 100%; background: #000; border-radius: var(--r1); }
 .media-caption { text-align: center; color: var(--muted); font-size: 13px; }
 .thumbs { display: flex; justify-content: center; gap: var(--s2); }
@@ -74,6 +76,8 @@ pre { font: 13px/1.6 ui-monospace, "Cascadia Code", Consolas, monospace; white-s
 .dlg-actions { display: flex; gap: var(--s2); }
 #zoomDlg { width: min(1600px, 98vw); max-height: 98vh; }
 #zoomDlg img { width: 100%; height: auto; max-height: calc(98vh - 62px); object-fit: contain; }
+#zoomDlg.long { width: min(900px, 98vw); overflow-y: auto; }
+#zoomDlg.long img { max-height: none; }
 
 /* Telas estreitas ou baixas: janela inteira, uma coluna, com rolagem. */
 @media (max-width: 1020px), (max-height: 639px) {

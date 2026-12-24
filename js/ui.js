@@ -28,7 +28,9 @@ function closeDialog() {
 }
 function openZoom(img) {
   $("#zoomImg").src = img.src; $("#zoomImg").alt = img.alt; $("#zoomTitle").textContent = img.alt;
+  zoomDlg.classList.toggle("long", img.naturalHeight > img.naturalWidth);
   openDialog(zoomDlg);
+  zoomDlg.scrollTop = 0;
 }
 [cvModal, zoomDlg].forEach(d => {
   d.addEventListener("cancel", e => { e.preventDefault(); closeDialog(); });
