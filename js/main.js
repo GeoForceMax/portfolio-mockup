@@ -29,7 +29,7 @@ $("#printCvBtn").onclick = () => print();
 $("#themeToggle").onclick = toggleTheme;
 addEventListener("popstate", route);
 let resizeTimer;
-addEventListener("resize", () => { clearTimeout(resizeTimer); resizeTimer = setTimeout(drawResults, 150); });
+addEventListener("resize", () => { clearTimeout(resizeTimer); resizeTimer = setTimeout(redrawDashboard, 150); });
 updateThemeBtn();
 renderGrid();
 route();

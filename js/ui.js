@@ -45,3 +45,16 @@ function toggleTheme() {
   try { localStorage.setItem("portfolio_theme", next); } catch (e) {}
   updateThemeBtn();
 }
+
+function updateAccentBtn() {
+  const other = document.documentElement.dataset.accent === "verde" ? "azul" : "verde";
+  const b = $("#accentToggle");
+  b.title = "Usar a cor " + other; b.setAttribute("aria-label", b.title);
+}
+$("#accentToggle").onclick = () => {
+  const root = document.documentElement, verde = root.dataset.accent !== "verde";
+  if (verde) root.dataset.accent = "verde"; else delete root.dataset.accent;
+  try { localStorage.setItem("portfolio_accent", verde ? "verde" : "azul"); } catch (e) {}
+  updateAccentBtn();
+};
+updateAccentBtn();

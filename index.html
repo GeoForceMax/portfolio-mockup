@@ -18,7 +18,7 @@
   <meta name="twitter:image" content="https://geoforcemax.github.io/portfolio-mockup/assets/cover-v41-indicadores.png" />
   <meta name="twitter:title" content="Caio Correia — Portfólio de Projetos" />
   <meta name="twitter:description" content="Painel interativo de indicadores, automação em Python, extensões de navegador e gestão local." />
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230e7c7b'/%3E%3Ctext x='16' y='21' text-anchor='middle' font-family='Arial,sans-serif' font-size='14' font-weight='700' fill='%23ffffff'%3ECC%3C/text%3E%3C/svg%3E" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%231d4ed8'/%3E%3Ctext x='16' y='21' text-anchor='middle' font-family='Arial,sans-serif' font-size='14' font-weight='700' fill='%23ffffff'%3ECC%3C/text%3E%3C/svg%3E" />
   <title>Caio Correia — Portfólio de Projetos</title>
   <script>
     (function () {
@@ -26,6 +26,7 @@
       try { saved = localStorage.getItem("portfolio_theme"); } catch (e) {}
       var prefersDark = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches;
       document.documentElement.setAttribute("data-theme", saved || (prefersDark ? "dark" : "light"));
+      try { if (localStorage.getItem("portfolio_accent") === "verde") document.documentElement.dataset.accent = "verde"; } catch (e) {}
     })();
   </script>
   <link rel="stylesheet" href="css/base.css" />
@@ -52,6 +53,7 @@
         </div>
         <a class="btn" href="https://github.com/GeoForceMax" target="_blank" rel="noopener" data-icon="github"><span>GitHub</span></a>
         <button type="button" class="btn primary" id="openCvBtn" data-icon="file"><span>Currículo</span></button>
+        <button type="button" class="btn square" id="accentToggle"><span class="swatch"></span></button>
         <button type="button" class="btn" id="themeToggle" aria-label="Alternar tema claro e escuro"></button>
       </div>
     </header>

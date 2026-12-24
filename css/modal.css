@@ -1,4 +1,4 @@
-/* Janela do projeto: imagem à esquerda, texto curto à direita, setas no topo.
+/* Janela do projeto: visual à esquerda, texto curto à direita, setas junto do nome no topo.
    A altura segue o conteúdo; a largura segue a proporção da imagem. */
 dialog { margin: auto; border: 1px solid var(--line); border-radius: var(--r2); background: var(--surface); color: var(--text); padding: 0; max-height: 94vh; }
 dialog::backdrop { background: rgba(8, 10, 12, .8); }
@@ -10,12 +10,18 @@ dialog::backdrop { background: rgba(8, 10, 12, .8); }
 
 .case { --side: 380px; display: flex; flex-direction: column; flex: 0 1 1400px; min-width: 0; max-height: 100%; background: var(--surface); border: 1px solid var(--line); border-radius: var(--r2); overflow: hidden; }
 .case.has-image { --media-max: calc(100dvh - 180px - var(--thumbs)); flex-basis: calc(var(--side) + 2 * var(--s3) + var(--media-max) * var(--ratio)); }
-.case.is-dash { flex-basis: 1640px; height: min(100%, 940px); }
-.case-head { display: flex; align-items: center; gap: var(--s3); padding: var(--s2) var(--s3); border-bottom: 1px solid var(--line); }
-.case-title { flex: 1; min-width: 0; display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: var(--s1) var(--s3); text-align: center; }
-.case-head h1 { font-size: 22px; }
+.case.is-dash { --side: 340px; flex-basis: 1640px; height: min(100%, 940px); }
+/* Laterais de mesma largura mantêm o nome no centro; largura fixa do nome mantém as setas no lugar. */
+.case-head { display: grid; grid-template-columns: 1fr auto 1fr; grid-template-areas: "actions nav close"; align-items: center; gap: var(--s3); padding: var(--s2) var(--s3); border-bottom: 1px solid var(--line); }
+.head-actions { grid-area: actions; display: flex; gap: var(--s2); }
+.case-nav { grid-area: nav; display: flex; align-items: center; gap: var(--s2); min-width: 0; }
+.case-head .close { grid-area: close; justify-self: end; }
+.case-title { width: 400px; min-width: 0; text-align: center; }
+.case-head h1 { font-size: 20px; line-height: 1.25; }
 .case-head h1:focus { outline: none; }
+.case-title p { display: flex; justify-content: center; align-items: center; gap: var(--s2); }
 .case-head .counter { color: var(--muted); font-size: 13px; white-space: nowrap; font-variant-numeric: tabular-nums; }
+@media (max-width: 1280px) { .head-actions .btn { width: 44px; padding: 0; } .head-actions .btn span { display: none; } }
 .case-body { flex: 1; min-height: 0; overflow-y: auto; }
 .frame { display: grid; grid-template-columns: minmax(0, 1fr) var(--side); }
 .case-stage { display: flex; flex-direction: column; justify-content: center; gap: var(--s2); min-width: 0; padding: var(--s3); background: var(--bg); }
@@ -24,25 +30,22 @@ dialog::backdrop { background: rgba(8, 10, 12, .8); }
 .case-side p, .case-side li, .case-side dd { color: var(--text-2); line-height: 1.5; }
 .case-side ul:not(.chips) { padding-left: 18px; display: flex; flex-direction: column; gap: var(--s1); }
 .case-side li::marker { color: var(--accent); }
-/* Imagem e "Como calcula" cabem juntos na altura da janela. */
-@media (min-width: 1021px) and (min-height: 640px) { .is-dash .media { max-width: calc((min(100dvh - 32px, 940px) - 290px) * var(--ratio)); margin-inline: auto; } }
-.calc { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: var(--s2) var(--s4); align-items: start; font-size: 14px; }
-.calc h2 { grid-column: 1 / -1; font-size: 16px; }
-.calc .defs { gap: var(--s1) var(--s3); }
-.case-side pre, .calc pre { background: var(--surface-2); border-radius: var(--r1); padding: var(--s2); font-size: 12px; }
+.case-side pre { background: var(--surface-2); border-radius: var(--r1); padding: var(--s2); font-size: 12px; }
 .chips { display: flex; flex-wrap: wrap; gap: var(--s1) var(--s2); list-style: none; }
 .chips li { font-size: 12.5px; padding: 2px var(--s2); border-radius: 6px; background: var(--surface-2); color: var(--muted); }
-.side-actions { display: flex; flex-wrap: wrap; gap: var(--s2); }
-.case-bar { display: none; }
 
-/* Painel inteiro na primeira tela; a moldura do Power BI vem na rolagem. */
-.dash-page { position: relative; display: flex; flex-direction: column; height: 100%; padding: var(--s3); background: var(--bg); }
+/* Painel e Power BI ocupam o mesmo lugar; as miniaturas trocam a visão sem rolar a janela. */
+@media (min-width: 1021px) and (min-height: 640px) {
+  .is-dash .case-body { overflow: hidden; }
+  .is-dash .frame { height: 100%; grid-template-rows: minmax(0, 1fr); }
+  .is-dash .case-stage { position: relative; justify-content: flex-start; min-height: 0; }
+  .is-dash .case-side { overflow-y: auto; }
+  .is-dash .media { max-width: calc((min(100dvh - 32px, 940px) - 200px) * var(--ratio)); margin: auto; }
+  .is-dash .thumbs { position: absolute; left: var(--s3); bottom: var(--s3); }
+}
+.is-dash .thumb { width: 116px; }
+.is-dash .thumb img { height: 30px; }
 .dash-slot { display: flex; flex-direction: column; flex: 1; min-height: 0; }
-.dash-actions { position: absolute; left: var(--s3); bottom: var(--s3); display: flex; gap: var(--s2); }
-.dash-actions .btn { min-height: 32px; font-size: 13px; }
-.dash-actions .btn.square { width: 32px; }
-.is-dash .frame { min-height: 100%; border-top: 1px solid var(--line); }
-.is-dash .case-stage { justify-content: flex-start; }
 
 .media { position: relative; width: 100%; aspect-ratio: var(--ratio); }
 .media > img { width: 100%; height: 100%; object-fit: contain; border-radius: var(--r1); cursor: zoom-in; }
@@ -52,8 +55,8 @@ dialog::backdrop { background: rgba(8, 10, 12, .8); }
 .img-nav.next { right: var(--s2); }
 .media-caption { text-align: center; color: var(--muted); font-size: 13px; }
 .thumbs { display: flex; justify-content: center; gap: var(--s2); }
-.thumb { width: 112px; height: 72px; padding: 3px; border: 2px solid var(--line); border-radius: var(--r1); background: var(--surface); cursor: pointer; }
-.thumb img { width: 100%; height: 100%; object-fit: cover; object-position: center top; border-radius: 4px; }
+.thumb { display: flex; flex-direction: column; gap: 2px; width: 112px; padding: 3px; color: var(--text); font: inherit; font-size: 12px; font-weight: 600; border: 2px solid var(--line); border-radius: var(--r1); background: var(--surface); cursor: pointer; }
+.thumb img { width: 100%; height: 52px; object-fit: cover; object-position: center top; border-radius: 4px; }
 .thumb:hover { border-color: var(--control); }
 .thumb[aria-pressed="true"] { border-color: var(--accent); }
 
@@ -67,7 +70,7 @@ dialog::backdrop { background: rgba(8, 10, 12, .8); }
 .two { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--s3); align-items: stretch; }
 pre { font: 13px/1.6 ui-monospace, "Cascadia Code", Consolas, monospace; white-space: pre-wrap; overflow-wrap: anywhere; }
 /* Complemento: entra quando a coluna de texto tem altura de sobra. */
-@media (min-width: 1021px) and (max-height: 880px) { .case-output .file { display: none; } }
+@media (min-width: 1021px) and (max-height: 880px) { .case-output .file, .case-formula { display: none; } }
 .file h3 { font-size: 12.5px; color: var(--muted); margin-bottom: var(--s2); font-family: ui-monospace, "Cascadia Code", Consolas, monospace; overflow-wrap: anywhere; }
 
 .dlg-bar { position: sticky; top: 0; display: flex; align-items: center; justify-content: space-between; gap: var(--s3); padding: var(--s2) var(--s3); background: var(--surface); border-bottom: 1px solid var(--line); }
@@ -79,18 +82,16 @@ pre { font: 13px/1.6 ui-monospace, "Cascadia Code", Consolas, monospace; white-s
 @media (max-width: 1020px), (max-height: 639px) {
   #projectDlg[open] { display: block; padding: 0; background: var(--surface); overflow-y: auto; }
   .case, .case.is-dash { height: auto; min-height: 100%; max-height: none; border: 0; border-radius: 0; overflow: visible; }
-  .case-head { position: sticky; top: 0; z-index: 4; background: var(--surface); gap: var(--s1); padding: var(--s2); }
-  .case-title { gap: 2px var(--s2); }
-  .case-head h1 { flex-basis: 100%; font-size: 17px; line-height: 1.25; }
-  .case-bar { display: grid; grid-template-columns: 1fr 1fr; gap: var(--s2); position: sticky; bottom: 0; z-index: 4; padding: var(--s2) var(--s3); background: var(--surface); border-top: 1px solid var(--line); }
-  .case-bar .btn { min-height: 48px; justify-content: center; }
-  .side-actions, .dash-actions { display: none; }
-  .frame { scroll-margin-top: 72px; }
+  .case-head { position: sticky; top: 0; z-index: 4; background: var(--surface); grid-template-columns: 1fr auto; grid-template-areas: "actions close" "nav nav"; gap: var(--s2); padding: var(--s2); }
+  .case-nav { justify-content: space-between; }
+  .is-dash .thumbs { order: -1; }
+  .head-actions .btn { width: auto; padding: 0 var(--s3); }
+  .head-actions .btn span { display: inline; }
+  .case-title { flex: 1; width: auto; }
+  .case-head h1 { font-size: 17px; }
   .case-body { overflow: visible; }
   .frame { grid-template-columns: minmax(0, 1fr); }
   .case-side { border-left: 0; border-top: 1px solid var(--line); }
-  .dash-page { height: auto; }
-  .calc { grid-template-columns: minmax(0, 1fr); }
   .flow, .two, .case-stage h2 + .flow { grid-template-columns: minmax(0, 1fr); }
   .thumbs { flex-wrap: wrap; }
 }

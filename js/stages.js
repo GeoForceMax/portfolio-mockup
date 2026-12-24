@@ -4,8 +4,8 @@ const flow = (items, extra = "") => `<ol class="flow ${extra}">${items.map(([h, 
 const fileBox = (name, text) => `<div class="file panel"><h3>${name}</h3><pre>${esc(text)}</pre></div>`;
 
 const STAGES = {
-  /* Aparece abaixo do painel interativo. */
   dashboard: () => [
+    { label: "Painel interativo", live: true, thumb: "cover-painel.png", caption: "" },
     { label: "Power BI", img: "power-bi-painel.png", size: [2360, 1290], alt: "Relatório no Power BI com os quatro totais, gráficos por semana e por canal e a tabela de registros", caption: "Os mesmos dados no Power BI, com medidas em DAX: os totais batem com os do painel." }
   ],
   desktop: () => [

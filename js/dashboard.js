@@ -1,6 +1,6 @@
 /* Painel de indicadores: filtros, números, gráficos em SVG, tabela paginada e CSV. */
 const CHANNELS = [...new Set(KPI_RECORDS.map(r => r.canal))];
-const START = { canal: "all", periodo: "all", status: "all", query: "", key: "sem", dir: -1, page: 0 };
+const START = { canal: "all", periodo: "all", status: "all", query: "", key: "sem", dir: -1, page: 0, open: false };
 const state = { ...START };
 const nf = v => v.toFixed(1).replace(".", ",");
 const sum = (rows, k) => rows.reduce((s, r) => s + r[k], 0);
@@ -21,68 +21,78 @@ function filteredRows() {
   });
 }
 
-const segment = (label, key, options) => `<div class="seg" role="group" aria-label="${label}"><span>${label}</span>${options.map(([v, t]) => `<button type="button" data-key="${key}" data-value="${v}" aria-pressed="${state[key] === v}">${t}</button>`).join("")}</div>`;
+const isPhone = () => innerWidth <= 640;
+/* No celular cada filtro é uma lista; no computador, botões à vista. */
+const segment = (label, key, options) => isPhone()
+  ? `<label>${label}<select data-key="${key}">${options.map(([v, t]) => `<option value="${v}"${state[key] === v ? " selected" : ""}>${t}</option>`).join("")}</select></label>`
+  : `<div class="seg" role="group" aria-label="${label}"><span>${label}</span>${options.map(([v, t]) => `<button type="button" data-key="${key}" data-value="${v}" aria-pressed="${state[key] === v}">${t}</button>`).join("")}</div>`;
 
 function renderDashboard(box) {
   dashRoot = box;
+  if (isPhone()) state.query = ""; // sem campo de busca no celular, nada pode ficar filtrando escondido
   box.innerHTML = `<div class="dash">
     <div class="dash-filters">
       ${segment("Canal", "canal", [["all", "Todos"], ...CHANNELS.map(c => [c, shortName(c)])])}
       ${segment("Semanas", "periodo", [["all", "12"], ["1-4", "1–4"], ["5-8", "5–8"], ["9-12", "9–12"]])}
       ${segment("Status", "status", [["all", "Todos"], ["No prazo", "No prazo"], ["Revisão", "Revisão"], ["Alerta SLA", "Alerta"]])}
-      <input type="search" aria-label="Buscar ocorrência" placeholder="Buscar: áudio, plenária" value="${state.query.replace(/"/g, "&quot;")}" />
-      <span class="seg"><button type="button" data-reset>Limpar</button></span>
+      ${isPhone() ? "" : `<input type="search" aria-label="Buscar ocorrência" placeholder="Buscar: áudio, plenária" value="${state.query.replace(/"/g, "&quot;")}" />
+      <span class="seg"><button type="button" data-reset>Limpar</button></span>`}
     </div>
+    <p class="dash-hint">${KPI_RECORDS.length} registros fictícios: 4 canais, 12 semanas. ${isPhone() ? "Escolha um filtro" : "Filtre ou clique num canal"} e os números, gráficos e registros mudam juntos.</p>
     <div class="dash-results"></div>
   </div>`;
-  $("[data-reset]", box).onclick = resetDashboard;
+  if (!isPhone()) $("[data-reset]", box).onclick = resetDashboard;
   box.querySelectorAll(".seg button[data-key]").forEach(b => b.onclick = () => {
     state[b.dataset.key] = b.dataset.value; state.page = 0;
     box.querySelectorAll(`[data-key="${b.dataset.key}"]`).forEach(o => o.setAttribute("aria-pressed", o === b));
     drawResults();
   });
-  $("input", box).addEventListener("input", e => { state.query = e.target.value; state.page = 0; drawResults(); });
+  box.querySelectorAll("select").forEach(s => s.onchange = () => { state[s.dataset.key] = s.value; state.page = 0; drawResults(); });
+  const search = $("input", box);
+  if (search) search.addEventListener("input", e => { state.query = e.target.value; state.page = 0; drawResults(); });
   drawResults();
 }
 
-function resetDashboard() { Object.assign(state, START); renderDashboard(dashRoot); $("[data-reset]", dashRoot).focus(); }
+function resetDashboard() { Object.assign(state, START); renderDashboard(dashRoot); $("[data-reset], select", dashRoot).focus(); }
 
-function drawResults() {
+function drawResults(fit) {
   const box = dashRoot && $(".dash-results", dashRoot);
   if (!box) return;
   tip.hidden = true;
   const rows = filteredRows(), n = rows.length;
   if (!n) { box.innerHTML = `<p class="empty">Nenhum registro com esses filtros. <button type="button" class="btn" id="fReset">Limpar filtros</button></p>`; $("#fReset", box).onclick = resetDashboard; return; }
   const sla = sum(rows, "sla") / n;
-  // Altura disponível decide quantas linhas cabem sem rolar a janela.
-  const perPage = innerWidth <= 640 ? 4 : innerHeight >= 890 ? 10 : innerHeight >= 860 ? 8 : innerHeight >= 720 ? 6 : 3;
+  const perPage = typeof fit === "number" ? fit : isPhone() ? 6 : 10;
   const pages = Math.ceil(n / perPage);
-  state.page = Math.min(state.page, pages - 1);
+  const page = Math.min(state.page, pages - 1);
   const head = [["sem", "Semana"], ["canal", "Canal"], ["sla", "SLA", 1], ["alt", "Alterações", 1], ["falhas", "Falhas", 1], ["consMin", "Fechamento", 1], ["status", "Status"]];
   box.innerHTML = `
     <dl class="stats">
-      <div class="stat${sla < 98 ? " alert" : ""}"><dt>SLA médio</dt><dd>${nf(sla)}%<small>${sla < 98 ? "abaixo da meta de 98%" : "meta de 98% atingida"}</small></dd></div>
-      <div class="stat"><dt>Alterações de grade</dt><dd>${sum(rows, "alt")}<small>em ${n} registros</small></dd></div>
-      <div class="stat"><dt>Falhas técnicas</dt><dd>${sum(rows, "falhas")}<small>áudio, link ou sinal</small></dd></div>
-      <div class="stat"><dt>Fechamento médio</dt><dd>${Math.round(sum(rows, "consMin") / n)} min<small>por relatório</small></dd></div>
+      <div class="stat${sla < 98 ? " alert" : ""}"><dt>SLA médio</dt><dd>${nf(sla)}%<small>média dos registros; ${sla < 98 ? "abaixo da meta de 98%" : "meta de 98% atingida"}</small></dd></div>
+      <div class="stat"><dt>Alterações de grade</dt><dd>${sum(rows, "alt")}<small>mudanças de horário somadas</small></dd></div>
+      <div class="stat"><dt>Falhas técnicas</dt><dd>${sum(rows, "falhas")}<small>de áudio, link ou sinal</small></dd></div>
+      <div class="stat"><dt>Fechamento médio</dt><dd>${Math.round(sum(rows, "consMin") / n)} min<small>para consolidar o relatório</small></dd></div>
     </dl>
     <div class="charts">
       <div class="chart"><h3>SLA por semana (%), meta 98</h3><div data-chart="line"></div></div>
       <div class="chart"><h3>Falhas técnicas por semana</h3><div data-chart="bars"></div></div>
-      <div class="chart"><h3>SLA por canal (%) · clique para filtrar</h3><div data-chart="dots"></div></div>
+      <div class="chart"><h3>SLA por canal (%) · ${isPhone() ? "toque" : "clique"} para filtrar</h3><div data-chart="dots"></div></div>
     </div>
+    ${isPhone() ? `<details class="rows"${state.open ? " open" : ""}><summary>${ICON.down}Ver os ${n} registros</summary>` : ""}
     <div class="table-wrap"><table>
       <thead><tr>${head.map(([k, l, num]) => `<th${num ? ' class="num"' : ""} aria-sort="${state.key === k ? (state.dir > 0 ? "ascending" : "descending") : "none"}"><button type="button" data-sort="${k}">${l} ${state.key === k ? (state.dir > 0 ? ICON.up : ICON.down) : ICON.sort}</button></th>`).join("")}<th>Registro</th></tr></thead>
-      <tbody>${rows.slice(state.page * perPage, (state.page + 1) * perPage).map(r => `<tr>
-        <td>${r.sem}</td><td>${r.canal}</td><td class="num" data-label="SLA">${nf(r.sla)}%</td><td class="num" data-label="Alterações">${r.alt}</td><td class="num" data-label="Falhas">${r.falhas}</td><td class="num" data-label="Fechamento">${r.consMin} min</td>
+      <tbody>${rows.slice(page * perPage, (page + 1) * perPage).map(r => `<tr>
+        <td>${r.sem}</td><td>${r.canal}</td><td class="num">${nf(r.sla)}%</td><td class="num">${r.alt}</td><td class="num">${r.falhas}</td><td class="num">${r.consMin} min</td>
         <td><span class="status${r.status === "No prazo" ? "" : " bad"}">${r.status === "No prazo" ? "" : ICON.alert}${r.status}</span></td><td>${r.obs}</td></tr>`).join("")}</tbody>
     </table></div>
     <div class="pager">
-      <span class="note">Página ${state.page + 1} de ${pages}</span>
-      <button type="button" class="btn square" data-turn="-1" aria-label="Página anterior"${state.page ? "" : " disabled"}>${ICON.prev}</button>
-      <button type="button" class="btn square" data-turn="1" aria-label="Próxima página"${state.page < pages - 1 ? "" : " disabled"}>${ICON.next}</button>
+      <span class="note">Página ${page + 1} de ${pages}</span>
+      <button type="button" class="btn square" data-turn="-1" aria-label="Página anterior"${page ? "" : " disabled"}>${ICON.prev}</button>
+      <button type="button" class="btn square" data-turn="1" aria-label="Próxima página"${page < pages - 1 ? "" : " disabled"}>${ICON.next}</button>
       <button type="button" class="btn" data-csv>Exportar CSV (${n})</button>
-    </div>`;
+    </div>${isPhone() ? "</details>" : ""}`;
+  const more = $(".rows", box);
+  if (more) more.ontoggle = () => state.open = more.open;
   box.querySelectorAll("[data-sort]").forEach(b => b.onclick = () => {
     const k = b.dataset.sort;
     state.dir = state.key === k ? -state.dir : (k === "sem" || k === "sla" ? -1 : 1);
@@ -95,6 +105,20 @@ function drawResults() {
   });
   $("[data-csv]", box).onclick = () => exportCsv(rows);
   drawCharts(rows);
+  // Na janela sem rolagem, a tabela ocupa a sobra e a página tem as linhas que cabem nela.
+  const wrap = $(".table-wrap", box);
+  if (typeof fit !== "number" && wrap.clientHeight && matchMedia("(min-width: 1021px) and (min-height: 640px)").matches) {
+    const room = Math.max(3, Math.floor((wrap.clientHeight - $("thead", wrap).offsetHeight) / $("tbody tr", wrap).offsetHeight));
+    if (room !== perPage) return drawResults(room);
+  }
+  state.page = page; // só depois de saber quantas linhas cabem
+}
+
+/* Janela redimensionada ou aparelho girado: celular e computador têm filtros diferentes. */
+function redrawDashboard() {
+  if (!dashRoot || !dashRoot.isConnected) return;
+  if (!!$("select", dashRoot) !== isPhone()) renderDashboard(dashRoot);
+  else drawResults();
 }
 
 /* Desenhados na largura real, para o texto não encolher. */
@@ -102,7 +126,7 @@ function drawCharts(rows) {
   const line = $('[data-chart="line"]', dashRoot), bars = $('[data-chart="bars"]', dashRoot), dots = $('[data-chart="dots"]', dashRoot);
   if (!line) return;
   const weeks = [...new Set(KPI_RECORDS.map(r => r.sem))].map(w => ({ w, rows: rows.filter(r => r.sem === w) })).filter(x => x.rows.length);
-  const H = innerHeight >= 860 ? 210 : 136, L = 30, B = 18, T = 8, R = 6;
+  const H = isPhone() ? 120 : innerHeight >= 860 ? 180 : innerHeight > 760 ? 130 : 96, L = 30, B = 18, T = 8, R = 6;
   const W = Math.max(240, line.clientWidth);
   const band = (W - L - R) / weeks.length, x = i => L + band * (i + .5);
   const vals = weeks.map(k => sum(k.rows, "sla") / k.rows.length);
@@ -152,7 +176,12 @@ function drawCharts(rows) {
     h.addEventListener("blur", () => tip.hidden = true);
   });
   dots.querySelectorAll("[data-canal]").forEach(h => {
-    const pick = () => { const chip = $(`[data-key="canal"][data-value="${state.canal === h.dataset.canal ? "all" : h.dataset.canal}"]`, dashRoot); chip.click(); chip.focus(); };
+    const pick = () => {
+      const value = state.canal === h.dataset.canal ? "all" : h.dataset.canal;
+      const select = $('select[data-key="canal"]', dashRoot);
+      if (select) { select.value = value; select.onchange(); return; }
+      const chip = $(`[data-key="canal"][data-value="${value}"]`, dashRoot); chip.click(); chip.focus();
+    };
     h.addEventListener("click", pick);
     h.addEventListener("keydown", e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); pick(); } });
   });

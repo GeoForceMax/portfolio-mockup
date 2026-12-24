@@ -2,6 +2,13 @@
 
 Formato baseado em [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/).
 
+## [v46] - 2026-12-24
+- Azul volta a ser a cor do site; um botão no topo troca para o verde.
+- Janela do projeto: repositório e link na barra de cima, setas junto do nome, fechar no canto.
+- Painel com o texto do projeto ao lado, numa tela só; o Power BI é uma segunda visão no mesmo lugar.
+- Celular: filtros em listas, registros recolhidos e a troca painel/Power BI no começo.
+- Paginação da tabela acompanha a altura da tela sem pular registros.
+
 ## [v45] - 2026-12-24
 - Setas de projeto no topo da janela, no computador e no celular.
 - Celular: "Repositório" e o segundo botão ficam fixos embaixo.
