@@ -19,7 +19,7 @@ const PROJECTS = [
     desc: "Decisões no Notion, versões no GitHub e cópias no Drive, lidas pela IA antes de retomar um projeto.",
     badge: "Rastreável",
     facts: [["48 registros", "conferidos no trimestre"], ["4 alertas", "com ação por canal"], ["3 fontes", "lidas pela IA"]],
-    tools: ["Notion", "GitHub", "Drive", "IA"], cover: "cover-v48-processos.png?v=4", alt: "Quadro no Notion, conversa com a IA e painel no GitHub",
+    tools: ["Notion", "GitHub", "Drive", "IA"], cover: "cover-v48-processos.png?v=5", alt: "Página no Notion com a capa Rota Clara e a versão vigente",
     repo: REPO("processos-versoes"),
     problem: "Arquivos locais, versões soltas e conversas isoladas com IA perdem o histórico, e cada retomada vira retrabalho.",
     done: ["Um papel para cada ferramenta, sem duas versões da mesma informação.", "Originais nunca são editados; cada entrega vira uma versão nova.", "Um prompt pronto faz a IA ler as três fontes antes de executar."],
