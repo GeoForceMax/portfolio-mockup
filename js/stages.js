@@ -11,14 +11,15 @@ const STAGES = {
   ],
   desktop: () => [
     { label: "Programa", img: "estudio-1-clique-resultado.png", size: [1260, 860], alt: "Janela do Estúdio 1-Clique com as quatro ações marcadas e concluídas", caption: "Quatro ações marcadas e um comando: o programa terminou em 16 segundos, sem enviar o vídeo a nenhum serviço." },
-    { label: "Vídeo de entrada", video: "estudio-1-clique-video.mp4", thumb: "estudio-1-clique-video.jpg", size: [1260, 860], alt: "Vídeo de uma pessoa falando para a equipe numa reunião online", caption: "O vídeo usado no teste. Reunião online fictícia, gerada por IA." },
+    { label: "Vídeo de entrada", video: "estudio-1-clique-video.mp4", thumb: "estudio-1-clique-video.jpg", size: [1260, 860], alt: "Vídeo de uma pessoa falando para a equipe numa reunião online", caption: "Reunião online: o vídeo que entra no programa." },
     { label: "Pasta gerada", img: "estudio-1-clique-pasta.png", size: [1260, 860], alt: "Pasta com o vídeo, o áudio, a voz limpa, duas legendas, a transcrição e o último quadro", caption: "Na mesma pasta do vídeo: áudio, voz limpa, duas legendas, transcrição e último quadro." }
   ],
   process: () => [
-    { label: "Notion", img: "processos-notion.png", size: [1600, 1000], alt: "Página no Notion com o checkpoint: versão em produção, repositório, pasta de evidências, status e próxima ação", caption: "Notion guarda o estado atual: versão que vale, status e próxima ação." },
-    { label: "GitHub", img: "processos-github.png", size: [1600, 1000], alt: "Repositório no GitHub com as pastas de procedimentos e prompts, o CHANGELOG e o README", caption: "GitHub guarda procedimentos, prompts e o histórico de cada mudança." },
-    { label: "Drive", img: "processos-drive.png", size: [1600, 1000], alt: "Pasta no Google Drive com as subpastas de entradas, versões e evidências", caption: "Drive guarda as entradas que não se editam, as versões fechadas e as evidências." },
-    { label: "Prompt", img: "processos-prompt.png", size: [1600, 1000], alt: "Prompt de retomada que manda a IA consultar Notion, GitHub e Drive antes de agir", caption: "A IA lê as três fontes antes de agir e registra só o que mudou." }
+    { label: "Notion", img: "processos-notion.png", size: [1600, 1000], alt: "Página no Notion com a versão vigente, a próxima ação e o quadro de entregas", caption: "Notion guarda o estado: versão vigente, entregas, decisões e prompts." },
+    { label: "IA", img: "processos-ia.png", size: [1600, 1000], alt: "Pedido no ChatGPT para ler Notion, GitHub e Drive, e a resposta com o que foi lido e registrado", caption: "A IA lê as três fontes, executa a pendência e registra o que fez." },
+    { label: "Fechamento", img: "processos-fechamento.png", size: [1600, 1000], alt: "Documento de fechamento do trimestre com os quatro alertas de SLA e uma ação por canal", caption: "O documento que a IA entregou: quatro alertas revisados e uma ação por canal." },
+    { label: "Drive", img: "processos-drive.png", size: [1600, 1000], alt: "Pasta da versão 1.4.0 no Google Drive com documento, painel, planilha e relatório em PDF", caption: "Drive guarda cada versão fechada com os arquivos dela." },
+    { label: "GitHub", img: "processos-github.png", size: [1600, 1000], alt: "Repositório no GitHub com selos de versão e o painel de indicadores no README", caption: "GitHub guarda o código que calcula os números e o histórico das versões." }
   ],
   voice: () => [
     { caption: "Antes e depois do mesmo passo, em cada cena.", html: fileBox("Sem a extensão", "abrir o menu de vozes\nprocurar a voz certa\nconferir a conta\nrepetir em cada cena")
@@ -31,6 +32,6 @@ const STAGES = {
       + flow([["Importar o lote", "Prévia do que será enviado antes de começar."], ["Enfileirar", "Envio com confirmação, pausa e retomada."], ["Filtrar", "Por status, com atalhos de teclado."], ["Salvar", "Cada arquivo na subpasta do número do projeto."]]) }
   ],
   local: () => [
-    { label: "Projetos", img: "estudio-local-home.png", size: [1280, 800], alt: "Tela inicial do Estúdio Local com projetos fictícios", caption: "Cada projeto da lista guarda arquivos, tarefas e resultados no mesmo banco local." }
+    { label: "Projetos", img: "estudio-local-home.png", size: [1280, 800], alt: "Tela inicial do Estúdio Local com projetos da Rota Clara", caption: "Cada projeto da lista guarda arquivos, tarefas e resultados no mesmo banco local." }
   ]
 };

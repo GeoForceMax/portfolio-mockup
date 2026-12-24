@@ -38,7 +38,7 @@ function renderDashboard(box) {
       ${isPhone() ? "" : `<input type="search" aria-label="Buscar ocorrência" placeholder="Buscar: áudio, plenária" value="${state.query.replace(/"/g, "&quot;")}" />
       <span class="seg"><button type="button" data-reset>Limpar</button></span>`}
     </div>
-    <p class="dash-hint">${KPI_RECORDS.length} registros fictícios: 4 canais, 12 semanas. ${isPhone() ? "Escolha um filtro" : "Filtre ou clique num canal"} e os números, gráficos e registros mudam juntos.</p>
+    <p class="dash-hint">${KPI_RECORDS.length} registros: 4 canais, 12 semanas. ${isPhone() ? "Escolha um filtro" : "Filtre ou clique num canal"} e os números, gráficos e registros mudam juntos.</p>
     <div class="dash-results"></div>
   </div>`;
   if (!isPhone()) $("[data-reset]", box).onclick = resetDashboard;

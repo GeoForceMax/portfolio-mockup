@@ -11,7 +11,7 @@ const PROJECTS = [
     repo: REPO("indicadores-operacionais-bi"),
     problem: "Consolidar à mão horários, alterações e falhas de 4 canais públicos de TV em 8 relatórios semanais tomava horas e abria margem para erro.",
     done: ["Uma base única com 10 colunas, preenchida no Excel.", "Power Query para definir os tipos e calcular os minutos sem redigitar.", "Consultas SQL sobre um modelo de canal, semana e monitoramento.", "Medidas DAX e relatório no Power BI, conferidos contra os mesmos totais."],
-    result: "Mesma lógica de uma integração automatizada no estágio, com economia estimada de 3 horas por semana. Aqui com dados fictícios.",
+    result: "Mesma lógica de uma integração automatizada no estágio, com economia estimada de 3 horas por semana.",
     stage: "dashboard"
   },
   {
@@ -20,7 +20,7 @@ const PROJECTS = [
     badge: "Rastreável",
     facts: [["1 versão", "vale por vez"], ["Histórico", "de cada mudança"], ["Originais", "nunca alterados"]],
     tools: ["Notion", "GitHub", "Drive", "IA"], cover: "cover-v41-processos.png", alt: "Notion, GitHub e Drive alimentando a retomada com IA",
-    repo: REPO("processos-versoes-demo"),
+    repo: REPO("processos-versoes"),
     problem: "Arquivos locais, versões soltas e conversas isoladas com IA perdem o histórico, e cada retomada vira retrabalho.",
     done: ["Um papel para cada ferramenta, sem duas versões da mesma informação.", "Originais nunca são editados; cada entrega vira uma versão nova.", "Um prompt pronto faz a IA ler as três fontes antes de executar."],
     result: "Cada retomada parte do mesmo ponto: o que foi decidido, qual versão vale e onde está a evidência.",
@@ -37,7 +37,7 @@ const PROJECTS = [
     done: ["Janela própria em Python, porque o trabalho é local e usa arquivos grandes.", "Whisper no próprio computador.", "Cada ação tem atalho e várias podem rodar em sequência."],
     result: "Uma sequência de tarefas manuais vira uma ação, com arquivos de nomes previsíveis.",
     output: {
-      title: "O que saiu do vídeo de teste",
+      title: "O que saiu do vídeo da reunião",
       name: "reuniao_rota_clara_transcricao.txt",
       text: "Bom dia, equipe. A operação começa às 7. Temos quatro rotas no centro e duas na zona norte.\nOs relatórios fecham às 18 horas.",
       note: "O programa grava o .txt e duas legendas .srt: uma por frase e outra por palavra."

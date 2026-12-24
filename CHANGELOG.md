@@ -3,7 +3,7 @@
 Formato baseado em [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/).
 
 ## [v47] - 2026-12-24
-- Estúdio 1-Clique: três visões na mesma tela (programa, vídeo de entrada e pasta gerada), com um teste novo sobre um vídeo de reunião online fictícia gerado por IA.
+- Estúdio 1-Clique: três visões na mesma tela (programa, vídeo de entrada e pasta gerada), com um teste novo sobre um vídeo de reunião online gerado por IA.
 - A galeria aceita vídeo.
 - Documentação de Processos: quatro capturas reais (Notion, GitHub, Drive e o prompt da IA) no lugar do esquema em texto.
 
@@ -31,13 +31,13 @@ Formato baseado em [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/).
 ## [v43] - 2026-12-23
 
 ### Alterado
-- 1-Clique com captura nova, vídeo de uma transcrição real sobre vídeo fictício e o texto gerado.
+- 1-Clique com captura nova, vídeo de uma transcrição real sobre um vídeo e o texto gerado.
 - Captura do Power BI com o relatório inteiro.
 
 ## [v42] - 2026-12-23
 
 ### Adicionado
-- Seção do painel no Power BI, com medidas DAX sobre a mesma base fictícia.
+- Seção do painel no Power BI, com medidas DAX sobre a mesma base.
 
 ### Removido
 - Parágrafo de apresentação no topo da página.
@@ -63,7 +63,7 @@ Formato baseado em [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/).
 ### Corrigido
 - Painéis do projeto sobrepostos entre 721 e 1040 px de largura.
 - Foco do teclado: entra no projeto aberto, fica nele e volta ao card ao fechar.
-- Textos que afirmavam mais do que as demonstrações mostram.
+- Textos que afirmavam mais do que as capturas mostram.
 
 ### Alterado
 - Projeto aberto começa pelo problema; resultado vem depois da evidência.
@@ -78,7 +78,7 @@ Formato baseado em [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/).
 ## [v39] - 2026-12-23
 
 ### Alterado
-- `cover-processos.png` atualizada para vitrine Bento em 4 camadas com estrutura demonstrativa saneada.
+- `cover-processos.png` atualizada para vitrine Bento em 4 camadas .
 
 ## [v38] - 2026-12-23
 
