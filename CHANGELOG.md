@@ -2,6 +2,14 @@
 
 Formato baseado em [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/).
 
+## [v44] - 2026-12-23
+- Grade numa tela só: três destaques e três compactos; o card inteiro é clicável.
+- Projeto abre numa janela com setas, imagem de um lado e texto do outro.
+- Indicadores: painel interativo primeiro; Power BI e "Como calcula" abaixo.
+- Imagem do Power BI em alta resolução e capas novas de Indicadores e 1-Clique.
+- Código separado em `css/` e `js/`.
+- Saíram o vídeo do 1-Clique e a página de documentação do Flow Voice Lab.
+
 ## [v43] - 2026-12-23
 
 ### Alterado

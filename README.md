@@ -10,7 +10,9 @@ Site estático que reúne 6 projetos práticos em Administração, Operações, 
 
 ## Arquivos neste repositório
 
-- `index.html` — aplicação estática autocontida (HTML, CSS, dados dos projetos, currículo e painel interativo).
+- `index.html` — estrutura da página e currículo.
+- `css/` — base, grade, janela do projeto, painel e currículo.
+- `js/` — dados, textos dos projetos, grade, janela, palcos e painel interativo.
 - `assets/` — capturas de tela, diagramas e capas dos projetos.
 - `.github/` — fluxo de publicação no GitHub Pages.
 
