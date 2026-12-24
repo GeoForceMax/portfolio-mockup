@@ -55,7 +55,7 @@ function drawResults() {
   if (!n) { box.innerHTML = `<p class="empty">Nenhum registro com esses filtros. <button type="button" class="btn" id="fReset">Limpar filtros</button></p>`; $("#fReset", box).onclick = resetDashboard; return; }
   const sla = sum(rows, "sla") / n;
   // Altura disponível decide quantas linhas cabem sem rolar a janela.
-  const perPage = innerHeight >= 890 ? 10 : innerHeight >= 860 ? 8 : innerHeight >= 720 ? 6 : 3;
+  const perPage = innerWidth <= 640 ? 4 : innerHeight >= 890 ? 10 : innerHeight >= 860 ? 8 : innerHeight >= 720 ? 6 : 3;
   const pages = Math.ceil(n / perPage);
   state.page = Math.min(state.page, pages - 1);
   const head = [["sem", "Semana"], ["canal", "Canal"], ["sla", "SLA", 1], ["alt", "Alterações", 1], ["falhas", "Falhas", 1], ["consMin", "Fechamento", 1], ["status", "Status"]];
@@ -74,7 +74,7 @@ function drawResults() {
     <div class="table-wrap"><table>
       <thead><tr>${head.map(([k, l, num]) => `<th${num ? ' class="num"' : ""} aria-sort="${state.key === k ? (state.dir > 0 ? "ascending" : "descending") : "none"}"><button type="button" data-sort="${k}">${l} ${state.key === k ? (state.dir > 0 ? ICON.up : ICON.down) : ICON.sort}</button></th>`).join("")}<th>Registro</th></tr></thead>
       <tbody>${rows.slice(state.page * perPage, (state.page + 1) * perPage).map(r => `<tr>
-        <td>${r.sem}</td><td>${r.canal}</td><td class="num">${nf(r.sla)}%</td><td class="num">${r.alt}</td><td class="num">${r.falhas}</td><td class="num">${r.consMin} min</td>
+        <td>${r.sem}</td><td>${r.canal}</td><td class="num" data-label="SLA">${nf(r.sla)}%</td><td class="num" data-label="Alterações">${r.alt}</td><td class="num" data-label="Falhas">${r.falhas}</td><td class="num" data-label="Fechamento">${r.consMin} min</td>
         <td><span class="status${r.status === "No prazo" ? "" : " bad"}">${r.status === "No prazo" ? "" : ICON.alert}${r.status}</span></td><td>${r.obs}</td></tr>`).join("")}</tbody>
     </table></div>
     <div class="pager">

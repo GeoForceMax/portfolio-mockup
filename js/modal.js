@@ -1,4 +1,4 @@
-/* Janela do projeto: imagem à esquerda, texto ao lado e setas nas laterais.
+/* Janela do projeto: imagem à esquerda, texto ao lado e setas no topo.
    Em Indicadores o painel interativo vem primeiro e essa moldura fica abaixo dele. */
 const currentId = () => new URLSearchParams(location.search).get("projeto");
 
@@ -85,27 +85,34 @@ function renderProject(p) {
   const kind = dash ? " is-dash" : size ? " has-image" : "";
   const style = size ? ` style="--ratio:${size[0] / size[1]};--thumbs:${slides.length > 1 ? "84px" : "0px"}"` : "";
   const frame = `<div class="frame">${stageHtml(slides, dash ? calcHtml() : "")}${sideHtml(p, p.output ? outputHtml(p.output) : "")}</div>`;
+  const repo = `href="${p.repo}" target="_blank" rel="noopener"`;
   projectDlg.innerHTML = `
-    <button type="button" class="nav-arrow prev" aria-label="Projeto anterior">${ICON.prev}</button>
     <article class="case${kind}"${style}>
       <header class="case-head">
-        <h1 id="caseTitle" tabindex="-1">${p.title}</h1>
-        <span class="tag">${p.area}</span>
-        <span class="counter">${n} de ${PROJECTS.length}</span>
+        <button type="button" class="nav-arrow prev" aria-label="Projeto anterior">${ICON.prev}</button>
+        <div class="case-title">
+          <h1 id="caseTitle" tabindex="-1">${p.title}</h1>
+          <span class="tag">${p.area}</span>
+          <span class="counter">${n} de ${PROJECTS.length}</span>
+        </div>
+        <button type="button" class="nav-arrow next" aria-label="Próximo projeto">${ICON.next}</button>
         <button type="button" class="btn square" data-close-project aria-label="Fechar">${ICON.close}</button>
       </header>
-      <div class="case-body">${dash ? `<div class="dash-page"><div class="dash-slot"></div><div class="dash-actions"><button type="button" class="btn" data-more>${ICON.down}<span>Power BI e como foi feito</span></button><a class="btn square" href="${p.repo}" target="_blank" rel="noopener" aria-label="Repositório" title="Repositório">${ICON.github}</a></div></div>` : ""}${frame}</div>
-    </article>
-    <button type="button" class="nav-arrow next" aria-label="Próximo projeto">${ICON.next}</button>`;
+      <div class="case-body">${dash ? `<div class="dash-page"><div class="dash-slot"></div><div class="dash-actions"><button type="button" class="btn" data-more>${ICON.down}<span>Power BI e como foi feito</span></button><a class="btn square" ${repo} aria-label="Repositório" title="Repositório">${ICON.github}</a></div></div>` : ""}${frame}</div>
+      <div class="case-bar">
+        <a class="btn primary" ${repo}>${ICON.github}<span>Repositório</span></a>
+        ${dash ? `<button type="button" class="btn" data-more>${ICON.down}<span>Relatório Power BI</span></button>` : `<button type="button" class="btn" data-copy-link>${ICON.link}<span>Copiar link</span></button>`}
+      </div>
+    </article>`;
   $(".nav-arrow.prev", projectDlg).onclick = () => goProject(-1);
   $(".nav-arrow.next", projectDlg).onclick = () => goProject(1);
   $("[data-close-project]", projectDlg).onclick = closeProject;
-  $("[data-copy-link]", projectDlg).onclick = () => copyText(location.origin + location.pathname + "?projeto=" + p.id, "Link do projeto");
+  projectDlg.querySelectorAll("[data-copy-link]").forEach(b => b.onclick = () => copyText(location.origin + location.pathname + "?projeto=" + p.id, "Link do projeto"));
   if (!projectDlg.open) projectDlg.showModal();
   projectDlg.scrollTop = 0;
   if (dash) {
     renderDashboard($(".dash-slot", projectDlg));
-    $("[data-more]", projectDlg).onclick = () => $(".frame", projectDlg).scrollIntoView({ behavior: "smooth", block: "start" });
+    projectDlg.querySelectorAll("[data-more]").forEach(b => b.onclick = () => $(".frame", projectDlg).scrollIntoView({ behavior: "smooth", block: "start" }));
   }
   bindGallery(slides);
 }

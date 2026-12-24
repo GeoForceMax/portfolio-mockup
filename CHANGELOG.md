@@ -2,6 +2,12 @@
 
 Formato baseado em [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/).
 
+## [v45] - 2026-12-24
+- Setas de projeto no topo da janela, no computador e no celular.
+- Celular: "Repositório" e o segundo botão ficam fixos embaixo.
+- Celular: a tabela do painel vira um bloco por registro, sem rolagem lateral.
+- Nomes das ferramentas aparecem inteiros nos cards.
+
 ## [v44] - 2026-12-23
 - Grade numa tela só: três destaques e três compactos; o card inteiro é clicável.
 - Projeto abre numa janela com setas, imagem de um lado e texto do outro.
