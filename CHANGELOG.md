@@ -2,7 +2,7 @@
 
 Formato baseado em [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/).
 
-## v50 (2026-12-24)
+## v51 (2026-12-24)
 
 - Extensões em lote, Flow Voice Lab e Estúdio Local com telas reais da Rota Clara, imagens fictícias e capas novas, no lugar dos quadros desenhados.
 - Fechamento (Processos): print novo, com as referências separadas do texto como as demais seções.
