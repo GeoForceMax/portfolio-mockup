@@ -2,6 +2,10 @@
 
 Formato baseado em [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/).
 
+## v54 (2026-12-25)
+
+- Flow Voice Lab: o vídeo passa a abrir o projeto, e a tela da ficha mostra a receita inteira.
+
 ## v53 (2026-12-25)
 
 - Flow Voice Lab: capturas e vídeo da extensão em uso no Google Flow, com capa nova, no lugar das telas montadas da v51.
