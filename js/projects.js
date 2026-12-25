@@ -67,10 +67,10 @@ const PROJECTS = [
     stage: "batch"
   },
   {
-    id: "estudio-local", area: "Aplicativo local", title: "Estúdio Local",
+    id: "estudio-criativo", area: "Aplicativo local", title: "Estúdio Criativo",
     desc: "Aplicativo que guarda cada projeto no computador, com cópia em ZIP.",
     facts: [["SQLite", "arquivo no computador"], ["ZIP", "exporta e importa"], ["Testes", "das funções de texto"]],
-    tools: ["JavaScript", "Node.js", "SQLite"], cover: "cover-v51-estudio-local.png", alt: "Galeria de imagens de um projeto do Estúdio Local",
+    tools: ["JavaScript", "Node.js", "SQLite"], cover: "cover-v51-estudio-local.png", alt: "Galeria de imagens de um projeto do Estúdio Criativo",
     repo: REPO("estudio-local-public"),
     problem: "Arquivos e históricos espalhados em vários serviços dificultavam reaproveitar referências, saber qual versão valia e guardar cópias.",
     done: ["SQLite, porque os dados ficam num arquivo local, sem servidor de banco.", "Migrações SQL versionadas, separadas do código da tela.", "Testes automatizados nas bibliotecas de texto da interface."],

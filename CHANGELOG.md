@@ -2,6 +2,10 @@
 
 Formato baseado em [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/).
 
+## v52 (2026-12-24)
+
+- O projeto passa a se chamar Estúdio Criativo.
+
 ## v51 (2026-12-24)
 
 - Extensões em lote, Flow Voice Lab e Estúdio Local com telas reais da Rota Clara, imagens fictícias e capas novas, no lugar dos quadros desenhados.

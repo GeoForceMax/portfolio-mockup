@@ -30,7 +30,7 @@ const STAGES = {
     { label: "Flow Studio", img: "lote-flow.jpg", size: [1440, 1010], alt: "Painel do Flow Studio com seis campos preenchidos a partir de uma resposta copiada, cada um com uma referência anexada", caption: "A resposta copiada vira seis campos; em cada um, referência, quantidade e proporção." }
   ],
   local: () => [
-    { label: "Projetos", img: "estudio-local-projetos.jpg", size: [1600, 1422], alt: "Lista de projetos do Estúdio Local, na interface Estúdio Criativo, com capas", caption: "A tela inicial do Estúdio Criativo, o nome da interface: cada projeto com a sua capa." },
-    { label: "Galeria", img: "estudio-local-galeria.jpg", size: [1280, 800], alt: "Galeria de imagens de um projeto do Estúdio Local", caption: "Dentro do projeto: as imagens com nome, busca e seleção em lote." }
+    { label: "Projetos", img: "estudio-local-projetos.jpg", size: [1600, 1422], alt: "Lista de projetos do Estúdio Criativo, com capas", caption: "Cada projeto guarda arquivos e resultados no mesmo banco local." },
+    { label: "Galeria", img: "estudio-local-galeria.jpg", size: [1280, 800], alt: "Galeria de imagens de um projeto do Estúdio Criativo", caption: "Dentro do projeto: as imagens com nome, busca e seleção em lote." }
   ]
 };
