@@ -25,7 +25,7 @@ const STAGES = {
     { label: "Colar", video: "voz-colar-v53.mp4", thumb: "voz-colar-v53.jpg", size: [1920, 1032], alt: "A cena é copiada do Bloco de Notas e colada no Flow, e as duas vozes entram no comando", caption: "Copiar a cena e colar: as duas vozes entram junto com o texto." },
     { label: "Falas", img: "voz-falas-v53.jpg", size: [1920, 1032], alt: "Google Flow com o painel do Flow Voice Lab, uma imagem nos Elementos e o roteiro aberto no Bloco de Notas", caption: "O roteiro cita a voz por @nome, direto na frente de cada fala." },
     { label: "Comando", img: "voz-comando-v53.jpg", size: [1920, 1032], alt: "Comando colado no Google Flow com a imagem e as duas vozes anexadas", caption: "Cada @nome vira a voz anexada, no lugar certo do comando." },
-    { label: "Ficha da voz", img: "voz-ficha-v54.jpg", size: [1920, 1032], alt: "Ficha vocal aberta no painel, com categoria, idioma, estado, direção vocal, performance e diálogo de amostra", caption: "A ficha guarda a receita da voz: direção, performance e a fala de amostra." }
+    { label: "Ficha da voz", img: "voz-ficha-v53.jpg", size: [1920, 1032], alt: "Ficha vocal aberta no painel, com categoria, idioma, estado e direção vocal", caption: "A ficha guarda a receita da voz: direção e performance." }
   ],
   batch: () => [
     { label: "GPT Image Studio", img: "lote-gpt.jpg", size: [1440, 850], alt: "Bancada do GPT Image Studio com doze pedidos em quatro áreas, cada um com a sua imagem", caption: "Doze pedidos, três em cada área, acompanhados na mesma aba." },
