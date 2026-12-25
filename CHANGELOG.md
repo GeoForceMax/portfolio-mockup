@@ -2,6 +2,10 @@
 
 Formato baseado em [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/).
 
+## v53 (2026-12-25)
+
+- Flow Voice Lab: capturas e vídeo da extensão em uso no Google Flow, com capa nova, no lugar das telas montadas da v51.
+
 ## v52 (2026-12-24)
 
 - O projeto passa a se chamar Estúdio Criativo.

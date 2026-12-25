@@ -48,7 +48,7 @@ const PROJECTS = [
     id: "flow-voice-lab", area: "Extensão de navegador", title: "Flow Voice Lab",
     desc: "Extensão que aplica a voz salva quando o comando cita @nome.",
     facts: [["@nome", "chama a voz salva"], ["3 navegadores", "Edge, Firefox, Chrome"], ["Por conta", "catálogo separado"]],
-    tools: ["JavaScript", "WebExtensions"], cover: "cover-v51-flow-voice.png", alt: "Painel do Flow Voice Lab ao lado das cenas de um roteiro",
+    tools: ["JavaScript", "WebExtensions"], cover: "cover-v53-flow-voice.jpg", alt: "Google Flow com o comando colado, as vozes anexadas e o painel do Flow Voice Lab",
     repo: REPO("flow-voice-lab-public"),
     problem: "Procurar a mesma voz no menu e repetir a configuração a cada cena, projeto e conta deixava o trabalho lento e inconsistente.",
     done: ["Extensão, porque a troca precisa acontecer dentro da página do Google Flow.", "Catálogo local separado por conta, com cópia de segurança antes de alterar.", "O atalho é resolvido no momento em que o comando é colado."],

@@ -22,8 +22,10 @@ const STAGES = {
     { label: "Fechamento", img: "processos-fechamento.png", size: [2000, 2570], alt: "Plano de ação da versão 1.5.0 para Regional RJ e Legislativo, com diagnóstico, responsáveis, prazos e próxima ação", caption: "O documento que a IA entregou na última versão: diagnóstico, plano por canal e próxima ação." }
   ],
   voice: () => [
-    { label: "Catálogo", img: "voz-catalogo.jpg", size: [1280, 1060], alt: "Painel do Flow Voice Lab com o catálogo de vozes e a biblioteca entre contas, ao lado das cenas do roteiro", caption: "Cada cena cita a voz por @nome. O painel guarda o catálogo da conta e replica vozes de outra." },
-    { label: "Ficha da voz", img: "voz-ficha.jpg", size: [1280, 1060], alt: "Ficha vocal aberta no painel, com categoria, idioma, estado, direção, performance e diálogo de amostra", caption: "A ficha guarda a receita da voz: direção, performance e a fala de amostra." }
+    { label: "Falas", img: "voz-falas-v53.jpg", size: [1920, 1032], alt: "Google Flow com o painel do Flow Voice Lab, uma imagem nos Elementos e o roteiro aberto no Bloco de Notas", caption: "O roteiro cita a voz por @nome, direto na frente de cada fala." },
+    { label: "Colar", video: "voz-colar-v53.mp4", thumb: "voz-colar-v53.jpg", size: [1920, 1032], alt: "A cena é copiada do Bloco de Notas e colada no Flow, e as duas vozes entram no comando", caption: "Copiar a cena e colar: as duas vozes entram junto com o texto." },
+    { label: "Comando", img: "voz-comando-v53.jpg", size: [1920, 1032], alt: "Comando colado no Google Flow com a imagem e as duas vozes anexadas", caption: "Cada @nome vira a voz anexada, no lugar certo do comando." },
+    { label: "Ficha da voz", img: "voz-ficha-v53.jpg", size: [1920, 1032], alt: "Ficha vocal aberta no painel, com categoria, idioma, estado e direção vocal", caption: "A ficha guarda a receita da voz: direção, performance e a fala de amostra." }
   ],
   batch: () => [
     { label: "GPT Image Studio", img: "lote-gpt.jpg", size: [1440, 850], alt: "Bancada do GPT Image Studio com doze pedidos em quatro áreas, cada um com a sua imagem", caption: "Doze pedidos, três em cada área, acompanhados na mesma aba." },
