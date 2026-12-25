@@ -22,16 +22,15 @@ const STAGES = {
     { label: "Fechamento", img: "processos-fechamento.png", size: [2000, 2570], alt: "Plano de ação da versão 1.5.0 para Regional RJ e Legislativo, com diagnóstico, responsáveis, prazos e próxima ação", caption: "O documento que a IA entregou na última versão: diagnóstico, plano por canal e próxima ação." }
   ],
   voice: () => [
-    { caption: "Antes e depois do mesmo passo, em cada cena.", html: fileBox("Sem a extensão", "abrir o menu de vozes\nprocurar a voz certa\nconferir a conta\nrepetir em cada cena")
-      + fileBox("Com a extensão", "colar o comando:\n\"@NarradorPrincipal apresenta a rota do dia\"\n\na voz do catálogo é vinculada") }
+    { label: "Catálogo", img: "voz-catalogo.jpg", size: [1280, 1060], alt: "Painel do Flow Voice Lab com o catálogo de vozes e a biblioteca entre contas, ao lado das cenas do roteiro", caption: "Cada cena cita a voz por @nome. O painel guarda o catálogo da conta e replica vozes de outra." },
+    { label: "Ficha da voz", img: "voz-ficha.jpg", size: [1280, 1060], alt: "Ficha vocal aberta no painel, com categoria, idioma, estado, direção, performance e diálogo de amostra", caption: "A ficha guarda a receita da voz: direção, performance e a fala de amostra." }
   ],
   batch: () => [
-    { caption: "Saída no computador: Projetos/77/p/A.png, Projetos/97/c/1a.jpg.", html: `<h2>GPT Image Studio</h2>`
-      + flow([["Colar a lista", "Cada pedido vira um item, sem digitar um por um."], ["Distribuir", "Os itens vão para áreas livres, sem apagar rascunhos."], ["Acompanhar", "Várias áreas na mesma aba, em grade, lista ou foco."], ["Salvar", "O download grava na pasta do projeto."]])
-      + `<h2>Flow Studio</h2>`
-      + flow([["Importar o lote", "Prévia do que será enviado antes de começar."], ["Enfileirar", "Envio com confirmação, pausa e retomada."], ["Filtrar", "Por status, com atalhos de teclado."], ["Salvar", "Cada arquivo na subpasta do número do projeto."]]) }
+    { label: "GPT Image Studio", img: "lote-gpt.jpg", size: [1440, 850], alt: "Bancada do GPT Image Studio com doze pedidos em quatro áreas, cada um com a sua imagem", caption: "Doze pedidos, três em cada área, acompanhados na mesma aba." },
+    { label: "Flow Studio", img: "lote-flow.jpg", size: [1440, 1010], alt: "Painel do Flow Studio com seis campos preenchidos a partir de uma resposta copiada, cada um com uma referência anexada", caption: "A resposta copiada vira seis campos; em cada um, referência, quantidade e proporção." }
   ],
   local: () => [
-    { label: "Projetos", img: "estudio-local-home.png", size: [1280, 800], alt: "Tela inicial do Estúdio Local com projetos da Rota Clara", caption: "Cada projeto da lista guarda arquivos, tarefas e resultados no mesmo banco local." }
+    { label: "Projetos", img: "estudio-local-projetos.jpg", size: [1600, 1422], alt: "Lista de projetos do Estúdio Local, na interface Estúdio Criativo, com capas", caption: "A tela inicial do Estúdio Criativo, o nome da interface: cada projeto com a sua capa." },
+    { label: "Galeria", img: "estudio-local-galeria.jpg", size: [1280, 800], alt: "Galeria de imagens de um projeto do Estúdio Local", caption: "Dentro do projeto: as imagens com nome, busca e seleção em lote." }
   ]
 };
